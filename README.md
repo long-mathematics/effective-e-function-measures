@@ -1,26 +1,40 @@
-# Effective E-function measures
+# An effective form of the Chudnovsky–Fischler–Rivoal theorem on values of E-functions
 
-A research manuscript on making the sharp selected-value linear independence
-measure of Chudnovsky–Fischler–Rivoal effective, with a dependency audit and
-exact exponential, polyexponential, and Bessel examples.
+The manuscript gives algorithms for computing the constants in all seven numbered
+results of Chudnovsky, Fischler and Rivoal, given certified strict E-function
+data. These include linear independence measures for selected rational
+E-values and irrationality measures for real values at algebraic arguments,
+even when the function has coefficients in a number field.
+[Original paper](https://hexagonmath.org/2612.00136v1)
 
-**Status:** release candidate prepared for Hexagon on 2 December 2026,
-internally audited with AI assistance; not yet deposited. The
-new arguments have not received external peer review or formal verification.
-The full selected-value algorithm is proved to terminate but is not
-implemented here. Its rational-matrix multiplicity subroutine and the
-numerical threshold/endgame stage are implemented and checked separately.
-The latter starts from certified fixed-module bounds. Constant optimization
-also gives a stronger all-height proof for the selected exponential example.
+Hexagon published [v1](https://hexagonmath.org/abs/2612.00250v1) and issued
+submission receipt **2612.00250v2** on December 2, 2026 at 22:35 UTC.
+The 58-page revision adds the effective forms of Proposition 3 and
+Corollaries 4–5 in §7 and strengthens the all-height exponential bound in §8.3.
+The [Hexagon record](https://hexagonmath.org/abs/2612.00250) lists publicly
+available versions. The manuscript and mathematical audit are entirely
+AI-generated. The contributor reports no human understanding of the mathematics.
+
+The general algorithm has a written termination proof. The software implements
+the rational-matrix multiplicity calculation, numerical thresholds and
+determinant estimates from certified fixed-module bounds, and worked examples.
+A complete implementation of the general algorithm and formal verification of
+the new proofs remain open.
+
+The PDF, TeX and example checker currently checked into this repository
+are the earlier release and reproduce its constants. The stronger bound below
+is from §8.3 of the Hexagon v2 submission.
+[Original repository snapshot](https://github.com/long-mathematics/effective-e-function-measures/tree/fef6a994a65b0c5cc44165960b232e178f79e822)
 
 ## Start here
 
 | File | Purpose |
 | --- | --- |
-| [Manuscript (PDF)](output/pdf/effective-measures.pdf) | Full statement, proof, effective thresholds, and examples |
+| [Published manuscript and version history](https://hexagonmath.org/abs/2612.00250) | Citable versions, PDF, source, and AI disclosure |
+| [Repository PDF](output/pdf/effective-measures.pdf) | Typeset copy corresponding to the repository files |
 | [Manuscript source](paper/effective-measures.tex) | LaTeX entry point; sections are in `paper/sections/` |
-| [Release package and deposition guide](release/README.md) | TeX-only upload, separate reproducibility archive, metadata, and hashes |
-| [Fresh release audit](notes/release-audit-2026-12-02.md) | Three new adversarial reviews, resolved clarifications, full regression run, and PDF/source-package checks |
+| [Original release package](release/README.md) | Historical pre-deposit snapshot with archives, metadata, and hashes |
+| [Original release audit](notes/release-audit-2026-12-02.md) | Initial proof reviews, clarifications, regression run, and PDF checks |
 | [Audit record](notes/audit-2026-12-02.md) | Review scope, verification performed, and remaining limitations |
 | [Dependency ledger](notes/dependencies.md) | Primary sources and the exact results used |
 | [Structural audit](notes/structural-audit.md) | Canonical module, descent, and the modified rank argument |
@@ -63,6 +77,29 @@ The selected functions need not form a differential system. A corollary gives
 an effective polynomial measure with exponent `t - 1 + epsilon`, where `t`
 is the rational dimension of the chosen monomial values.
 
+### Irrationality measures in the revision
+
+For a monic degree-$d$ polynomial with rational E-values as coefficients, let
+$t$ be the dimension of the rational span of all coefficients, including the
+leading 1. Given rational $\varepsilon>0$, §7 computes one rational $c>0$ such
+that every real irrational root $\lambda$ satisfies
+
+$$
+\left|\lambda-\frac{p}{q}\right|\ge c q^{-dt-\varepsilon}
+\qquad(p\in\mathbb Z,\ q\in\mathbb Z_{\ge 1}).
+$$
+
+The proof removes common rational polynomial factors before applying the
+linear-form bound. For a strict E-function $F$ over $K$ and nonzero algebraic
+$\alpha$, it uses rational multiplication matrices for the field $K(\alpha)$ to form a
+characteristic polynomial with rational E-values as coefficients. If
+$F(\alpha)$ is real and irrational and $\delta=[K(\alpha):\mathbb Q]$, the
+algorithm gives exponent $\delta t+\varepsilon$, hence
+$\delta(\delta+1)+\varepsilon$. Here $t$ is the rational rank of the
+characteristic polynomial's coefficients at one. For number-field inputs the
+coefficient bound covers every embedding and the common denominator clears
+the Taylor coefficients to algebraic integers.
+
 ### Certified input matters
 
 For each function, the input consists of its rational differential equation,
@@ -86,7 +123,7 @@ It identifies a non-explicit differential submodule as the source of
 ineffectiveness. This manuscript replaces the minimal-rank slope maximizer
 with the **unique largest maximal-slope module**.
 
-The proof has four linked parts:
+Four steps connect the module construction to the final constant.
 
 1. Ordinary-point fiber exactness makes rank modular and remainder rank
    submodular. This proves the canonical module's uniqueness.
@@ -233,16 +270,16 @@ and
 
 $$
 |h_0+h_1(e+e^2)+h_2e^3|
-\ge 2^{-(2+354596\,2^{173179})}H^{-5/2}
->2^{-2^{173198}}H^{-5/2}.
+\ge 2^{-(2+177492\,2^{86686})}H^{-5/2}
+\gt 2^{-2^{86704}}H^{-5/2}.
 $$
 
 The second tuple has three selected coordinates inside a differential
-closure of rank four. The optimized all-height proof replaces the earlier
-constant `2^(-2^10000025)`, while retaining the exponent `5/2`. It uses
-15 simultaneous remainders, a smaller pigeonhole box, and more precise
-Wronskian and factorial-tail estimates. Its exact arithmetic checker is
-separate from the finite scan. The new constant is still very small.
+closure of rank four. For the same height exponent $5/2$, v1 gave
+$2^{-2^{173198}}$. Counting the vanishing equations separately at each
+derivative order improves the constant to $2^{-2^{86704}}$ in the revision.
+The checker verifies 239 possible proper rank pairs in 240 residue classes.
+The all-height conclusion also uses the written Wronskian and determinant proofs.
 
 An exact finite scan separately proves
 
@@ -293,29 +330,21 @@ particular Bessel values, so this is a classical benchmark for the framework.
 
 ## Reproduce
 
-The example programs require Python 3.11 or later and only the standard
-library:
+Use Python 3.11 or later. Install the pinned SymPy dependency for the
+symbolic checks, including the revision's number-field example. From the
+repository root run
 
 ```sh
-make examples
+python -m pip install -r requirements-reproducibility.txt
+make PYTHON=python examples multiplicity-check optimization-check
 ```
 
-Fresh outputs are written to the ignored `tmp/checks/` directory. The
-examples guide includes a comparison that ignores only the runtime field.
-
-The multiplicity routine additionally requires SymPy (tested with version
-1.14.0). Reproduce its symbolic checks and deterministic certificates with
-
-```sh
-make multiplicity-check
-```
-
-That target preserves the baseline checks. Run the optimized multiplicity
-suite, numerical threshold suite, and new all-height arithmetic checker with
-
-```sh
-make optimization-check
-```
+The targets write regenerated certificates under `tmp/checks/`. In the
+revision audit, all 39 regression tests passed. The five numerical example
+records, 27 baseline multiplicity records, 43 optimized multiplicity records,
+and nine endgame records reproduced. The separate symbolic checks recover
+the quartic characteristic polynomial both by a determinant and by traces.
+The commands above run the checks available in the checked-out snapshot.
 
 The [multiplicity guide](multiplicity/README.md) and
 [threshold guide](quantitative/README.md) give individual compute/verify
@@ -341,4 +370,4 @@ The next mathematical review should concentrate on the slope–fiber argument,
 the explicit multiplicity proof and its certificate verifier, and the exact
 algebraic rank-stratum computation and descent.
 External review and an implementation of the general algorithm are separate
-future tasks. Improving numerical constants comes after those proof checks.
+future tasks. The revision already improves the explicit exponential constant.
