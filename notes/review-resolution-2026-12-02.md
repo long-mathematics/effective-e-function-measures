@@ -126,7 +126,7 @@ For the auxiliary polynomial vector `p in Q[z]^r`, the generated module
 is explicitly
 
 $$
-N_P=\operatorname{sat}_{\mathcal W}
+N_P=\mathrm{sat}_{\mathcal W}
 \left(\mathcal T+\sum_{j\ge0}\mathbb Q[z]\mathscr D^jP\right).
 $$
 

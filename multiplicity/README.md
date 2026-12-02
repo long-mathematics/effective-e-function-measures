@@ -86,10 +86,10 @@ The selected result is never larger than the baseline.
 For `v=ord_0(D)`, `c_tr=res_0(tr A)`, and `h=q(q-1)/2`, the retained-data
 candidate is
 
-$$
+```math
 \max\left(2,1+dh,\,
 1+\left\lfloor(q-1)R+c_{\rm tr}+(d+\kappa+1-v)h\right\rfloor\right).
-$$
+```
 
 At a genuinely singular simple pole, exact rational root enclosures for the
 residue eigenvalues give a rational upper bound `V_bar` for
@@ -127,10 +127,10 @@ It does not repeat the cyclic-vector construction.
 Let `D` be the monic least common denominator of the reduced entries
 of `A` and put `P=D*A`. The certificate records
 
-$$
+```math
 d=\max(0,\deg D-1,\max\deg P_{ij}),\qquad
-C=\max\left(0,\left\lceil\operatorname{res}_0\operatorname{tr}A\right\rceil\right),
-$$
+C=\max\left(0,\left\lceil\mathrm{res}_0\,\mathrm{tr}\,A\right\rceil\right),
+```
 
 and verified local bounds `R,kappa`: every formal solution coordinate
 has generalized order at least `-R` and exponential slope at most
@@ -179,9 +179,9 @@ For small branches, `constant_integer` also supplies its full value.
 
 For the scalar input `A=1/z^2` the retained baseline value simplifies to
 
-$$
+```math
 c_{\mathrm{mult}}=2^{\,6^{\,6^8}}+16.
-$$
+```
 
 The optimized output for this input is `2`. The baseline verifier checks
 the displayed expression without expanding its digits.

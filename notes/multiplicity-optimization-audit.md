@@ -15,12 +15,12 @@ all-height Diophantine constant for a selected tuple of E-values.
 Let `Y'=A Y`, with `A` a `q` by `q` matrix over `Q(z)`. Let `D` be the
 monic least common denominator of its reduced entries, and put
 
-\[
+```math
  P=DA,\qquad
  d=\max(0,\deg D-1,\max_{i,j}\deg P_{ij}),\qquad
- \nu=\operatorname{ord}_0D,\qquad
- c=\operatorname{res}_0\operatorname{tr}A.
-\]
+ \nu=\mathrm{ord}_0\,D,\qquad
+ c=\mathrm{res}_0\,\mathrm{tr}\,A.
+```
 
 Write `h_j=j(j-1)/2`. Thus `d>=nu-1`. In the present rational input
 model, `c` is a rational real number. It should not be replaced by its
@@ -31,16 +31,16 @@ write `p^[k]=(partial+A^t)^k p`. Let `mu=q-rho` be its cyclic rank and
 let `e` selected nonzero Nilsson remainders be linearly independent, with
 sum of orders `S`. Suppose
 
-\[
+```math
  S\ge(m+1)\mu-\tau,\qquad \tau\in\mathbb Z.
-\]
+```
 
 The existing proof reduces both conclusions to inequalities
 
-\[
+```math
  S\le \mu m+B,\qquad
- t\le\tau-\mu+B,                              \tag{1}
-\]
+ t\le\tau-\mu+B,                              \qquad\text{(1)}
+```
 
 where `t` is the integer order at an ordinary nonzero point of a
 nonzero maximal minor of the first `mu` recursion columns. Since
@@ -50,28 +50,28 @@ but needlessly larger. The real inequality for `S` itself must retain
 `B`: it does not in general imply `S<=mu*m+floor(B)`. The useful
 integer lower-bound interface is instead
 
-\[
+```math
  L\in\mathbb Z,\quad L\le S
  \quad\Longrightarrow\quad
- L\le\mu m+\lfloor B\rfloor.                   \tag{1a}
-\]
+ L\le\mu m+\lfloor B\rfloor.                   \qquad\text{(1a)}
+```
 
 In the application the prescribed lower bound `e'*K` is an integer,
 so (1a) supplies the required sharp slope inequality. The final
 strict one-based cutoff is obtained from
 
-\[
+```math
  c_{\rm mult}=\max(2,K+1),\qquad K\ge\lfloor B\rfloor.
-\]
+```
 
 The case `e=0` is especially simple. Its hypothesis gives
 `tau >= (m+1)mu`. A nonzero maximal minor has numerator degree at most
 `mu*m+d*h_mu`; therefore
 
-\[
+```math
  t\le\mu m+d h_\mu,\qquad
  \mu-1+t\le\tau-1+d h_\mu.
-\]
+```
 
 Thus the empty family needs only `K_0=d*h_q`. This preserves the
 unrestricted-`tau` rank conclusion. It avoids paying a local order
@@ -83,31 +83,31 @@ Suppose `R>=0` bounds all formal solution coordinates below by `-R`
 and `kappa>=0` bounds their exponential slopes. The existing Jacobi
 argument, before discarding useful terms, gives
 
-\[
- \operatorname{ord}_0\Delta
+```math
+ \mathrm{ord}_0\,\Delta
  \ge S-(q-e)R-c-(\kappa+1)h_\mu.
-\]
+```
 
 Multiplying by `D^h_mu` and retaining its zero at the origin gives
 
-\[
- S\le\mu m+(q-e)R+c+(d+\kappa+1-\nu)h_\mu.       \tag{2}
-\]
+```math
+ S\le\mu m+(q-e)R+c+(d+\kappa+1-\nu)h_\mu.       \qquad\text{(2)}
+```
 
 Here `d+kappa+1-nu>=0`. For a nonempty family, `e>=1`, so a uniform
 upper bound for the last terms is
 
-\[
+```math
  B_1=(q-1)R+c+(d+\kappa+1-\nu)h_q.
-\]
+```
 
 Combining (2) with the separate empty-family argument proves the valid
 replacement
 
-\[
+```math
  K_1=\max\{d h_q,\lfloor B_1\rfloor\},\qquad
- c_1=\max(2,K_1+1).                             \tag{3}
-\]
+ c_1=\max(2,K_1+1).                             \qquad\text{(3)}
+```
 
 This uses the same local certificate as the first routine. Its three
 improvements are to retain `ord_0 D`, retain the signed trace residue,
@@ -115,9 +115,9 @@ and use `e>=1` precisely when the selected family is nonempty.
 
 For a scalar system with a pole at zero, (3) already reduces to
 
-\[
- c_{\rm mult}=\max(2,1+\max(0,\lfloor c\rfloor)). \tag{4}
-\]
+```math
+ c_{\rm mult}=\max(2,1+\max(0,\lfloor c\rfloor)). \qquad\text{(4)}
+```
 
 No unknown `R` remains. The scalar solution is explicitly a constant
 times `z^c exp(Q(z^-1))` times a formal unit, so this scalar shortcut
@@ -129,9 +129,9 @@ Assume now `nu>=1`. Let `F` be a formal fundamental matrix. Suppose
 that, for each `j`, every `j` by `j` minor of `F` has generalized order
 at least `b_j`. Set
 
-\[
- b_0=0,\qquad b_q=c.                            \tag{5}
-\]
+```math
+ b_0=0,\qquad b_q=c.                            \qquad\text{(5)}
+```
 
 The second equality is exact, from the determinant equation. Any
 lower bound valid for one fundamental matrix is valid after a constant
@@ -148,37 +148,37 @@ Order the columns of `F` as kernel columns `K` of size `rho`, selected
 columns `E` of size `e`, and unselected columns `U` of size `mu-e`.
 For a `mu`-element coordinate row set `I`, put
 
-\[
+```math
  M=[p,p^{[1]},\ldots,p^{[\mu-1]}],\qquad
  F^{\mathsf t}M=\begin{pmatrix}0\\W\end{pmatrix}.
-\]
+```
 
 Jacobi's identity expresses `det M_I` as
 `plus-or-minus det(F_(I^c,K))*det(W)/det(F)`. Expand `det W` along its
 `e` selected rows. A term selects a set `L` of `e` derivative indices
 from `{0,...,mu-1}` and contains
 
-\[
+```math
  \det W_{E,L}\;\det F_{I^c,K}\;\det W_{U,L^c}.
-\]
+```
 
 Let `T_L` have first the `rho` coordinate rows indexed by `I^c`, and
 then the covector rows `(p^[k])^t` for `k` in `L^c`. Then
 
-\[
+```math
  T_L F_{K\cup U}
  =\begin{pmatrix}
- F_{I^c,K}&F_{I^c,U}\\
+ F_{I^c,K}&F_{I^c,U}\\[0pt]
  0&W_{U,L^c}
  \end{pmatrix},
-\]
+```
 
 because every derivative of a zero remainder is zero. Consequently
 
-\[
+```math
  \det(T_LF_{K\cup U})
- =\det F_{I^c,K}\det W_{U,L^c}.                 \tag{6}
-\]
+ =\det F_{I^c,K}\det W_{U,L^c}.                 \qquad\text{(6)}
+```
 
 This identity handles an arbitrary kernel and arbitrary complementary
 solutions. It does not require the individual solution columns to be
@@ -190,48 +190,48 @@ The polynomial numerator identity `p^[k]=v_k/D^k` gives
 `ord_0 p^[k]>=-k*nu` componentwise. Cauchy--Binet applied to (6)
 therefore gives
 
-\[
- \operatorname{ord}_0\det(T_LF_{K\cup U})
+```math
+ \mathrm{ord}_0\,\det(T_LF_{K\cup U})
  \ge b_{q-e}-\nu\sum_{k\in L^c}k.
-\]
+```
 
 The selected remainders are Nilsson, so
 
-\[
- \operatorname{ord}_0\det W_{E,L}
+```math
+ \mathrm{ord}_0\,\det W_{E,L}
  \ge S-\sum_{k\in L}k.
-\]
+```
 
 Since `nu>=1` and `sum_(k in L) k>=h_e`, each term of the Laplace
 expansion, after division by `det F`, has order at least
 
-\[
+```math
  S+b_{q-e}-c-\nu h_\mu+(\nu-1)h_e.
-\]
+```
 
 Hence the polynomial numerator `N_I=D^h_mu det M_I` satisfies
 
-\[
- \operatorname{ord}_0 N_I
- \ge S+b_{q-e}-c+(\nu-1)h_e.                   \tag{7}
-\]
+```math
+ \mathrm{ord}_0\, N_I
+ \ge S+b_{q-e}-c+(\nu-1)h_e.                   \qquad\text{(7)}
+```
 
 Its degree is at most `mu*m+d*h_mu`. Equations (1) consequently hold
 with
 
-\[
+```math
  B_{\mu,e}=d h_\mu+c-b_{q-e}-(\nu-1)h_e.
-\]
+```
 
 Maximizing over `mu<=q` and `0<=e<=mu` gives the effective bound
 
-\[
+```math
  \boxed{\displaystyle
  K_\wedge=d h_q+
  \left\lfloor\max_{0\le e\le q}
        \bigl(c-b_{q-e}-(\nu-1)h_e\bigr)\right\rfloor,\qquad
- c_\wedge=\max(2,K_\wedge+1).}                 \tag{8}
-\]
+ c_\wedge=\max(2,K_\wedge+1).}                 \qquad\text{(8)}
+```
 
 The `e=0` term is zero by (5), so this formula automatically includes
 empty families and has `K_wedge>=d*h_q>=0`.
@@ -254,21 +254,21 @@ sums of `j` residue eigenvalues. Frobenius expansions, or their leading
 power-logarithm coefficient equation, therefore show that every
 `j`-minor of a fundamental matrix has order at least
 
-\[
- b_j=\sum_{i=1}^j\operatorname{Re}\lambda_i.
-\]
+```math
+ b_j=\sum_{i=1}^j\mathrm{Re}\,\lambda_i.
+```
 
 This remains valid for repeated eigenvalues, logarithms, and
 nonsemisimple residues. Since the sum of all real parts is `c`, (8)
 becomes
 
-\[
+```math
  \boxed{\displaystyle
  c_{\rm Fuchs}=
  \max\left(2,1+d h_q+
   \left\lfloor\sum_{i=1}^q
-        \max(0,\operatorname{Re}\lambda_i)\right\rfloor\right).} \tag{9}
-\]
+        \max(0,\mathrm{Re}\,\lambda_i)\right\rfloor\right).} \qquad\text{(9)}
+```
 
 In particular a nilpotent residue gives `c=max(2,1+d*h_q)`. Negative
 residue eigenvalues no longer incur a penalty merely because some
@@ -303,9 +303,9 @@ here `21/10>2`. Its integer version (1a) is correct.
 If `A=diag(a_1,...,a_q)`, let `c_i=res_0 a_i`. Direct integration gives
 a diagonal fundamental matrix with entries
 
-\[
+```math
  f_i=z^{c_i}\exp(Q_i(z^{-1}))u_i(z),
-\]
+```
 
 where `u_i` is a formal unit. Its nonzero `j`-minors have orders given
 by sums of `j` diagonal residues. Thus `b_j` is the sum of the `j`
@@ -321,12 +321,12 @@ with exponential factor zero. Equivalently, projecting the solution
 onto the `r_0` regular coordinates preserves each Nilsson remainder.
 Thus `e<=r_0`, and formula (8) becomes the entirely rational computation
 
-\[
+```math
  c_{\rm diag}=
  \max\left(2,1+d h_q+
    \left\lfloor\max_{0\le e\le r_0}
-       (s_e-(\nu-1)h_e)\right\rfloor\right).       \tag{10}
-\]
+       (s_e-(\nu-1)h_e)\right\rfloor\right).       \qquad\text{(10)}
+```
 
 The `s_e` in this formula still uses the largest residues among all
 coordinates. The proved refinement restricts the allowed dimension
@@ -356,9 +356,9 @@ The existing cyclic construction yields a matrix of covector columns
 through a scalar solution and its ordinary derivatives. After the
 scalar Fuchs test passes, use instead
 
-\[
- S=S_0\operatorname{diag}(1,z^{-1},\ldots,z^{-(q-1)}).
-\]
+```math
+ S=S_0\mathrm{diag}(1,z^{-1},\ldots,z^{-(q-1)}).
+```
 
 The new coordinates are `(f,z f',...,z^(q-1) f^(q-1))`; their system
 has a simple pole. Its residue eigenvalues are the roots of the
@@ -366,9 +366,9 @@ indicial polynomial. If `s` is the minimum entry valuation of `S`
 and `ell` is a proved lower bound for the real parts of those roots,
 then
 
-\[
- R=\max(0,\lceil-s-\ell\rceil),\qquad\kappa=0  \tag{11}
-\]
+```math
+ R=\max(0,\lceil-s-\ell\rceil),\qquad\kappa=0  \qquad\text{(11)}
+```
 
 is a valid uniform coordinate-order bound. This avoids applying the
 same `q-1` derivative loss to every inverse-gauge entry. Rational
@@ -387,17 +387,17 @@ obtain the fixture improvements below.
 When `nu=0`, the sign used to minimize the selected derivative-index
 sum in Section 3 reverses. The safe ordinary bound remains
 
-\[
- c_{\rm ordinary}=\max(2,1+(d+1)h_q).           \tag{12}
-\]
+```math
+ c_{\rm ordinary}=\max(2,1+(d+1)h_q).           \qquad\text{(12)}
+```
 
 It cannot in general be replaced by `max(2,1+d*h_q)`. For example,
 take `A=diag(0,1,2)`, `p=(1,1,1)^t`, and the three independent
 remainders
 
-\[
+```math
  1,\qquad e^z-1,\qquad(e^z-1)^2.
-\]
+```
 
 Here `m=tau=0`, `mu=e=3`, and `S=0+1+2=3`. The unrestricted rank
 conclusion requires three columns, so the strict cutoff requires

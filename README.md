@@ -90,13 +90,13 @@ E-functions with rational Taylor coefficients. Given certified input data
 and a positive rational `epsilon`, the manuscript gives a terminating
 algorithm returning a positive rational `c` such that
 
-$$
+```math
 \left|h_0+\sum_{i=1}^n h_i g_i(1)\right|
 \ge c H^{-n-\varepsilon},
 \qquad
 H=\max_i|h_i|,
 \quad h\in\mathbb Z^{n+1}\setminus\{0\}.
-$$
+```
 
 The selected functions need not form a differential system. A corollary gives
 an effective polynomial measure with exponent `t - 1 + epsilon`, where `t`
@@ -104,7 +104,7 @@ is the rational dimension of the chosen monomial values.
 
 ### Irrationality measures in the revision
 
-For a monic degree-$d$ polynomial with rational E-values as coefficients, let
+For a monic polynomial of degree $d$ with rational E-values as coefficients, let
 $t$ be the dimension of the rational span of all coefficients, including the
 leading 1. Given rational $\varepsilon>0$, §7 computes one rational $c>0$ such
 that every real irrational root $\lambda$ satisfies
@@ -130,11 +130,11 @@ the Taylor coefficients to algebraic integers.
 For each function, the input consists of its rational differential equation,
 enough rational initial Taylor coefficients, and proved constants `C,D` for
 
-$$
+```math
 g(z)=\sum_{m\ge0}a_m\frac{z^m}{m!},\qquad
 |a_m|\le C^{m+1},\qquad
-\operatorname{den}(a_0,\ldots,a_m)\le D^{m+1}.
-$$
+\mathrm{den}(a_0,\ldots,a_m)\le D^{m+1}.
+```
 
 The algorithm operates on valid inputs. It does not decide the arithmetic
 E-function conditions or extract these bounds from a bare E-function
@@ -185,18 +185,18 @@ Let `D` be the minimal monic common denominator, `v=ord_0(D)`,
 `c_tr=res_0(tr A)`, and `h=q(q-1)/2`. Given certified local order and
 slope bounds `R,kappa`, one improved candidate is
 
-$$
+```math
 c_{\rm ret}
 =\max\left(2,\;1+dh,\;
 1+\left\lfloor(q-1)R+c_{\rm tr}+(d+\kappa+1-v)h\right\rfloor\right).
-$$
+```
 
 For a genuine simple pole, a sharper candidate uses the residue eigenvalues:
 
-$$
+```math
 c_{\rm sp}=\max\left(2,\;1+dh+
 \left\lfloor\overline{\sum_i\max(0,\Re\lambda_i)}\right\rfloor\right).
-$$
+```
 
 The bar denotes a certified rational upper bound, obtained by exact root
 isolation. The proof rounds the **integer order budget**; it does not round
@@ -293,11 +293,11 @@ $$
 
 and
 
-$$
+```math
 |h_0+h_1(e+e^2)+h_2e^3|
 \ge 2^{-(2+177492\,2^{86686})}H^{-5/2}
 \gt 2^{-2^{86704}}H^{-5/2}.
-$$
+```
 
 The second tuple has three selected coordinates inside a differential
 closure of rank four. For the same height exponent $5/2$, v1 gave

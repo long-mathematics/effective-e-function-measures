@@ -114,11 +114,11 @@ returning `c(T,epsilon)>0` for the selected triple with exponent
 
 The generating function proves, for `T>0`,
 
-$$
+```math
 \mathcal E_r(-T)
 =-[u^r](T^u\Gamma(1-u))+R_r(T),\qquad
 R_r(T)=\frac{(-1)^r}{r!}\int_T^\infty e^{-t}\log(t/T)^r\,dt.
-$$
+```
 
 In particular `|R_r(T)| <= exp(-T) T^(-r)`. The gamma coefficient
 expansion is checked against [NIST DLMF 5.7.3](https://dlmf.nist.gov/5.7.E3).

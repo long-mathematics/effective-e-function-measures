@@ -27,11 +27,11 @@ integrating editor:
    restrictive when a pole is not rational.
 3. State the elementary explicit successive-parameter estimate used in the
    optimized example:
-   \[
+   ```math
    \frac{M\log M-(M-1)\log(M-1)}
         {(M-1)\log(M-1)}
    \le \frac4{M-1}\qquad(M\ge3).
-   \]
+   ```
    It implies the asserted threshold `M >= 1+4/eta`. The general endgame
    proves existence and monotonicity of its least step threshold, but does
    not itself display this coarse explicit bound.
@@ -123,24 +123,24 @@ The two analytic constants were checked directly:
 
 I rederived the threshold without using the software:
 
-\[
+```math
 \alpha=r/e-1/Q,\quad
 t=e/Q+\delta/8,\quad
 \nu=\alpha-\delta/8,
-\]
-\[
+```
+```math
 \sigma_H=\delta-t,\qquad
 \sigma_E=\nu-1-t-n+2\delta.
-\]
+```
 
 Positive margins imply `0<t<delta<=1/2` and `nu>n>=1`. The canonical
 `Q=ceil(2(e+1)/delta)` gives margins at least `3*delta/8` and
 `delta/4`. If `f` is the largest possible fractional part of
 `alpha*M`, then
 
-\[
+```math
 k_0=(e/Q)M+e\{\alpha M\}+ec_2+c_1-1.
-\]
+```
 
 The stated linear cutoff gives `k0<=t*M<M` and `K>=nu*M>=M`.
 The exact identity
@@ -209,9 +209,9 @@ The least `m` condition implies `m>=4`, absorbs the two error terms,
 and gives the specified coefficient of `H^-3`. Its ratio crosses one
 between indices five and six. Independent exact arithmetic reproduced
 
-\[
+```math
 c_6=\frac1{16019107872768}.
-\]
+```
 
 ### The selected-tuple pivot argument
 
@@ -257,18 +257,18 @@ normalization constants.
 All integer absorptions yield the stated exponents `4119` and `4131`.
 Independent exact arithmetic reproduced
 
-\[
+```math
 \omega=\frac{42551539480463}{51953700000000},\qquad
 \Gamma=\frac{106378801063788}{42551539480463},\qquad
 \frac52-\Gamma=\frac{95274739}{85103078960926}>0,
-\]
+```
 
 and `2*u*L0=354596`. The cofactor counts are `2` and `4`, hence the
 correct absorption threshold is `8*H`. Both height branches prove
 
-\[
+```math
 c_{15}=2^{-(2+354596\,2^{173179})}>2^{-2^{173198}}.
-\]
+```
 
 The checker uses only exact integers and fractions. Its period is 240,
 with exact shifts

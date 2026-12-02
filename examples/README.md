@@ -88,19 +88,19 @@ As additional finite checks, the code constructs the integral Hermite matrices a
 The program checks the degree-three datum with canonical module rank 6, pairing rank 2, and slope 3. Its diagonal connection is
 
 $$
-\operatorname{diag}(-4,-3,-2,-5,-4,-3).
+\mathrm{diag}(-4,-3,-2,-5,-4,-3).
 $$
 
 The vector $(3+z,4z,z-3,0,0,0)$ has a Padé remainder of exact order 5, with first nonzero Taylor coefficient $1/30$. Its first three projected derivative rows at one are
 
-$$
+```math
 \begin{pmatrix}
-4&4&-2\\
--15&-8&5\\
+4&4&-2\\[0pt]
+-15&-8&5\\[0pt]
 56&12&-12
 \end{pmatrix},
 \qquad \det=8.
-$$
+```
 
 Thus this example has zero-remainder dimension $\rho=3$ inside the rank-six module, while the target rank is three. It is an exact finite test of the rank mechanism. The underlying tuple is a closed differential system, so this example alone does not test the gain for a selected tuple of smaller size than its differential closure.
 
@@ -146,7 +146,7 @@ It uses the exact enclosure
 
 $$
 \sum_{k=0}^{35}\frac1{k!}
-<e<
+\lt e<
 \sum_{k=0}^{35}\frac1{k!}+\frac1{35\cdot35!}.
 $$
 
@@ -164,10 +164,10 @@ The candidate counts include the 13 height-one checks. The full cube at $B=1000$
 
 For all three prefixes, the unique scaled minimizer up to sign is $(0,-2,1)$, of height two, with
 
-$$
+```math
 |e^3-2e^2-2e|\,2^{5/2}
 \approx0.730520113949545080418752867730064434.
-$$
+```
 
 The exact JSON numerators and denominators certify the value's strict separation from $73/100$ and from the other candidates. Decimal strings in this second program are rounded presentation approximations; only the exact rational endpoints drive its decisions.
 
@@ -175,13 +175,13 @@ The exact JSON numerators and denominators certify the value's strict separation
 
 The program verifies the polynomials
 
-$$
+```math
 \begin{aligned}
-A&=(12z+32,\;3z+11,\;3z+5),\\
-B&=(27z-27,\;27z+27),\\
+A&=(12z+32,\;3z+11,\;3z+5),\\[0pt]
+B&=(27z-27,\;27z+27),\\[0pt]
 C&=(3z-5,\;3z-11,\;12z-32),
 \end{aligned}
-$$
+```
 
 with $B_0=B_3=0$, in
 
@@ -192,14 +192,14 @@ $$
 
 Their exact vanishing orders are $(5,7,5)$, and the first nonzero Taylor coefficients are $(9/10,3/140,9/10)$. The first three coefficient jets at one are
 
-$$
+```math
 \begin{pmatrix}
-66&54&-30\\
--78&0&6\\
+66&54&-30\\[0pt]
+-78&0&6\\[0pt]
 118&0&2
 \end{pmatrix},
 \qquad \det=46656.
-$$
+```
 
 This computation establishes the stated finite symbolic example. It does not establish estimates for every auxiliary degree or parameter.
 
@@ -232,11 +232,11 @@ The written proof of that baseline all-height selected-tuple bound is in the man
 The new [proof subsection](../paper/sections/selected-exponential-optimization.tex)
 gives, for every nonzero integer triple,
 
-$$
+```math
 |h_0+h_1(e+e^2)+h_2e^3|
 \ge 2^{-(2+177492\,2^{86686})}H^{-5/2}
 >2^{-2^{86704}}H^{-5/2}.
-$$
+```
 
 It replaces the preceding baseline constant without changing the exponent.
 The construction uses 15 remainders and 44 polynomial components, with
@@ -310,10 +310,10 @@ to use integers. Decimal strings are presentation approximations.
 
 For either pair $(a,b)$, write $H(h)=\max_i|h_i|$ and
 
-$$
-c_{100}(a,b)=\min_{0<H(h)\le100}
+```math
+c_{100}(a,b)=\min_{0\lt H(h)\le100}
   |h_0+h_1a+h_2b|\,H(h)^{5/2}.
-$$
+```
 
 Each scan covers all $201^3-1=8{,}120{,}600$ nonzero integer triples in this
 box. It examines $20{,}200$ sign-normalized pairs $(h_1,h_2)$, certifies the
@@ -356,8 +356,8 @@ quantities instead tend to $\zeta(3)$ and $\zeta(5)$. These are distinct
 transfers, as explained in the manuscript's gamma-transfer section.
 
 The code makes both tail tests rational. Put
-$q=\sum_{k=0}^{12}1/k!<e$ and
-$L_T=(T-1).\mathrm{bit\_length}()+5\ge\log T+5$. It uses the pair-error
+$q=\sum_{k=0}^{12}1/k!\lt e$ and
+$`L_T=(T-1).\mathrm{bit\_length}()+5\ge\log T+5`$. It uses the pair-error
 upper bounds
 
 $$

@@ -26,26 +26,26 @@ chosen pair `R,kappa` with the stated local-order and slope properties.
 
 Write the system as
 
-\[
+```math
  Y'=A Y,\qquad A\in M_q(\mathbb Q(z)).
-\]
+```
 
 Let `D` be the monic least common denominator of the reduced entries of
 `A`, and put `P = D A`. Zero polynomials can be omitted from maxima of
 degrees. Define
 
-\[
+```math
  d_{\rm BCY}=\max\bigl(\deg D,\max_{i,j}\deg P_{ij}\bigr),\qquad
  d_{\rm step}=\max\bigl(0,\deg D-1,\max_{i,j}\deg P_{ij}\bigr).
-\]
+```
 
 The convention gives both degrees zero if `A=0`. Let `ell` be the
 least positive common denominator of every rational coefficient of
 `D` and of the `P_ij`, and take the integer
 
-\[
+```math
  H=\max\left(1,\ell,\left\lceil\max_c\lvert c\rvert\right\rceil\right).
-\]
+```
 
 Here `c` ranges over those coefficients. This dominates BCY's height
 of the collection, including its common coefficient denominator. It
@@ -53,10 +53,10 @@ does not substitute a projective height for BCY's height.
 
 One universal local-order certificate is the following integer:
 
-\[
+```math
  a=2(d_{\rm BCY}+1)q,\qquad U=a^{\,a^{8q}},\qquad
- R=(2H)^U+5(d_{\rm BCY}+1)q^2.                         \tag{1}
-\]
+ R=(2H)^U+5(d_{\rm BCY}+1)q^2.                         \qquad\text{(1)}
+```
 
 BCY's final inequalities in Section 3.2, printed page 259, bound the
 orders of all coordinates of all formal solutions by `-R`. Formula
@@ -67,10 +67,10 @@ from scalar exponents to companion-system orders is on printed page
 convention is Remark 1.5 on page 246. See the precise source map below.
 More explicitly, their scalar reduction gives
 
-\[
+```math
  \mathcal E(L)\le (2H)^{\,a^{a^{7q}}},\qquad
  \mathcal R(A)\le\mathcal E(L)+5(d_{\rm BCY}+1)q^2.
-\]
+```
 
 Here `mathcal R(A)` is the largest absolute value of the nonpositive
 lower generalized-order bounds for the system. Replacing `7q` by
@@ -79,19 +79,19 @@ lower generalized-order bounds for the system. Replacing `7q` by
 Let `p` be the maximum pole order at zero of an entry of `A`, with
 `p=0` if all entries are regular there. Put
 
-\[
+```math
  \kappa=\max(0,p-1),\qquad
- c_0=\mathop{\rm res}_{z=0}\operatorname{tr} A(z),\qquad
+ c_0=\mathrm{res}_{z=0}\,\mathrm{tr}\, A(z),\qquad
  C=\max(0,\lceil c_0\rceil).
-\]
+```
 
 The residue is rational and real in the present input model. Finally
 return
 
-\[
+```math
  K=qR+C+(d_{\rm step}+\kappa+1)\binom q2,
- \qquad c_{\rm mult}(A)=\max(2,K+1).                  \tag{2}
-\]
+ \qquad c_{\rm mult}(A)=\max(2,K+1).                  \qquad\text{(2)}
+```
 
 All exponents in (1) are nested as displayed: `U = a ** (a ** (8*q))`.
 Integer powers may be represented by an exact arithmetic expression
@@ -117,20 +117,20 @@ solution coordinates.
 Let `b(z)` be a column of `q` complex polynomials of degree at most
 `m >= 0`, and define
 
-\[
+```math
  b_0=b,\qquad b_{k+1}=b_k'+A^t b_k,\qquad
  R_b(Y)=b^tY.
-\]
+```
 
 Thus `R_b(Y)^(k) = b_k^t Y`. Let `rho` be the dimension over `C` of
 the full solution space for which `R_b(Y)` is identically zero, and set
 `mu=q-rho`. Suppose `e` nonzero remainders `r_1,...,r_e` are linearly
 independent over `C` and are of Nilsson type at zero. Let
 
-\[
- S=\sum_{j=1}^e\operatorname{ord}_0(r_j),\qquad
- S\ge (m+1)\mu-\tau,\quad \tau\in\mathbb Z.          \tag{3}
-\]
+```math
+ S=\sum_{j=1}^e\mathrm{ord}_0(r_j),\qquad
+ S\ge (m+1)\mu-\tau,\quad \tau\in\mathbb Z.          \qquad\text{(3)}
+```
 
 The order is the generalized order (the smallest real part of a power
 of `z` after grouping equal formal exponential factors). An empty
@@ -138,16 +138,16 @@ family is permitted, with `S=0`.
 
 Then
 
-\[
- \tau\ge -c_{\rm mult}(A),                           \tag{4}
-\]
+```math
+ \tau\ge -c_{\rm mult}(A),                           \qquad\text{(4)}
+```
 
 and, if additionally `tau >= 0`, for every ordinary point `alpha != 0`,
 the matrix with columns
 
-\[
- b_{k-1}(\alpha),\qquad 1\le k<\tau+c_{\rm mult}(A), \tag{5}
-\]
+```math
+ b_{k-1}(\alpha),\qquad 1\le k<\tau+c_{\rm mult}(A), \qquad\text{(5)}
+```
 
 has rank `mu`. In particular it has the rank required in Theorem A.
 No upper restriction `tau <= m-c_mult(A)` is needed. Keeping that
@@ -169,10 +169,10 @@ generator has its next iterate in that span, and the Leibniz rule
 preserves the span thereafter. Consequently there are rational
 functions `a_j` such that
 
-\[
+```math
  b_\nu=\sum_{j=0}^{\nu-1}a_jb_j,
  \qquad L_b=\partial^\nu-\sum_{j=0}^{\nu-1}a_j\partial^j
-\]
+```
 
 annihilates every remainder.
 
@@ -184,9 +184,9 @@ of its remainder has rank `nu`. Existence and uniqueness for the
 ordinary scalar equation `L_b r=0` show that the remainder image is
 its entire `nu`-dimensional solution space. Hence
 
-\[
- \nu=q-\rho=\mu.                                   \tag{6}
-\]
+```math
+ \nu=q-\rho=\mu.                                   \qquad\text{(6)}
+```
 
 In particular the **first** `mu` recursion columns have rational rank
 `mu`; this conclusion does not require a multiplicity inequality.
@@ -242,10 +242,10 @@ also holds, but the uniform bound suffices.
 
 All entries of `F` have order at least `-R`. Also
 
-\[
- (\det F)'=(\operatorname{tr}A)\det F,
- \qquad \operatorname{ord}_0\det F=c_0.             \tag{7}
-\]
+```math
+ (\det F)'=(\mathrm{tr}\,A)\det F,
+ \qquad \mathrm{ord}_0\,\det F=c_0.             \qquad\text{(7)}
+```
 
 The latter identity follows by integrating the Laurent series of the
 trace: the determinant is a nonzero constant times `z^(c_0)`, an
@@ -257,20 +257,20 @@ the last `mu` rows of `F^t M`. The first `rho` rows are zero. For any
 set `I` of `mu` row indices, Cauchy--Binet therefore has just one
 possibly nonzero term:
 
-\[
+```math
  \Delta_I:=\det M_I
-   =\det\bigl((F^{-t})_{I,J}\bigr)\det W.           \tag{8}
-\]
+   =\det\bigl((F^{-t})_{I,J}\bigr)\det W.           \qquad\text{(8)}
+```
 
 Jacobi's complementary-minor identity gives
 
-\[
+```math
  \det\bigl((F^{-t})_{I,J}\bigr)
    =\pm\frac{\det F_{I^c,J^c}}{\det F},
  \qquad
- \operatorname{ord}_0\det\bigl((F^{-t})_{I,J}\bigr)
-   \ge-\rho R-c_0.                                 \tag{9}
-\]
+ \mathrm{ord}_0\,\det\bigl((F^{-t})_{I,J}\bigr)
+   \ge-\rho R-c_0.                                 \qquad\text{(9)}
+```
 
 The complementary numerator has size `rho`; if `rho=0`, its determinant
 is one. A zero minor simply has order `+infinity`.
@@ -281,18 +281,18 @@ order at least `-R`, since the coefficients `b_i` are polynomials.
 In every term of `det W`, the derivative indices are a permutation of
 `0,...,mu-1`. Their sum is `binom(mu,2)`, not `mu(mu-1)`. Thus
 
-\[
- \operatorname{ord}_0\det W
+```math
+ \mathrm{ord}_0\,\det W
    \ge S-(\mu-e)R-(\kappa+1)\binom\mu2.
-\]
+```
 
 Combining this with (8)--(9), and using `R >= 0` and `c_0 <= C`, proves
 the following bound for **every** `mu`-minor:
 
-\[
- \operatorname{ord}_0\Delta_I
-   \ge S-qR-C-(\kappa+1)\binom\mu2.                \tag{10}
-\]
+```math
+ \mathrm{ord}_0\,\Delta_I
+   \ge S-qR-C-(\kappa+1)\binom\mu2.                \qquad\text{(10)}
+```
 
 At least one such minor is nonzero by (6). No choice of a favorable
 minor at zero, and no effective computation of the original solutions,
@@ -302,39 +302,39 @@ is required.
 
 Set `v_k=D^k b_k`. The exact recurrence is
 
-\[
+```math
  v_0=b,\qquad
  v_{k+1}=D v_k'-kD'v_k+(DA^t)v_k.
-\]
+```
 
 Induction proves that each `v_k` is polynomial and
 
-\[
- \deg v_k\le m+k d_{\rm step}.                     \tag{11}
-\]
+```math
+ \deg v_k\le m+k d_{\rm step}.                     \qquad\text{(11)}
+```
 
 For a nonzero minor in (10), put `h_mu=binom(mu,2)` and
 `N_I=D^(h_mu) Delta_I`. Then `N_I` is a nonzero polynomial and
 
-\[
+```math
  \deg N_I\le\mu m+h_\mu d_{\rm step},\qquad
- \operatorname{ord}_0N_I
-   \ge S-qR-C-(\kappa+1)h_\mu.                     \tag{12}
-\]
+ \mathrm{ord}_0\,N_I
+   \ge S-qR-C-(\kappa+1)h_\mu.                     \qquad\text{(12)}
+```
 
 The second inequality discards the helpful nonnegative term
 `h_mu ord_0 D`. If `alpha != 0` is ordinary for `A`, the minimal
 denominator satisfies `D(alpha) != 0`. Hence
 
-\[
+```math
 \begin{split}
- t:=\operatorname{ord}_\alpha\Delta_I
-  &=\operatorname{ord}_\alpha N_I\ge0,\\
- t&\le\deg N_I-\operatorname{ord}_0N_I\\
-  &\le\mu m-S+qR+C+(d_{\rm step}+\kappa+1)h_\mu\\
-  &\le\tau-\mu+K.                                 \tag{13}
+ t:=\mathrm{ord}_\alpha\,\Delta_I
+  &=\mathrm{ord}_\alpha\, N_I\ge0,\\[0pt]
+ t&\le\deg N_I-\mathrm{ord}_0\,N_I\\[0pt]
+  &\le\mu m-S+qR+C+(d_{\rm step}+\kappa+1)h_\mu\\[0pt]
+  &\le\tau-\mu+K.                                 \qquad\text{(13)}
 \end{split}
-\]
+```
 
 The distinctness of zero and `alpha` is used precisely in the first
 upper bound. In particular `tau >= mu-K >= -K`, proving (4).
@@ -346,16 +346,16 @@ first `rho` columns forming the full zero-remainder space. The last
 `mu` rows of `F_alpha^t M` form a square Wronskian matrix. Write its
 determinant as `w_alpha`. The analytic version of (8) gives
 
-\[
+```math
  \Delta_I=g_I w_\alpha,
-\]
+```
 
 where `g_I` is holomorphic at `alpha`. Since the chosen minor is
 nonzero, `w_alpha` is nonzero, and
 
-\[
- 0\le s:=\operatorname{ord}_\alpha w_\alpha\le t.
-\]
+```math
+ 0\le s:=\mathrm{ord}_\alpha\, w_\alpha\le t.
+```
 
 Let `u_j` be the last `mu` coordinates of `F_alpha^t b_j`. The equation
 for the fundamental matrix implies `u_j'=u_(j+1)`. Applying the Leibniz
@@ -368,9 +368,9 @@ rank at least `mu` at `alpha`.
 By (13), `mu+s <= mu+t <= tau+K`. In the one-based notation of Theorem
 A, the necessary columns have indices
 
-\[
- 1\le k\le\tau+K<\tau+c_{\rm mult}(A),             \tag{14}
-\]
+```math
+ 1\le k\le\tau+K<\tau+c_{\rm mult}(A),             \qquad\text{(14)}
+```
 
 which proves the strict-index statement (5). All larger minors vanish
 identically over `C(z)`, hence also at an ordinary point, so the rank
@@ -387,20 +387,20 @@ Choose an integer `b` in `{0,...,deg D}` with `D(b) != 0`; one exists.
 Compute through degree `q-1` the Taylor matrix `Z` satisfying
 `Z'=-A^t Z`, `Z(b)=I`. With `t=z-b`, put
 
-\[
+```math
  v(t)=\sum_{j=0}^{q-1}e_{j+1}\frac{t^j}{j!},\qquad
- u(z)=\operatorname{Taylor}_{<q}\bigl(Z(z)v(z-b)\bigr).
-\]
+ u(z)=\mathrm{Taylor}_{\lt q}\bigl(Z(z)v(z-b)\bigr).
+```
 
 For `nabla=partial+A^t`, the matrix
 `Q=[u,nabla u,...,nabla^(q-1)u]` satisfies `Q(b)=I`. Solve
 `nabla^q u=Q c`; then
 
-\[
+```math
  L=\partial^q-\sum_{j=0}^{q-1}c_j\partial^j,\qquad
  G=Q^{-t},\qquad
  Y=G\,(y,y',\ldots,y^{(q-1)})^t.
-\]
+```
 
 This construction has bounded finite loops, with no unbounded search
 for a cyclic vector. Compute the scalar common degree `Q_L` and an
@@ -408,18 +408,18 @@ integer upper bound `H_L` for BCY's height by the same denominator
 convention as above. BCY Lemma 3.1, also reproduced as BRS equation
 (3), is dominated over `Q` by
 
-\[
+```math
  E_*=(2H_L)^V,\qquad
  V=(36(Q_L+1)q)^{9(Q_L+1)^2q^{3q}}.
-\]
+```
 
 Let `g` be the largest pole order at zero of an entry of `G`, or zero
 if none has a pole. BCY's companion-system conversion on page 252
 then permits
 
-\[
- R=E_*+(Q_L+1)q+g.                                  \tag{15}
-\]
+```math
+ R=E_*+(Q_L+1)q+g.                                  \qquad\text{(15)}
+```
 
 The term `(Q_L+1)q` is essential in this invocation of the published
 bound; it is not justified to identify a scalar generalized exponent

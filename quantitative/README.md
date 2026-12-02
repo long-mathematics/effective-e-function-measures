@@ -79,12 +79,12 @@ all `Q,delta,eta`.
 Writing `a=1-(n+1)delta`, `b=n(1+delta)` and
 `gamma=(1+eta)b/a`, the returned rational is
 
-$$
+```math
 c=\min\left\{
-\frac{1}{2J_nM_*^{\lceil M_*b\rceil}},\
+\frac{1}{2J_nM_*^{\lceil M_*b\rceil}},
 \frac{1}{2J_n(2nJ_n)^{\lceil\gamma\rceil}}
 \right\},
-$$
+```
 
 where `J_n` is the proved integer cofactor bound. The denominator is an
 exact `int/mul/pow/max` expression tree; it is not a decimal approximation.

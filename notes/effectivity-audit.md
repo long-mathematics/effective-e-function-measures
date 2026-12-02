@@ -4,10 +4,10 @@
 
 The manuscript aims to give a terminating procedure which, from certified strict rational E-functions g1, …, gn with 1, g1(1), …, gn(1) rationally independent and a positive rational epsilon, returns a positive rational constant c such that
 
-\[
+```math
  |h_0+h_1g_1(1)+\cdots+h_ng_n(1)|\geq
  c\max_i|h_i|^{-n-\varepsilon}
-\]
+```
 
 for every nonzero integer vector h. The output is an a priori all-height measure. It is not a finite numerical search certificate or a complexity claim.
 

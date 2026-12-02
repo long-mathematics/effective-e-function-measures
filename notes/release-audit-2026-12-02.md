@@ -108,11 +108,11 @@ proof and numerical implementation.
 The exponential proofs retain the baseline closed example
 `c = 1/16019107872768` and the optimized selected-value bound
 
-\[
+```math
 |h_0+h_1(e+e^2)+h_2e^3|
 \ge 2^{-(2+354596\,2^{173179})} H^{-5/2}
 >2^{-2^{173198}}H^{-5/2}.
-\]
+```
 
 The optimized checker verifies affine/quadratic continuation identities
 over all 240 residue classes; it does not extrapolate empirically from
