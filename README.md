@@ -7,13 +7,12 @@ E-values and irrationality measures for real values at algebraic arguments,
 even when the function has coefficients in a number field.
 [Original paper](https://hexagonmath.org/2612.00136v1)
 
-Hexagon published [v1](https://hexagonmath.org/abs/2612.00250v1) and issued
-submission receipt **2612.00250v2** on December 2, 2026 at 22:35 UTC.
-The 58-page revision adds the effective forms of Proposition 3 and
-Corollaries 4–5 in §7 and strengthens the all-height exponential bound in §8.3.
-The [Hexagon record](https://hexagonmath.org/abs/2612.00250) lists publicly
-available versions. The manuscript and mathematical audit are entirely
-AI-generated. The contributor reports no human understanding of the mathematics.
+Hexagon received **2612.00250v2** on December 2, 2026 at 22:35 UTC.
+The 58-page revision makes Proposition 3 and Corollaries 4–5 effective in §7
+and strengthens the all-height exponential bound in §8.3. The manuscript and
+mathematical audit are entirely AI-generated. The contributor reports no
+human understanding of the mathematics.
+[Submission receipt](https://github.com/long-mathematics/effective-e-function-measures/blob/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/hexagon-deposit-v2/receipt.json) · [Versioned Hexagon record, available after publication](https://hexagonmath.org/abs/2612.00250v2)
 
 The general algorithm has a written termination proof. The software implements
 the rational-matrix multiplicity calculation, numerical thresholds and
@@ -21,18 +20,30 @@ determinant estimates from certified fixed-module bounds, and worked examples.
 A complete implementation of the general algorithm and formal verification of
 the new proofs remain open.
 
-The PDF, TeX and example checker currently checked into this repository
-are the earlier release and reproduce its constants. The stronger bound below
-is from §8.3 of the Hexagon v2 submission.
-[Original repository snapshot](https://github.com/long-mathematics/effective-e-function-measures/tree/fef6a994a65b0c5cc44165960b232e178f79e822)
+## Exact v2 submission
 
-## Start here
+The links below pin the files to commit `d40ec9305185`. Hexagon received the
+TeX archive. The audited PDF was compiled from those same sources. The
+verification archive includes the code, recorded results, and a SHA-256 manifest.
 
 | File | Purpose |
 | --- | --- |
-| [Published manuscript and version history](https://hexagonmath.org/abs/2612.00250) | Citable versions, PDF, source, and AI disclosure |
-| [Repository PDF](output/pdf/effective-measures.pdf) | Typeset copy corresponding to the repository files |
-| [Manuscript source](paper/effective-measures.tex) | LaTeX entry point; sections are in `paper/sections/` |
+| [Audited v2 PDF](https://github.com/long-mathematics/effective-e-function-measures/blob/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/hexagon-deposit-v2/effective-measures.pdf) | Read the 58-page manuscript |
+| [Submitted TeX archive](https://github.com/long-mathematics/effective-e-function-measures/blob/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/hexagon-deposit-v2/effective-measures-source.zip) · [Browse the 15 TeX files](https://github.com/long-mathematics/effective-e-function-measures/tree/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/paper) | Exact source uploaded to Hexagon |
+| [Verification archive](https://github.com/long-mathematics/effective-e-function-measures/blob/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/hexagon-deposit-v2/verification-files.zip) | Reproduce the example and regression checks |
+| [Examples](https://github.com/long-mathematics/effective-e-function-measures/tree/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/examples) · [Multiplicity code](https://github.com/long-mathematics/effective-e-function-measures/tree/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/multiplicity) · [Threshold code](https://github.com/long-mathematics/effective-e-function-measures/tree/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/quantitative) | Browse the code used in the audit |
+| [V2 proof and citation audit](https://github.com/long-mathematics/effective-e-function-measures/blob/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/hexagon-deposit-v2/audit.md) | Review the proof checks, references, and reproduction results |
+| [Submission metadata](https://github.com/long-mathematics/effective-e-function-measures/blob/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/hexagon-deposit-v2/metadata.json) · [Receipt](https://github.com/long-mathematics/effective-e-function-measures/blob/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/hexagon-deposit-v2/receipt.json) | Verify the title, AI disclosure, license, and version identifier |
+
+The uploaded ZIP has SHA-256
+`7115203649c5e66b40a3eaf733e53e2eef533efe618c48044f6afc8fed010cf8`.
+Hexagon separately records the expanded source tree in the receipt.
+
+## Background and earlier audits
+
+| File | Purpose |
+| --- | --- |
+| [Published v1](https://hexagonmath.org/abs/2612.00250v1) | First deposited manuscript |
 | [Original release package](release/README.md) | Historical pre-deposit snapshot with archives, metadata, and hashes |
 | [Original release audit](notes/release-audit-2026-12-02.md) | Initial proof reviews, clarifications, regression run, and PDF checks |
 | [Audit record](notes/audit-2026-12-02.md) | Review scope, verification performed, and remaining limitations |
@@ -330,11 +341,11 @@ particular Bessel values, so this is a classical benchmark for the framework.
 
 ## Reproduce
 
-Use Python 3.11 or later. Install the pinned SymPy dependency for the
-symbolic checks, including the revision's number-field example. From the
-repository root run
+Use Python 3.11 or later. In a fresh clone, check out the v2 snapshot,
+install the pinned SymPy dependency, and run the verification targets.
 
 ```sh
+git switch --detach d40ec9305185a9af2a1bc2557f9922c4f42b91d0
 python -m pip install -r requirements-reproducibility.txt
 make PYTHON=python examples multiplicity-check optimization-check
 ```
@@ -344,7 +355,6 @@ revision audit, all 39 regression tests passed. The five numerical example
 records, 27 baseline multiplicity records, 43 optimized multiplicity records,
 and nine endgame records reproduced. The separate symbolic checks recover
 the quartic characteristic polynomial both by a determinant and by traces.
-The commands above run the checks available in the checked-out snapshot.
 
 The [multiplicity guide](multiplicity/README.md) and
 [threshold guide](quantitative/README.md) give individual compute/verify
