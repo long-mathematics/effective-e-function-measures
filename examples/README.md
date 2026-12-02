@@ -234,15 +234,15 @@ gives, for every nonzero integer triple,
 
 $$
 |h_0+h_1(e+e^2)+h_2e^3|
-\ge 2^{-(2+354596\,2^{173179})}H^{-5/2}
->2^{-2^{173198}}H^{-5/2}.
+\ge 2^{-(2+177492\,2^{86686})}H^{-5/2}
+>2^{-2^{86704}}H^{-5/2}.
 $$
 
 It replaces the preceding baseline constant without changing the exponent.
 The construction uses 15 remainders and 44 polynomial components, with
 `K=floor(703M/240)`. Keeping the positive row sums in the vanishing
 equations, the precise Wronskian derivative loss, and the height and error
-budgets separately reduces the starting exponent to `173179`.
+budgets separately reduces the starting exponent to `86686`.
 
 The new program checks 239 possible proper rank pairs, 57,360
 rank-pair/residue combinations, and all 240 simultaneous floor/ceiling
@@ -480,3 +480,10 @@ constant above is certified only for $H\le1000$. Near-optimal measures
 for these particular Bessel values already fall under Zudilin's 1996
 Theorem III, as documented in the manuscript and the
 [Bessel audit](../notes/bessel-example-audit.md).
+
+## Irrational roots and number-field arithmetic
+
+Run `python examples/root_measure_checks.py` for the exact common-factor examples,
+the degree-four characteristic polynomial over Q(i,√2), its independent
+reconstruction from traces, and a denominator check for a nonmaximal order.
+These checks use SymPy 1.14.

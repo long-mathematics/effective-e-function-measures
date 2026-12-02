@@ -7,9 +7,9 @@
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \usepackage{bookmark}
 \hypersetup{
-  pdftitle={Effective sharp linear independence measures for selected values of rational E-functions},
+  pdftitle={An effective form of the Chudnovsky–Fischler–Rivoal theorem on values of E-functions},
   pdfauthor={Christopher D. Long},
-  pdfsubject={Effective selected-value measures for strict rational E-functions},
+  pdfsubject={Effective linear independence and irrationality measures for E-function values},
   pdfkeywords={E-functions, linear independence measures, effectivity, differential modules}
 }
 \setlength{\emergencystretch}{2em}
@@ -39,7 +39,7 @@
 \newcommand{\sat}{\operatorname{sat}}
 \newcommand{\ad}{\operatorname{adj}}
 \newcommand{\E}{\mathcal E}
-\title{Effective sharp linear independence measures\protect\\for selected values of rational $E$-functions}
+\title{An effective form of the Chudnovsky--Fischler--Rivoal theorem on values of $E$-functions}
 \author{Christopher D. Long}
 \date{December 2, 2026}
 \begin{document}
@@ -54,6 +54,14 @@ $|h_0+\sum_{i=1}^n h_i g_i(1)|\geq cH^{-n-\varepsilon}$, where
 $H=\max_i|h_i|$, whenever the selected values together with $1$ are
 rationally independent and $h\ne0$ is integral.
 The selected functions need not form a differential system.
+For a monic polynomial of degree $d$ with certified rational $E$-values
+as coefficients, we compute a constant for rational approximation to
+every real irrational root with exponent $dt+\varepsilon$, where $t$
+is the rational rank of the coefficients including the leading $1$.
+For a strict $E$-function $F$ over a number field $K$ and a nonzero
+algebraic $\alpha$, certified bounds on conjugates and denominators give a
+computable constant with exponent $\delta(\delta+1)+\varepsilon$ for a real
+irrational $F(\alpha)$, where $\delta=[K(\alpha):\Q]$.
 The proof computes the unique largest maximal-slope differential module
 using bounded algebraic charts, value-relation algorithms, and Galois
 descent. A slope--fibre inequality supplies the required target rank
@@ -85,10 +93,17 @@ Chudnovsky, Fischler, and Rivoal \cite{CFR} establish the sharp
 linear independence exponent for an arbitrary selected tuple of rational
 $E$-values. Their result allows the selected functions to occupy a small
 part of a differential system of much larger rank and permits algebraic
-relations among the ambient functions. The case of one selected value
-is due to Fischler and Rivoal \cite{FRapprox}. The issue addressed here
-is computation of the positive constant when the input includes certified
-arithmetic bounds.
+relations among the ambient functions. Chudnovsky announced the
+selected-value bound in 1984 \cite{Chudnovsky1984}. For one selected
+value, Fischler and Rivoal prove the sharp exponent and explicitly state
+that their constant is effective \cite[Theorem~1 and p.~5]{FRapprox}.
+Brownawell obtained effective algebraic independence measures for
+systems satisfying additional hypotheses \cite[p.~232]{Brownawell}.
+Here we compute the constant for an arbitrary selected tuple from
+certified arithmetic bounds and differential equations. We also compute
+the constants in the irrationality measures of \cite[Proposition~3 and
+Corollaries~4--5]{CFR}, including at algebraic arguments and for
+coefficients in a number field.
 
 The new step is to make the differential-module selection compatible
 with both exact computation and the rank argument. The smallest-rank
@@ -166,12 +181,14 @@ bounded charts and rational constructible rank strata.
 Section~\ref{sec:effectivity} propagates the arithmetic input, specifies
 the multiplicity routine, and proves the numerical endgame.
 Section~\ref{sec:completion} assembles the terminating algorithm and
-deduces polynomial measures. Section~\ref{sec:examples} gives worked
+deduces polynomial measures. Section~\ref{sec:root-measures} treats
+irrational roots, algebraic arguments and number-field coefficients.
+Section~\ref{sec:examples} gives worked
 examples, including the explicit bound
 \[
  |h_0+h_1(e+e^2)+h_2e^3|
- \geq 2^{-(2+354596\cdot2^{173179})}H^{-5/2}
- >2^{-2^{173198}}H^{-5/2}
+ \geq 2^{-(2+177492\cdot2^{86686})}H^{-5/2}
+ >2^{-2^{86704}}H^{-5/2}
 \]
 for every nonzero integer triple.
 Subsection~\ref{sec:bessel-example} gives a rank-five Bessel input and
@@ -358,17 +375,19 @@ A rational weakening of the resulting constant is effective. The case
 $t=1$ is simply a fixed common-denominator lower bound.
 \end{proof}
 
-\paragraph{Limits of the claim.}
-The theorem is effective for certified strict rational $E$-data. It
-does not assert an arithmetic membership test, a practical running time,
-an effective exponent-zero-slack bound, or the same exponent for
-arbitrary algebraic coefficient fields. It establishes a terminating
-algorithm in principle. The accompanying software implements the
-rational-matrix multiplicity routine, the numerical threshold and
-determinant endgame from supplied certified module bounds, and the
-stated example certificates. It does not implement the full general
-algorithm.
+\paragraph{Coverage and input assumptions.}
+Corollary~\ref{cor:polynomial} gives effective forms of
+\cite[Theorem~2 and Corollaries~6--7]{CFR}: take $d=1$ for dependent
+linear forms and $s=1$ for the univariate statement. For transcendental
+$g_1(1)$ the powers through degree $d$ have rank $d+1$.
+Theorem~\ref{thm:main} treats independent rational $E$-values.
+The number-field result below concerns rational approximation to a
+single real value. All constants take certified arithmetic data and
+a positive tolerance as input. The algorithms prove termination;
+the multiplicity and numerical endgame routines and the example
+certificates have executable implementations.
 
+\input{sections/root-measures}
 \input{sections/examples}
 \input{sections/bessel-example}
 
@@ -392,11 +411,14 @@ July 2025, \href{https://arxiv.org/abs/2312.12043v2}{arXiv:2312.12043v2}.
 A. Bostan, T. Rivoal, and B. Salvy,
 \emph{Explicit degree bounds for right factors of linear differential
 operators}, \href{https://arxiv.org/abs/1906.05529v4}{arXiv:1906.05529v4}.
+Published in \emph{Bull. Lond. Math. Soc.} \textbf{53} (2021), 53--62,
+\href{https://doi.org/10.1112/blms.12396}{doi:10.1112/blms.12396}.
 
 \bibitem{FRalg}
 S. Fischler and T. Rivoal,
 \emph{Effective algebraic independence of values of $E$-functions},
-Math. Z. \textbf{305} (2023), article 48.
+Math. Z. \textbf{305} (2023), article 48,
+\href{https://doi.org/10.1007/s00209-023-03373-9}{doi:10.1007/s00209-023-03373-9}.
 \href{https://www.imo.universite-paris-saclay.fr/~stephane.fischler/iaeff.pdf}
 {Author's final version, September 20, 2023}.
 
@@ -409,6 +431,8 @@ J. \'{E}c. polytech. Math. \textbf{11} (2024), 1--18,
 \bibitem{AR}
 B. Adamczewski and T. Rivoal,
 \emph{Exceptional values of $E$-functions at algebraic points},
+Bull. Lond. Math. Soc. \textbf{50} (2018), 697--708,
+\href{https://doi.org/10.1112/blms.12168}{doi:10.1112/blms.12168}.
 \href{https://arxiv.org/abs/1708.00217}{arXiv:1708.00217}.
 
 \bibitem{DLMFgamma}
@@ -434,8 +458,8 @@ National Institute of Standards and Technology,
 V. V. Zudilin,
 \emph{Lower bounds for polynomials in the values of certain entire functions},
 Sb. Math. \textbf{187} (1996), 1791--1818,
-\href{https://www.math.ru.nl/~wzudilin/PS/polynom\$.pdf}
-{Author's copy}.
+\href{https://doi.org/10.1070/SM1996v187n12ABEH000178}
+{doi:10.1070/SM1996v187n12ABEH000178}.
 \bibitem{BCY}
 D. Bertrand, V. Chirskii, and J. Yebbou,
 \emph{Effective estimates for global relations on Euler-type series},
@@ -449,5 +473,16 @@ S. Fischler,
 J. Aust. Math. Soc. \textbf{105} (2018), 145--172,
 \href{https://www.imo.universite-paris-saclay.fr/~stephane.fischler/caract.pdf}
 {Author's copy}.
+
+\bibitem{Chudnovsky1984}
+G. V. Chudnovsky, \emph{On some applications of diophantine approximations},
+Proc. Natl. Acad. Sci. USA \textbf{81} (1984), 1926--1930,
+\href{https://doi.org/10.1073/pnas.81.6.1926}{doi:10.1073/pnas.81.6.1926}.
+
+\bibitem{Brownawell}
+W. D. Brownawell, \emph{Effectivity in independence measures for values
+of $E$-functions}, J. Austral. Math. Soc. Ser. A \textbf{39} (1985),
+227--240,
+\href{https://doi.org/10.1017/S1446788700022497}{doi:10.1017/S1446788700022497}.
 \end{thebibliography}
 \end{document}

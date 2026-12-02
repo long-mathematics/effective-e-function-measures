@@ -1,0 +1,52 @@
+{
+  "title": "An effective form of the Chudnovsky–Fischler–Rivoal theorem on values of E-functions",
+  "abstract": "We make the constant in the sharp selected-value linear independence measure of Chudnovsky--Fischler--Rivoal effective for certified strict rational $E$-data. Given differential equations, sufficient initial coefficients, geometric coefficient and common-denominator bounds, and rational $\\varepsilon>0$, we compute a rational $c>0$ such that $|h_0+\\sum_{i=1}^n h_i g_i(1)|\\geq cH^{-n-\\varepsilon}$, where $H=\\max_i|h_i|$, whenever the selected values together with $1$ are rationally independent and $h\\ne0$ is integral. The selected functions need not form a differential system. For a monic polynomial of degree $d$ with certified rational $E$-values as coefficients, we compute a constant for rational approximation to every real irrational root with exponent $dt+\\varepsilon$, where $t$ is the rational rank of the coefficients including the leading $1$. For a strict $E$-function $F$ over a number field $K$ and a nonzero algebraic $\\alpha$, certified bounds on conjugates and denominators give a computable constant with exponent $\\delta(\\delta+1)+\\varepsilon$ for a real irrational $F(\\alpha)$, where $\\delta=[K(\\alpha):\\mathbb{Q}]$. The proof computes the unique largest maximal-slope differential module using bounded algebraic charts, value-relation algorithms, and Galois descent. A slope--fibre inequality supplies the required target rank while allowing nonzero obstruction rank. We specify a one-point multiplicity constant, sharpen it using denominator orders and local spectra, and give exact numerical thresholds covering every height. The multiplicity and numerical endgame routines are implemented with checkable certificates; the full module-selection algorithm is not. Worked exponential examples include an explicit all-height bound for $(1,e+e^2,e^3)$. An appendix tracks parameter dependence and distinguishes pointwise effectivity from the additional uniform estimate needed for gamma--zeta limits. No complexity bound is asserted.",
+  "comments": "58 pages. This revision makes Proposition 3 and Corollaries 4 and 5 of Chudnovsky, Fischler and Rivoal effective, including number-field coefficients. A refined counting argument strengthens the explicit all-height exponential example.",
+  "subject": "math.NT",
+  "mscCodes": [
+    "11J82",
+    "11J91",
+    "34M15"
+  ],
+  "tags": [
+    "E-functions",
+    "effective linear independence measures",
+    "differential modules",
+    "multiplicity estimates",
+    "exact certificates"
+  ],
+  "authorshipMode": "no-human-author-claimed",
+  "authors": [
+    {
+      "name": "Christopher D. Long",
+      "orcid": "0009-0002-7614-381X"
+    }
+  ],
+  "submittingContributorIndex": 0,
+  "sponsorName": "Christopher D. Long",
+  "humanUnderstanding": "none",
+  "aiSystems": [
+    {
+      "provider": "OpenAI",
+      "model": "ChatGPT"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "Codex"
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini"
+    }
+  ],
+  "provenance": "This work is entirely AI-generated. OpenAI ChatGPT and Codex developed the mathematical arguments, wrote the manuscript and software, and checked the primary sources. Anthropic Claude and Google Gemini supplied additional review comments during development. The contributor reports that no part of the mathematical contribution has been checked and understood by a human.",
+  "correctnessConfirmed": true,
+  "communityInterestConfirmed": true,
+  "citationsConfirmed": true,
+  "license": "CC BY 4.0",
+  "rightsConfirmed": true
+}

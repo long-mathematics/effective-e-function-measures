@@ -1,0 +1,20 @@
+{
+  "draftId": "21b2fa2d-250a-42c9-85f4-5720da96e3ed",
+  "status": "processing",
+  "receipt": {
+    "draftId": "21b2fa2d-250a-42c9-85f4-5720da96e3ed",
+    "versionId": "2612.00250v2",
+    "identifier": "2612.00250",
+    "title": "An effective form of the Chudnovsky–Fischler–Rivoal theorem on values of E-functions",
+    "receivedAt": "2026-12-02 22:35:09",
+    "sourceTreeSha256": "71676897485e087a4ae65f9eb781b70e9e83c15341e0159a49eaec632d2841f3",
+    "emailStatus": "accepted"
+  },
+  "identifier": "hexagon:2612.00250",
+  "versionId": "2612.00250v2",
+  "links": {
+    "record": "/abs/2612.00250",
+    "preview": "/submit/21b2fa2d-250a-42c9-85f4-5720da96e3ed",
+    "status": "/api/v1/submissions/21b2fa2d-250a-42c9-85f4-5720da96e3ed"
+  }
+}

@@ -11,8 +11,8 @@ Let $\Lambda(h)=h_0+h_1(\euler+\euler^2)+h_2\euler^3$ and
 $H=\max_i|h_i|$. For every nonzero $h\in\Z^3$,
 \begin{equation}\label{eq:optimized-partial-constant}
  |\Lambda(h)|\geq c_{15}H^{-5/2},\qquad
- c_{15}=2^{-(2+354596\cdot2^{173179})}
-       >2^{-2^{173198}}.
+ c_{15}=2^{-(2+177492\cdot2^{86686})}
+       >2^{-2^{86704}}.
 \end{equation}
 \end{proposition}
 
@@ -32,24 +32,25 @@ normalized polynomial times its exponential; truncating the polynomial
 can only decrease that sum. There is a nonzero integer solution with
 \[
  |\pi_\nu|\leq\mathcal B_M
-   =2^{\lceil8237M/2\rceil}.
+   =2^{\lceil8237M/4\rceil}.
 \]
 Indeed, put $U=44M$ and $N=15K$. Then
 \[
  U-N\geq M/16,\qquad N\leq703M/16,
  \qquad \frac{N}{U-N}\leq703.
 \]
-The integer box $\{0,\ldots,\mathcal B_M\}^{U}$ has more than
-$\mathcal B_M^U$ elements, and its image has at most
-$(\mathcal B_M4^K+1)^N\leq(2\mathcal B_M4^K)^N$ elements.
-Pigeonholing therefore suffices because
+At order $\ell$ each of the fifteen image coordinates takes at most
+$\mathcal B_M 4^{\ell+1}+1\le(\mathcal B_M+1)4^{\ell+1}$ values.
+Thus the full image has at most
+$(\mathcal B_M+1)^N 2^{15K(K+1)}$ points. The box has
+$(\mathcal B_M+1)^U$ points, and
 \[
- \log_2\mathcal B_M\geq\frac{8237}{2}M
- >703\left(\frac{703}{120}M+1\right)
- \geq\frac{N}{U-N}(2K+1).
+ \log_2\mathcal B_M\ge\frac{8237}{4}M
+ >703\left(\frac{703}{240}M+1\right)
+ \ge\frac{15K(K+1)}{U-N}.
 \]
-The strict middle inequality has margin $11M/120-703>0$ already
-for $M\geq2^{20}$. Subtracting two equal images gives the claimed
+The strict inequality has margin $11M/240-703>0$ for $M\ge2^{20}$.
+Subtracting two equal images gives the claimed
 nonzero solution with coefficient magnitudes at most $\mathcal B_M$.
 
 Let $q$ be the dimension of the component-function span and $s$ the
@@ -115,39 +116,39 @@ Since
 where $555/2^{36}<10^{-8}$ and $\euler<11/4$, the elementary
 inequality $L!\geq(L/\euler)^L$ gives, with $X_M=M^M$,
 \begin{equation}\label{eq:optimized-partial-form-bounds}
- \mathcal A_M\leq2^{4119M}M^M,\qquad
- \mathcal E_M\leq2^{4131M}
+ \mathcal A_M\leq2^{2060M}M^M,\qquad
+ \mathcal E_M\leq2^{2071M}
  M^{-(28/15-10^{-8})M}.
 \end{equation}
 For completeness, the height exponent uses
 \[
- 6+\lceil8237M/2\rceil+4T
- \leq\frac{16475}{4}M+2223\leq4119M,
+ 6+\lceil8237M/4\rceil+4T
+ \leq\frac{4119}{2}M+2223\leq2060M,
 \]
 and the error exponent uses
 \[
- 28+\lceil8237M/2\rceil+4K
- \leq\frac{247813}{60}M+29\leq4131M.
+ 28+\lceil8237M/4\rceil+4K
+ \leq\frac{62129}{30}M+29\leq2071M.
 \]
 These two absorptions hold already for $M\geq2^{20}$.
 
 Put
 \[
- L_0=173179,\quad M_0=2^{L_0},\quad
- u=1+\frac{4119}{L_0},\quad
- w=\frac{28}{15}-\frac1{10^8}-\frac{4131}{L_0},\quad
+ L_0=86686,\quad M_0=2^{L_0},\quad
+ u=1+\frac{2060}{L_0},\quad
+ w=\frac{28}{15}-\frac1{10^8}-\frac{2071}{L_0},\quad
  \omega=w-u,\quad \eta=\frac1{10^8}.
 \]
 Then \eqref{eq:optimized-partial-form-bounds} gives
 $\mathcal A_M\leq X_M^u$ and $\mathcal E_M\leq X_M^{-w}$
 for every $M\geq M_0$. Exact rational arithmetic yields
 \[
- \omega=\frac{42551539480463}{51953700000000}>0,\qquad
+ \omega=\frac{10649529869971}{13002900000000}>0,\qquad
  \Gamma=\frac{(1+\eta)2u}{\omega}
- =\frac{106378801063788}{42551539480463}<\frac52.
+ =\frac{26623800266238}{10649529869971}<\frac52.
 \]
 The exact gap is
-$5/2-\Gamma=95274739/85103078960926>0$.
+$5/2-\Gamma=48817379/21299059739942>0$.
 For $M\geq3$,
 \[
  \frac{M\log M-(M-1)\log(M-1)}{(M-1)\log(M-1)}
@@ -168,15 +169,15 @@ determinant. Its $2$ by $2$ cofactors give
  |\Lambda(h)|\geq\frac1{4X_M^{2u}}.
 \]
 If $M=M_0$, the last bound is $c_{15}$, since
-$2uL_0=354596$. If $M>M_0$, minimality and the step estimate give
+$2uL_0=177492$. If $M>M_0$, minimality and the step estimate give
 \[
  |\Lambda(h)|>
  \frac1{4(8H)^\Gamma}
  \geq\frac1{4\cdot8^{5/2}}H^{-5/2}
  >2^{-10}H^{-5/2}>c_{15}H^{-5/2}.
 \]
-Finally $354596+2<2^{19}$ implies
-$2+354596\cdot2^{173179}<2^{173198}$, proving the displayed
+Finally $177492+2<2^{18}$ implies
+$2+177492\cdot2^{86686}<2^{86704}$, proving the displayed
 dyadic weakening.
 \end{proof}
 

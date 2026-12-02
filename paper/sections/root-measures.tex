@@ -1,0 +1,253 @@
+\section{Effective irrationality measures for roots and algebraic arguments}
+\label{sec:root-measures}
+
+\subsection{A constant common to all real irrational roots}
+
+In \cite[\S9.3]{CFR}, the estimate for a root of a monic polynomial
+uses a bound on a compact interval and the distance to the other roots.
+We compute a single rational constant from the coefficients. Factoring
+certain polynomials over $\Q$ also improves the exponent when the
+coefficients have a common rational polynomial factor in the sense below.
+
+\begin{proposition}[Effective form of Proposition~3 of \cite{CFR}]
+\label{prop:effective-roots}
+Let $d\ge1$, let $E_0,\ldots,E_{d-1}$ be certified strict rational
+$E$-data, and put
+\[
+ \chi(X)=X^d+\sum_{j<d}E_j(1)X^j,\qquad
+ t=\dim_\Q\Span_\Q\{1,E_0(1),\ldots,E_{d-1}(1)\}.
+\]
+Given rational $\varepsilon>0$, one can compute $t$ and a rational
+$c>0$ such that, simultaneously for every real irrational root
+$\lambda$ of $\chi$, every $p\in\Z$ and every integer $q\ge1$,
+\[
+   |\lambda-p/q|\ge c\,q^{-dt-\varepsilon}.
+\]
+The algorithm requires only the coefficient data, including when
+$\chi$ has repeated roots or rational roots.
+\end{proposition}
+
+\begin{proof}
+Choose a basis $b_1=1,b_2,\ldots,b_t$ from the given values and compute
+the rational coordinates of the rest as in
+Lemma~\ref{lem:alg-rank-strata}, using \cite[Theorem~4(ii)]{FRalg}
+and \cite[Theorem~2]{FRvalues}. Write
+\[
+  \chi=\sum_{i=1}^t b_i A_i(X),\quad A_i\in\Q[X],\qquad
+  G=\gcd(A_1,\ldots,A_t)\ \text{monic},\qquad B_i=A_i/G .
+\]
+Here $A_1$ is monic of degree $d$ and the other $A_i$ have smaller
+degree. Thus $R=\sum_i b_i B_i$ is monic of degree $m=d-\deg G$.
+Since $\gcd(B_1,\ldots,B_t)=1$, at each rational $x$ at least one
+$B_i(x)$ is nonzero. Their values are rational, so the independence of
+the $b_i$ gives $R(x)\ne0$. This removes all exceptional rational
+approximants in a single gcd calculation. The coefficients of $R$
+span the same rational space as those of $\chi$: division by the
+monic rational $G$ expresses each new coefficient as a rational
+linear combination of the old ones, and multiplication by $G$ gives
+the reverse inclusion. Thus the basis and its rank are reused.
+
+First consider roots of $G$. Factor it over $\Q$, retain each distinct
+irreducible factor of degree $h\ge2$ once, and clear denominators to
+give a primitive $P=\sum_{j=0}^h a_j X^j\in\Z[X]$. Linear factors
+contribute only rational roots. Choose an integer
+$S\ge2+\max_{j<h}|a_j/a_h|$ and put
+$L_P=\max(1,\sum_{j=1}^h j|a_j|S^{j-1})$.
+For a real root $\lambda$ and $|x-\lambda|\le1$, Cauchy's root bound
+gives $|x|,|\lambda|\le S$, so $|P(x)|\le L_P|x-\lambda|$. For
+$x=p/q$, the integer $q^hP(p/q)$ is nonzero by irreducibility.
+Consequently $|\lambda-p/q|\ge L_P^{-1}q^{-h}$; the same bound
+holds when $|x-\lambda|>1$. This argument permits repeated factors
+of $G$ without any loss in the exponent.
+
+If $m>0$, choose an integer $U\ge1$ bounding the absolute values of
+all coefficients of $R$. It is computable from the rational $B_i$
+and upper bounds for $|b_i|$: for coefficient bound $C_i$ as in
+Definition~\ref{def:certified-input}, one may use $C_i 3^{C_i}$.
+Put $S=2+U$, $L_R=U\sum_{j=1}^m j S^{j-1}$. For every real root
+of $R$, the same root and derivative bounds give
+$|R(x)|\le L_R|x-\lambda|$ when $|x-\lambda|\le1$.
+Take a positive common denominator $D_0$ of all coefficients of
+the $B_i$ and set
+\[
+  V=\max\Bigl(1,\max_i\sum_{j=0}^m
+                  |[X^j](D_0 B_i)|\,S^j\Bigr),\qquad
+  s=t-1+\varepsilon/m .
+\]
+For $x=p/q$ in this interval, the entries
+$v_i=D_0q^m B_i(p/q)$ are integers, have height at most $Vq^m$,
+and form a nonzero vector. Compute $c_b$ for the basis tuple by
+Theorem~\ref{thm:main} with tolerance $\varepsilon/m$; take $c_b=1$
+if $t=1$. Then
+\[
+ D_0q^m L_R|\lambda-p/q|
+ \ \ge\ \Big|\sum_i v_i b_i\Big|
+ \ \ge\ c_b(Vq^m)^{-s}.
+\]
+Thus $c_R=\min(1,c_b/(D_0 L_R V^{\lceil s\rceil}))$ works for
+every $p/q$ with exponent $mt+\varepsilon$, including points outside
+the interval. If $m=0$, the monic $R$ is $1$ and this step is omitted.
+
+Return the minimum of $1$, the constants $L_P^{-1}$, and $c_R$ when
+present. The respective exponents are $h$ and $mt+\varepsilon$;
+each is at most $dt+\varepsilon$. This proves the stated uniform
+bound, also in the vacuous case where every root is rational. All
+factorizations are of polynomials over $\Q$.
+\end{proof}
+
+For instance, if $\chi=(X-1)^2(X-\euler)$, the coordinate polynomials
+in the basis $(1,\euler)$ have gcd $(X-1)^2$. The remaining factor
+gives exponent $2+\varepsilon$ for $\euler$, compared with
+$6+\varepsilon$ from $dt+\varepsilon$. When $\chi\in\Q[X]$ the
+algorithm uses only rational factorization and derivative bounds.
+
+\subsection{Certified descent from a number field}
+
+Fix exact presentations and embeddings of a number field $K$ and a
+nonzero algebraic number $\alpha$, and put $L=K(\alpha)$,
+$\delta=[L:\Q]$. For a strict $E$-function
+$F(z)=\sum_{k\ge0} a_k z^k/k!$ with $a_k\in K$, the certified input
+consists of an annihilating differential equation over $K(z)$,
+sufficient exact initial coefficients, and integers $C,D\ge1$ with the
+following guarantees. For every embedding $\sigma:K\hookrightarrow\C$,
+$|\sigma(a_k)|\le C^{k+1}$. For each $N\ge0$ some positive integer
+$\Delta_N\le D^{N+1}$ makes $\Delta_Na_0,\ldots,\Delta_Na_N$
+algebraic integers. These are the strict arithmetic conditions in
+\cite[\S1]{FRalg} with supplied bounds. The integer $\Delta_N$ may
+depend on $N$.
+
+\begin{lemma}[Rational $E$-data for the characteristic polynomial]
+\label{lem:number-field-packet}
+From these inputs one can construct a monic polynomial
+$\Xi(z,X)\in\Q[[z]][X]$ of degree $\delta$ in $X$, with certified
+strict rational $E$-data for each coefficient, such that
+\[
+ \Xi(z,X)=\prod_{\sigma:L\hookrightarrow\C}
+       \bigl(X-F^\sigma(\sigma(\alpha)z)\bigr).
+\]
+Here $F^\sigma$ is obtained by applying $\sigma$ to the Taylor
+coefficients; the product counts embeddings with multiplicity even
+when some functions agree.
+\end{lemma}
+
+\begin{proof}
+Use the multiplication representation $M:L\longrightarrow
+\operatorname{Mat}_\delta(\Q)$ from \cite[Remark~9.9(b)]{CFR}.
+Choose an integral primitive element $\beta$ of $L$ and its power
+basis $e_j=\beta^j$, $0\le j<\delta$. Such a generator can be
+computed by enumerating rational linear combinations of field
+generators until the powers span $L$, then clearing an integer
+denominator. Put
+\[
+ U(z)=\sum_{k\ge0}M(a_k\alpha^k)\frac{z^k}{k!},\qquad
+ W=(\sigma(e_j))_{\sigma,j}.
+\]
+The Vandermonde matrix $W$ is invertible and
+$WM(x)W^{-1}=\operatorname{diag}(\sigma(x))_\sigma$ for $x\in L$.
+Summing coefficientwise shows that $\Xi=\det(XI-U(z))$ gives the
+displayed product.
+
+Here are simultaneous arithmetic bounds for all entries of $U$.
+Choose integers $A,H\ge1$ with $A\ge\max_\sigma|\sigma(\alpha)|$ and
+$H\ge\|W^{-1}\|_\infty\|W\|_\infty$, using the maximum absolute
+row-sum norm. The entries and inverses are algebraic, so rational
+upper enclosures give such integers. Diagonalization gives
+\[
+   |M(a_k\alpha^k)_{ij}|\le H C^{k+1} A^k
+                          \le (HCA)^{k+1}.
+\]
+Choose an integer $b\ge1$ with $b\alpha$ integral. Let
+$J=|\det(\operatorname{Tr}_{L/\Q}(e_i e_j))_{i,j}|$, a positive
+integer. If $x$ is integral, the coordinates of $x e_j$ in the
+power basis have denominator dividing $J$. Indeed their trace
+pairings with the $e_i$ are integers, and inversion of the trace
+matrix gives the assertion. For $0\le k\le N$ the element
+$\Delta_N b^N a_k\alpha^k$ is integral. Hence
+$J\Delta_N b^N\le(JDb)^{N+1}$ clears the entries of every coefficient
+matrix through $N$ in divided-power normalization. With a computed
+integral basis one may set the lattice denominator factor to $1$
+because multiplication by an algebraic integer preserves that basis's
+integer lattice. Its embedding matrix gives the corresponding norm bound.
+For $K=\Q$ the matrix coefficients are simply $a_k M(\alpha)^k$.
+Taking $A_0\ge\max(1,\|M(\alpha)\|_\infty)$ integral and $b_0$
+a common denominator of the entries of $M(\alpha)$ gives bounds
+$CA_0$ and $Db_0$ directly. Indeed $\Delta_N b_0^N$ clears all
+coefficients through $N$. This avoids computing embeddings in this case.
+
+For holonomy, dilate the given equation to one for $F(\alpha z)$
+by substituting $\alpha z$ and multiplying its $j$th derivative
+coefficient by $\alpha^{-j}$. Form the associated companion system
+over $L(z)$. Taking the coordinates of its series solution in the
+fixed basis gives a rational system: replace each entry of the
+connection matrix by its multiplication matrix over $\Q(z)$.
+The basis is constant under differentiation. The same system applies
+after multiplying the series solution by any $e_j$, so its coordinates
+include the entries of every column of $U$. An annihilating scalar
+equation for each entry follows by iterating its output row under
+differentiation and solving a linear dependence over $\Q(z)$.
+If the input is identically zero, its packet is given directly by
+$\Xi=X^\delta$. Sums and products in the determinant use direct sums
+and tensor products of the computed systems, with the product rule.
+The elementary coefficient bounds of Section~\ref{sec:effectivity}
+give simultaneous growth and denominator certificates for each
+resulting polynomial coefficient. One can also use the symmetric-power
+bounds in Appendix~\ref{sec:parameters} for the monomials.
+To avoid expanding the determinant, compute the field-series powers
+$F(\alpha z)^j$ successively for $1\le j\le\delta$ and take their
+field traces coefficientwise. Diagonalization identifies these traces
+with the power sums of the displayed conjugate series. Newton's identities
+then recover the coefficients of $\Xi$ by finite rational sums and products.
+Each field multiplication uses the fixed rational structure constants
+of the basis, so the same closure rules certify these operations.
+
+All Taylor coefficients required by these operations are obtained from
+the original recurrence and field arithmetic. For a new scalar
+equation, substitution of an ordinary Taylor series gives a recurrence
+with polynomial coefficients in the index. Beyond the initial shifts
+and the nonnegative integer zeros of its leading recurrence
+coefficient it determines successive terms. Thus one computes how
+many initial terms to supply even if zero is singular in a derived
+presentation. The construction evaluates entire series and polynomial
+identities, so it also applies when $\alpha$ is a singular point of
+the given differential equation.
+\end{proof}
+
+\begin{corollary}[Effective forms of Corollaries~4 and 5 of \cite{CFR}]
+\label{cor:effective-algebraic-point}
+Assume $F(\alpha)$ is real and irrational, for the specified embedding.
+Let $t$ be the dimension of the rational span of the coefficients
+of $\Xi(1,X)$, including its leading $1$. For every rational
+$\varepsilon>0$ one can compute $t$ and a rational $c>0$ for which
+\[
+ \left|F(\alpha)-\frac pq\right|
+ \ge c q^{-\delta t-\varepsilon}
+ \ge c q^{-\delta(\delta+1)-\varepsilon}
+ \qquad(p\in\Z,\ q\ge1,\ q\in\Z).
+\]
+For $K=\Q$ and real $\alpha$ of degree $d$, $\delta=d$ and $t$ is
+exactly the rank $n_1(F,\alpha)$ of \cite[Corollary~4]{CFR}.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:number-field-packet}, $F(\alpha)$ is a root of
+$\Xi(1,X)$ and its coefficients are rational $E$-values with certified
+inputs. Proposition~\ref{prop:effective-roots} applies and
+$t\le\delta+1$. For $K=\Q$ the coefficients are the signed elementary
+symmetric functions of the $F(\alpha_j)$ over the conjugates $\alpha_j$
+of $\alpha$, by the product formula. Their rational span therefore has
+the claimed dimension. Letting $\varepsilon$ vary gives the original
+irrationality-exponent bounds. An earlier effective-in-principle
+estimate for values over number fields, with an exponent depending
+also on the differential-system size, is given in
+\cite[Theorem~1 and the remarks following it]{FRvalues}.
+\end{proof}
+
+For an example involving complex embeddings and an argument with a
+denominator, take $K=\Q(i)$, $\alpha=i\sqrt2/3$ and $F(z)=-iz/2$.
+Then $[K(\alpha):\Q]=4$, $F(\alpha)=\sqrt2/6$ and
+$\Xi(1,X)=(X^2-1/18)^2$. The rational-factor step retains only
+$18X^2-1$. For $\lambda=\sqrt2/6$ and $|p/q-\lambda|\le1$,
+$|p/q+\lambda|\le1+2\lambda<3/2$. The nonzero integer
+$18p^2-q^2$ then gives $|\lambda-p/q|>1/(27q^2)$, also valid
+outside this interval. The factorization recovers exponent two
+despite the repeated eigenvalues in the degree-four representation.

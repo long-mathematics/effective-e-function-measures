@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-02T22:35:10.673483+00:00",
+  "workIdentifier": "2612.00250",
+  "parentVersion": "2612.00250v1",
+  "parentStatus": "published",
+  "versionId": "2612.00250v2",
+  "submission": "processing",
+  "receipt": "receipt.json",
+  "sourceArchiveSha256": "7115203649c5e66b40a3eaf733e53e2eef533efe618c48044f6afc8fed010cf8"
+}

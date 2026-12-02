@@ -14,10 +14,10 @@ gives, for every nonzero integer triple,
 
 \[
  |\Lambda(h)|\ge c_{15}H^{-5/2},\qquad
- c_{15}=2^{-(2+354596\,2^{173179})}>2^{-2^{173198}}.
+ c_{15}=2^{-(2+177492\,2^{86686})}>2^{-2^{86704}}.
 \]
 
-This improves the earlier explicit all-height certificate
+Version 1 gave `2^(-2^173198)` for the same packet. Counting equations at each derivative order halves the leading coefficient-box exponent. Both bounds improve the earlier explicit all-height certificate
 `2^(-2^10000025)` in the same repository. The earlier proof and its
 example files are retained. The finite-height bound `73/100` through
 height 1000 is a separate result and is not used in this proof.
@@ -55,22 +55,11 @@ nonnegative. The normalized remainder equations used later in the
 Wronskian argument need not have this property and are not substituted
 into this counting step.
 
-Take `B=2^ceil(8237M/2)`. The integer box `{0,...,B}^U` has more
-than `B^U` points, whereas its image has at most
-`(B*4^K+1)^N <= (2B*4^K)^N` points. Since
-
-\[
- U-N\ge M/16,\qquad \frac{N}{U-N}\le703,
-\]
-
-the sufficient logarithmic inequality follows from
-
-\[
- \frac{8237}{2}M-
- 703\left(\frac{703}{120}M+1\right)
- =\frac{11}{120}M-703>0
- \qquad(M\ge2^{20}).
-\]
+Take `B=2^ceil(8237M/4)`. Each row of order $\ell$ has at most
+$(B+1)4^{\ell+1}$ possible images. The product over the fifteen rows
+at each order gives $(B+1)^N 2^{15K(K+1)}$ images, while the box has
+$(B+1)^U$ elements. Since $N/(U-N)\le703$, the logarithmic margin per
+free dimension is at least $11M/240-703>0$ for $M\ge2^{20}$.
 
 Subtracting two equal images supplies a nonzero integer coefficient
 vector with magnitudes at most `B`. No actual vector at the final
@@ -144,18 +133,18 @@ The exact exponent absorptions are
 
 \[
 \begin{split}
- 6+\lceil8237M/2\rceil+4T
- &\le\frac{16475}{4}M+2223\le4119M,\\
- 28+\lceil8237M/2\rceil+4K
- &\le\frac{247813}{60}M+29\le4131M.
+ 6+\lceil8237M/4\rceil+4T
+ &\le\frac{4119}{2}M+2223\le2060M,\\
+ 28+\lceil8237M/4\rceil+4K
+ &\le\frac{62129}{30}M+29\le2071M.
 \end{split}
 \]
 
 They hold already for `M>=2^20`. Consequently
 
 \[
- A_M\le2^{4119M}M^M,\qquad
- E_M\le2^{4131M}M^{-(28/15-10^{-8})M}
+ A_M\le2^{2060M}M^M,\qquad
+ E_M\le2^{2071M}M^{-(28/15-10^{-8})M}
  \quad(M\ge2^{36}).
 \]
 
@@ -165,9 +154,9 @@ Set
 
 \[
 \begin{gathered}
- L_0=173179,\qquad M_0=2^{L_0},\qquad X_M=M^M,\\
- u=1+\frac{4119}{L_0},\qquad
- w=\frac{28}{15}-10^{-8}-\frac{4131}{L_0},\qquad
+ L_0=86686,\qquad M_0=2^{L_0},\qquad X_M=M^M,\\
+ u=1+\frac{2060}{L_0},\qquad
+ w=\frac{28}{15}-10^{-8}-\frac{2071}{L_0},\qquad
  \omega=w-u,\quad\eta=10^{-8}.
 \end{gathered}
 \]
@@ -177,14 +166,14 @@ For `M>=M0`, the estimates become `A_M<=X_M^u` and
 comparisons are
 
 \[
- \omega=\frac{42551539480463}{51953700000000}>0,
+ \omega=\frac{10649529869971}{13002900000000}>0,
 \quad
  \Gamma=\frac{(1+\eta)2u}{\omega}
- =\frac{106378801063788}{42551539480463},
+ =\frac{26623800266238}{10649529869971},
 \]
 
 \[
- \frac52-\Gamma=\frac{95274739}{85103078960926}>0.
+ \frac52-\Gamma=\frac{48817379}{21299059739942}>0.
 \]
 
 Choose the least integer `M>=M0` such that `X_M^omega>=8H`.
@@ -197,7 +186,7 @@ The individual `2 by 2` cofactor bounds give
 \]
 
 The threshold is `8H`, matching the error coefficient 4. If `M=M0`,
-the lower bound is exactly `c15`, since `2uL0=354596`. If `M>M0`,
+the lower bound is exactly `c15`, since `2uL0=177492`. If `M>M0`,
 minimality and `X_M<=X_(M-1)^(1+eta)` give
 
 \[
@@ -206,7 +195,7 @@ minimality and `X_M<=X_(M-1)^(1+eta)` give
 \]
 
 The step estimate requires only `M>=1+4/eta=400000001`, already
-smaller than `2^36`. Finally `354596+2<2^19` proves the stated clean
+smaller than `2^36`. Finally `177492+2<2^18` proves the stated clean
 dyadic weakening without expanding `2^L0`.
 
 ## What the checker verifies over infinite parameter ranges
@@ -215,7 +204,7 @@ For each of the 240 residue classes, the exact shifts are
 
 \[
  K(M+240)-K(M)=703,\quad
- \log_2B(M+240)-\log_2B(M)=988440,
+ \log_2B(M+240)-\log_2B(M)=494220,
 \]
 
 \[
@@ -224,7 +213,7 @@ For each of the 240 residue classes, the exact shifts are
 \]
 
 The pigeonhole logarithmic margin is an exact quadratic in the period
-index. Its quadratic coefficient is 330; its initial values and first
+index. Its quadratic coefficient is 165; its initial values and first
 increments are positive. The other displayed arithmetic margins are
 affine in the period index, with nonnegative initial values and
 nonnegative increments. The rank, height, error, and tail margins have

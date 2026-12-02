@@ -14,6 +14,7 @@ pdf:
 
 examples:
 	mkdir -p tmp/checks
+	$(PYTHON) examples/root_measure_checks.py
 	$(PYTHON) examples/effective_e_triple.py --height 1000 --output tmp/checks/effective_e_triple_results.json
 	$(PYTHON) examples/partial_e_triple_finite_scan.py --prefixes 10 100 1000 --taylor-order 35 --output tmp/checks/partial_e_triple_finite_scan_results.json
 	$(PYTHON) examples/polyexponential_family.py --parameters 1 2 4 8 16 32 64 --height 100 --digits 70 --output tmp/checks/polyexponential_family_results.json
