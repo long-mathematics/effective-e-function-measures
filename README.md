@@ -6,7 +6,9 @@ exact exponential, polyexponential, and Bessel examples.
 
 **Status:** complete proof draft, internally audited with AI assistance. The
 new arguments have not received external peer review or formal verification.
-The general algorithm is proved to terminate but is not implemented here.
+The full selected-value algorithm is proved to terminate but is not
+implemented here. Its rational-matrix multiplicity subroutine is now
+specified, implemented, and checked separately.
 
 ## Start here
 
@@ -22,6 +24,9 @@ The general algorithm is proved to terminate but is not implemented here.
 | [Parameter and transfer audit](notes/parameter-transfer-audit.md) | Rescaling, a uniform auxiliary-degree bound, and the exact gamma–zeta comparison |
 | [Review resolution](notes/review-resolution-2026-12-02.md) | Source-checked responses to the supplied Claude and Gemini reports |
 | [Bessel example audit](notes/bessel-example-audit.md) | A rank-five Bessel input, its three selected values, and the finite certificate |
+| [Multiplicity proof audit](notes/multiplicity-proof-audit.md) | Explicit constant, zero-remainder spaces, local bounds, and termination |
+| [Multiplicity guide](multiplicity/README.md) | Input format, commands, intermediate bounds, and exact compressed integers |
+| [Multiplicity routine](multiplicity/constant.py) | Exact rational input, intermediate certificates, and verification |
 | [Examples guide](examples/README.md) | Executable certificates, commands, and their precise scope |
 
 ## The theorem
@@ -93,12 +98,44 @@ particular, optimization is over algebraic-coefficient modules; substituting
 arbitrary complex-coefficient modules would give a different problem.
 
 The follow-up review adds an explicit pairing–fiber lemma, the rational
-cyclic-closure description of `N_P`, a numbered interface for the cited
-effective multiplicity routine, and a notation guide. Direct source checks
+cyclic-closure description of `N_P`, a numbered multiplicity interface,
+and a notation guide. The subsequent extraction replaces the opaque
+multiplicity call by the explicit routine below. Direct source checks
 confirm that the Bostan–Rivoal–Salvy degree bound already uses a simultaneous
 common denominator, so the chart bound requires no additional factor of
 the rank. The review record distinguishes these clarifications from alleged
 typos that were already correct in the committed source.
+
+## Implemented multiplicity constant
+
+For every exact rational differential matrix `A` of size `q`, the routine
+returns a permissible integer
+
+$$
+c_{\mathrm{mult}}(A)
+=\max\left(2,\;1+qR+C+(d+\kappa+1)\binom q2\right).
+$$
+
+Here `d` controls polynomial degree growth, `C` is the nonnegative
+ceiling of the trace residue at zero, and `R,kappa` are certified local
+order and slope bounds. Ordinary and simple-pole inputs use direct
+local data. A scalar cyclic equation and its indicial polynomial handle
+connections regular singular at zero but displayed with higher-order poles.
+The remaining
+case uses the explicit Bertrand–Chirskii–Yebbou bound, with its precise
+height convention and scalar-to-system correction.
+
+The proof retains the full zero-remainder space and gives rank
+`q-rho`. In the one-point setting it needs no upper restriction on
+`tau`. The certificate records all intermediate rational data and a
+verifier checks their identities and bounds. Enormous fallback integers
+are represented by exact arithmetic expressions, with no floating-point
+approximation.
+
+This implements one general subroutine, not the canonical-module
+selection or the full computation of the final E-value constant.
+The [proof audit](notes/multiplicity-proof-audit.md) gives the complete
+argument and the external local-theory inputs.
 
 ## Parameter dependence and gamma–zeta tests
 
@@ -212,6 +249,18 @@ make examples
 Fresh outputs are written to the ignored `tmp/checks/` directory. The
 examples guide includes a comparison that ignores only the runtime field.
 
+The multiplicity routine additionally requires SymPy (tested with version
+1.14.0). Reproduce its symbolic checks and deterministic certificates with
+
+```sh
+make multiplicity-check
+```
+
+The [multiplicity guide](multiplicity/README.md) also gives commands to
+compute and verify a certificate for an individual rational matrix.
+The [implementation audit](notes/multiplicity-implementation-audit.md)
+records the checked inputs and exact reproduction results.
+
 To rebuild the PDF, use a working TeX Live or MiKTeX installation with
 `pdflatex`, Latin Modern, and the packages listed in the manuscript preamble:
 
@@ -227,7 +276,7 @@ are not part of the mathematical source or required on a normal installation.
 ## Review priorities
 
 The next mathematical review should concentrate on the slope–fiber argument,
-the use of a fixed ambient multiplicity constant when obstruction rank is
-nonzero, and the exact algebraic rank-stratum computation and descent.
+the explicit multiplicity proof and its certificate verifier, and the exact
+algebraic rank-stratum computation and descent.
 External review and an implementation of the general algorithm are separate
 future tasks. Improving numerical constants comes after those proof checks.

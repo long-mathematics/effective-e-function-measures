@@ -89,7 +89,10 @@ The present manuscript strengthens the input specification for the quantitative 
 
 D. Bertrand, V. Chirskii and J. Yebbou, *Effective estimates for global relations on Euler-type series*, Annales de la Faculté des sciences de Toulouse, série 6, 13(2) (2004), 241–260.
 
-This is reference [8] of FRapprox and reference [7] of FRalg. The exact external statement used in this repository is FRapprox, Theorem A plus Remark 1; the present manuscript does not claim a new proof of the underlying multiplicity theorem.
+This is reference [8] of FRapprox and reference [7] of FRalg. The original
+version of this repository invoked FRapprox, Theorem A plus Remark 1,
+as an effective subroutine. The present version proves a direct one-point
+replacement and implements its rational-matrix constant.
 
 The source chain was examined further in response to the supplied review reports:
 
@@ -97,7 +100,35 @@ The source chain was examined further in response to the supplied review reports
 - S. Fischler and T. Rivoal, [*Linear independence of values of G-functions, II: outside the disk of convergence*](https://www.imo.universite-paris-saclay.fr/~stephane.fischler/pade_fns.pdf), DOI [10.1007/s40316-020-00135-5](https://doi.org/10.1007/s40316-020-00135-5): Section 5.3 propagates those estimates to derivative-matrix ranks while retaining zero remainders. The ordinary evaluation point used here avoids its additional singular-point restrictions.
 - [Bertrand–Chirskii–Yebbou](https://www.numdam.org/item/AFST_2004_6_13_2_241_0.pdf), Theorem 1.2 and Section 3, gives effective local bounds for number-field differential systems; Section 3.2 includes a cyclic-vector reduction.
 
-The manuscript now states a numbered effective-multiplicity interface. Its input is the computed rational matrix and its output is a permissible integer `c_mult(A) >= 2`, uniform over later auxiliary polynomials. The general algorithm invokes this cited terminating subroutine. This repository has neither implemented it nor extracted a complete closed formula for its output. The source-chain check does not constitute a new proof of every local formal-classification estimate in BCY. In particular, BCY's classical constant must not be substituted numerically for the generalized constant without the intermediate propagation.
+The [multiplicity proof audit](multiplicity-proof-audit.md) and manuscript
+subsection "An explicit multiplicity routine" give the replacement:
+
+`c_mult(A) = max(2, 1 + q R + C + (d_step + kappa + 1) binomial(q,2))`.
+
+Its proof uses exact cyclic rank, formal lifting, Jacobi complementary
+minors, denominator degree accounting, and an analytic exterior-product
+argument at the ordinary evaluation point. It keeps the full
+zero-remainder space and needs no upper restriction on nonnegative
+`tau`. It does not substitute BCY's classical `n_0` for the generalized
+constant.
+
+The precise remaining external quantitative input is BCY's bound for
+the generalized orders of **all coordinates of all local formal
+solutions**. Their Remark 1.5 (printed p. 246) specifies the monic common
+denominator, degree, and nonprojective coefficient height. Section 3.1
+(pp. 252–253) converts scalar exponents to companion-system orders;
+Section 3.2 (p. 259) includes the cyclic-gauge correction. Over the
+rationals, with `a=2(d_BCY+1)q`, the safe bound used here is
+
+`R = (2H)^(a^(a^(8q))) + 5(d_BCY+1)q^2`.
+
+The intermediate exponent estimate printed on p. 259 has `7q` in
+place of `8q`, so this is an enlargement. The implemented ordinary,
+simple-pole, and scalar-Fuchs branches avoid this enormous expression
+when their hypotheses are verified. BCY's local classification and
+exponent estimate remain cited mathematical theorems; the repository
+does not claim a new proof of them. There is now no unspecified
+constant-computation algorithm inside the multiplicity subroutine.
 
 ## Standard effective algebra
 

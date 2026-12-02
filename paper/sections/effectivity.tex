@@ -165,44 +165,9 @@ equivalent starting point for all the steps below; it is particularly
 convenient when an explicit period construction already supplies the
 system.
 
+\input{sections/multiplicity}
+
 \subsection{Effective constants for a computed module}
-
-\begin{lemma}[Effective multiplicity input]
-\label{lem:effective-multiplicity-input}
-Given an exact matrix $A\in\operatorname{Mat}_q(\Q(z))$, $q\geq1$, one can compute
-an integer $c_{\mathrm{mult}}(A)\geq2$ with the following property.
-Let $m\in\Z_{\geq0}$ and let $p_1,\ldots,p_q\in\C[z]$ have degree at most $m$.
-Let $\rho$
-be the dimension of the solution space on which
-$R(Y)=\sum_i p_i y_i$ vanishes identically for $Y'=AY$.
-For any family of $\C$-linearly independent nonzero remainders $R(Y_j)$ in the
-Nilsson class at zero, the inequality
-\[
- \sum_j\operatorname{ord}_0 R(Y_j)
-       \geq(m+1)(q-\rho)-\tau,
- \qquad\tau\in\Z,
-\]
-implies $\tau\geq-c_{\mathrm{mult}}(A)$.
-If $0\leq\tau\leq m-c_{\mathrm{mult}}(A)$, the derivative coefficient
-matrix with indices $1\leq k<\tau+c_{\mathrm{mult}}(A)$ has rank at
-least $q-\rho$ at every ordinary nonzero evaluation point.
-Its $k$th column is
-$(\partial_z+A^{\mathsf t})^{k-1}(p_1,\ldots,p_q)^{\mathsf t}$.
-The returned integer is uniform over $m,p$, the solution families, and
-the zero-remainder spaces in this statement.
-\end{lemma}
-
-\begin{proof}
-This is \cite[Theorem~A and Remark~1, \S3.1]{FRapprox}, restricted to
-the exactly represented rational matrices used here.  The remark
-asserts effective computability from $A$, using the multiplicity proof
-and the effective local estimates cited there.  A permissible upper
-bound can be increased to an integer at least two: this weakens the
-first conclusion, narrows the allowed range of $\tau$, and allows more
-derivative columns.  We use this cited effective result as an external
-terminating subroutine; no implementation or separately extracted closed
-formula for its output is claimed in this note.
-\end{proof}
 
 Fix a degree $D$ and a computed rational maximal-slope module $N$ in the
 CFR construction.  Write
@@ -246,10 +211,11 @@ the fixed ambient module, before choosing $M$ or the auxiliary vector.
 Taking $m=M-1$ in that lemma and converting its derivative index $k$ to
 the zero-based index $k-1$ gives precisely the consequences
 \eqref{eq:structural-A2-first}--\eqref{eq:structural-A2-second}.
-The rank conclusion allows $\rho>0$ and is $r-\rho$.  No system depending
-on the generated submodule $N_P$ enters this computation.  In particular,
-computability is supplied by the cited effective result, not inferred
-from the assertion that the constant merely depends on the system.
+The rank conclusion allows $\rho>0$ and is $r-\rho$. No system depending
+on the generated submodule $N_P$ enters this computation. Formula
+\eqref{eq:explicit-c-mult} and its local-data routine replace the earlier
+invocation of an unspecified implementation of
+\cite[Theorem A and Remark 1]{FRapprox}.
 
 \paragraph{The reduction matrix and its minor.}
 Use the quotient coordinates of \cite[Lemma~5.1]{CFR} to form

@@ -55,10 +55,12 @@ The proof replaces the minimal-rank maximal-slope module by the unique
 largest maximal-slope module. Bounded-degree charts, algebraic-value
 relation algorithms, and Galois descent compute this module. A separate
 slope--fiber inequality allows nonzero obstruction rank in the multiplicity
-estimate. Every subsequent threshold is effective, including the initial
-height range. The argument uses the established inputs listed below; it
-does not implement their general-purpose algorithms or claim a complexity
-bound. Worked exponential and polyexponential families, and a certified
+estimate. A direct one-point minors argument gives a specified,
+implemented multiplicity constant, with independently checkable
+intermediate data and an explicit universal local bound.
+Every subsequent threshold is effective, including the initial
+height range. The full selected-value algorithm is not implemented
+and no complexity bound is claimed. Worked exponential and polyexponential families, and a certified
 finite test of selected Bessel values, are included.
 Parameter accounting distinguishes a uniform algorithm from a quantitative
 rate in a moving family, and explicit gamma--zeta tails record the
@@ -122,17 +124,21 @@ and updating $C,D$ as detailed in Section~\ref{sec:parameters}.
 
 \paragraph{Source inputs.}
 The proof uses (i) effective desingularization of rational $E$-systems;
-(ii) the effective multiplicity theorem including zero remainders;
+(ii) local formal solution theory and an explicit lower-order bound
+for rational systems;
 (iii) an effective degree bound for all monic right factors of a fixed
 rational differential operator; (iv) algorithms for algebraic relations
 of $E$-values; and (v) linear disjointness of the algebra of rational
 $E$-values from $\Qbar$. The exact sources are
-\cite[Proposition 2; Theorem A and Remark 1]{FRapprox},
+\cite[Proposition 2]{FRapprox},
+\cite[\S3.1]{Fischler2018}, \cite[\S3]{BCY},
 \cite[Theorem 1]{BRS}, \cite[Theorem 4 and Proposition 1]{FRalg}, and
 \cite[Theorem 2]{FRvalues}. The graded auxiliary-polynomial construction
 and its height estimates are the ones in \cite[Sections 3--7]{CFR}.
-We prove the new selection and rank arguments rather than assuming
-that the old minimal-rank argument applies to a maximal-rank choice.
+We prove the selection and rank arguments, and give an explicit
+one-point replacement for the multiplicity input
+\cite[Theorem A and Remark 1]{FRapprox} in
+Subsection~\ref{subsec:explicit-multiplicity}.
 
 \paragraph{Notation.}
 The following symbols distinguish the main roles throughout the proof.
@@ -314,8 +320,9 @@ The theorem is effective for certified strict rational $E$-data. It
 does not assert an arithmetic membership test, a practical running time,
 an effective exponent-zero-slack bound, or the same exponent for
 arbitrary algebraic coefficient fields. It establishes a terminating
-algorithm in principle; the repository's numerical programs implement
-only the stated example certificates, not the full general algorithm.
+algorithm in principle. The repository implements the rational-matrix
+multiplicity routine and the stated example certificates; it does
+not implement the full general algorithm.
 
 \input{sections/parameters}
 \input{sections/examples}
@@ -380,6 +387,19 @@ V. V. Zudilin,
 \emph{Lower bounds for polynomials in the values of certain entire functions},
 Sb. Math. \textbf{187} (1996), 1791--1818,
 \href{https://www.math.ru.nl/~wzudilin/PS/polynom\$.pdf}
+{Author's copy}.
+\bibitem{BCY}
+D. Bertrand, V. Chirskii, and J. Yebbou,
+\emph{Effective estimates for global relations on Euler-type series},
+Ann. Fac. Sci. Toulouse Math. (6) \textbf{13} (2004), 241--260,
+\href{https://www.numdam.org/item/AFST_2004_6_13_2_241_0.pdf}
+{Numdam full text}.
+
+\bibitem{Fischler2018}
+S. Fischler,
+\emph{Shidlovsky's multiplicity estimate and irrationality of zeta values},
+J. Aust. Math. Soc. \textbf{105} (2018), 145--172,
+\href{https://www.imo.universite-paris-saclay.fr/~stephane.fischler/caract.pdf}
 {Author's copy}.
 \end{thebibliography}
 \end{document}

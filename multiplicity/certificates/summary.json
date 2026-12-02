@@ -1,0 +1,207 @@
+{
+  "all_checks_passed": true,
+  "cases": {
+    "bessel_rank5": {
+      "branch": "simple_pole",
+      "certificate_file": "bessel_rank5.certificate.json",
+      "constant_integer": "26",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 5,
+      "input_file": "bessel_rank5.input.json",
+      "verified": true
+    },
+    "constant_rank3": {
+      "branch": "ordinary",
+      "certificate_file": "constant_rank3.certificate.json",
+      "constant_integer": "4",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 3,
+      "input_file": "constant_rank3.input.json",
+      "verified": true
+    },
+    "euler_negative_large": {
+      "branch": "simple_pole",
+      "certificate_file": "euler_negative_large.certificate.json",
+      "constant_integer": "1000001",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 1,
+      "input_file": "euler_negative_large.input.json",
+      "verified": true
+    },
+    "euler_positive_large": {
+      "branch": "simple_pole",
+      "certificate_file": "euler_positive_large.certificate.json",
+      "constant_integer": "2000001",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 1,
+      "input_file": "euler_positive_large.input.json",
+      "verified": true
+    },
+    "irregular_diagonal_rank2": {
+      "branch": "bcy_irregular",
+      "certificate_file": "irregular_diagonal_rank2.certificate.json",
+      "constant_integer": null,
+      "constant_is_exact_compressed_expression": true,
+      "dimension": 2,
+      "input_file": "irregular_diagonal_rank2.input.json",
+      "verified": true
+    },
+    "irregular_rational_height": {
+      "branch": "bcy_irregular",
+      "certificate_file": "irregular_rational_height.certificate.json",
+      "constant_integer": null,
+      "constant_is_exact_compressed_expression": true,
+      "dimension": 1,
+      "input_file": "irregular_rational_height.input.json",
+      "verified": true
+    },
+    "irregular_scalar": {
+      "branch": "bcy_irregular",
+      "certificate_file": "irregular_scalar.certificate.json",
+      "constant_integer": null,
+      "constant_is_exact_compressed_expression": true,
+      "dimension": 1,
+      "input_file": "irregular_scalar.input.json",
+      "verified": true
+    },
+    "polyexponential_rank7_T1": {
+      "branch": "simple_pole",
+      "certificate_file": "polyexponential_rank7_T1.certificate.json",
+      "constant_integer": "57",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 7,
+      "input_file": "polyexponential_rank7_T1.input.json",
+      "verified": true
+    },
+    "polyexponential_rank7_T64": {
+      "branch": "simple_pole",
+      "certificate_file": "polyexponential_rank7_T64.certificate.json",
+      "constant_integer": "57",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 7,
+      "input_file": "polyexponential_rank7_T64.input.json",
+      "verified": true
+    },
+    "regular_higher_pole2": {
+      "branch": "cyclic_fuchs",
+      "certificate_file": "regular_higher_pole2.certificate.json",
+      "constant_integer": "9",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "regular_higher_pole2.input.json",
+      "verified": true
+    },
+    "regular_higher_pole3": {
+      "branch": "cyclic_fuchs",
+      "certificate_file": "regular_higher_pole3.certificate.json",
+      "constant_integer": "12",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "regular_higher_pole3.input.json",
+      "verified": true
+    },
+    "regular_inverse_gauge_pole": {
+      "branch": "cyclic_fuchs",
+      "certificate_file": "regular_inverse_gauge_pole.certificate.json",
+      "constant_integer": "22",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "regular_inverse_gauge_pole.input.json",
+      "verified": true
+    },
+    "zero_rank2": {
+      "branch": "ordinary",
+      "certificate_file": "zero_rank2.certificate.json",
+      "constant_integer": "2",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "zero_rank2.input.json",
+      "verified": true
+    }
+  },
+  "proof_ingredient_checks": {
+    "all_checks_passed": true,
+    "euler_jet_index": {
+      "A": "4/z",
+      "S": 6,
+      "direct_bound_applies_without_upper_tau_restriction": true,
+      "jets_at_1_indices_0_through_3": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "m": 5,
+      "mu": 1,
+      "p": "z^2*(z-1)^3",
+      "returned_constant": 9,
+      "tau": 0
+    },
+    "irregular_local_loss": {
+      "A": "diag(0,z^-2)",
+      "cyclic_minor": "z^-2",
+      "flat_sectorial_expansion_misclassified_as_Nilsson": false,
+      "minor_order": -2,
+      "p": "(1,1)^t",
+      "required_exponential_rank": 1,
+      "selected_Nilsson_remainder": "1"
+    },
+    "ordinary_positive_rho": {
+      "A": "zero_rank2",
+      "S": 3,
+      "first_nonzero_jet": [
+        16,
+        32
+      ],
+      "first_nonzero_jet_index_at_2": 2,
+      "m": 5,
+      "mu": 1,
+      "p": "z^3*(z-2)^2*(1,2)^t",
+      "returned_constant": 2,
+      "rho": 1,
+      "tau": 3
+    },
+    "pade_positive_rho": {
+      "cyclic_rank_mu": 2,
+      "degree_bound_m": 5,
+      "derivatives_at_zero_0_through_11": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "-120"
+      ],
+      "first_two_columns_minor_at_1": "1",
+      "p0": "-z**5 - 30*z**4 - 420*z**3 - 3360*z**2 - 15120*z - 30240",
+      "p1": "-z**5 + 30*z**4 - 420*z**3 + 3360*z**2 - 15120*z + 30240",
+      "p2": "0",
+      "rank_equals_q_minus_rho": true,
+      "returned_constant": 4,
+      "selected_remainder": "p0+p1*exp(z)",
+      "selected_remainder_order": 11,
+      "system": "diag(0,1,2)",
+      "tau": 1,
+      "tau_equals_m_minus_constant": true,
+      "zero_remainder_dimension_rho": 1
+    },
+    "regular_higher_pole_local_loss": {
+      "A": "[[0,-2/z^3],[0,0]]",
+      "minor_order": 0,
+      "mu": 1,
+      "nonzero_minor": "-1",
+      "p": "(z^2,-1)^t",
+      "rho": 1,
+      "selected_remainder_order": 2
+    }
+  },
+  "schema": "multiplicity-example-checks-v1",
+  "scope": "Multiplicity constants and finite symbolic proof ingredients only",
+  "tested_sympy_version": "1.14.0"
+}

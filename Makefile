@@ -2,9 +2,9 @@ PYTHON ?= python3
 PDFLATEX ?= pdflatex
 PDFLATEX_FLAGS ?= -interaction=nonstopmode -halt-on-error -file-line-error
 
-.PHONY: all pdf examples clean
+.PHONY: all pdf examples multiplicity-check clean
 
-all: pdf examples
+all: pdf examples multiplicity-check
 
 pdf:
 	mkdir -p output/pdf
@@ -18,6 +18,9 @@ examples:
 	$(PYTHON) examples/partial_e_triple_finite_scan.py --prefixes 10 100 1000 --taylor-order 35 --output tmp/checks/partial_e_triple_finite_scan_results.json
 	$(PYTHON) examples/polyexponential_family.py --parameters 1 2 4 8 16 32 64 --height 100 --digits 70 --output tmp/checks/polyexponential_family_results.json
 	$(PYTHON) examples/bessel_selected_values.py --prefixes 10 100 1000 --digits 70 --output tmp/checks/bessel_selected_values_results.json
+
+multiplicity-check:
+	$(PYTHON) -m multiplicity.tests --write-certificates tmp/checks/multiplicity
 
 clean:
 	rm -f output/pdf/*.aux output/pdf/*.log output/pdf/*.out output/pdf/*.toc output/pdf/*.fls output/pdf/*.fdb_latexmk

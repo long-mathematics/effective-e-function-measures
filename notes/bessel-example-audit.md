@@ -17,9 +17,12 @@ the measure to the whole five-value system gives `4+epsilon`.
 
 The manuscript proves that all hypotheses of its effectiveness theorem
 hold. The finite computation separately returns exact rational enclosures
-and a certified constant over its specified height box. The general
-all-height algorithm, including the multiplicity-constant routine and
-canonical-module computation, has not been run on this Bessel input.
+and a certified constant over its specified height box. The subsequent
+[multiplicity extraction](multiplicity-proof-audit.md) computes
+`c_mult=26` for the rank-five base system displayed below. The
+canonical-module computation, the multiplicity constant for its resulting
+system, and the final all-height Diophantine constant remain uncomputed
+for this Bessel input.
 
 ## Certified arithmetic input
 
@@ -129,7 +132,11 @@ independent enumeration. The stored JSON explicitly labels squared
 scaled intervals and explicitly states that no all-height constant or
 general effectivity algorithm was computed.
 
-## Reproduction and document checks
+## Checks at the Bessel-example checkpoint
+
+The following checks describe commit `8565572`, before the multiplicity
+extraction. Current multiplicity and document checks are recorded in
+[the implementation audit](multiplicity-implementation-audit.md).
 
 The complete `make examples` target passed under Python 3.12.16. Fresh
 outputs for all four programs matched the four recorded JSON certificates

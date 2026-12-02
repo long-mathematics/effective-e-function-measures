@@ -1,0 +1,327 @@
+\subsection{An explicit multiplicity routine}
+\label{subsec:explicit-multiplicity}
+
+We now specify the map $A\mapsto c_{\mathrm{mult}}(A)$, including
+the local bounds on which it depends. The one-point statement needed
+here admits a direct proof using minors. In particular, it does not
+require the computation of a differential Galois group, a factor of an
+auxiliary operator depending on $p$, or a transcendental connection
+matrix. The remaining local input is an explicit bound from
+Bertrand--Chirskii--Yebbou, with elementary alternatives at a regular
+singularity.
+
+Let $A\in\operatorname{Mat}_q(\Q(z))$, $q\geq1$. Let $D\in\Q[z]$
+be the monic least common denominator of its reduced entries, and put
+$P=DA$. Define
+\begin{equation}\label{eq:mult-degree-data}
+ d=\max\bigl(0,\deg D-1,\max_{i,j}\deg P_{ij}\bigr),\qquad
+ C=\max\left(0,\left\lceil\operatorname{res}_{z=0}
+                         \operatorname{tr}A\right\rceil\right).
+\end{equation}
+Degrees of zero polynomials are omitted. Choose integers $R,\kappa\geq0$
+such that every component of every local formal solution at zero has
+generalized order at least $-R$ and exponential slope at most $\kappa$.
+Here the local expressions are finite sums of
+$\exp(Q(z^{-1/s}))z^\lambda(\log z)^j$ times power series in $z^{1/s}$;
+the generalized order is the least real part of a power exponent.
+The computation of $R,\kappa$ is specified below. Set
+\begin{equation}\label{eq:explicit-c-mult}
+ K=qR+C+(d+\kappa+1)\binom q2,\qquad
+ \boxed{\ c_{\mathrm{mult}}(A)=\max(2,K+1)\ }.
+\end{equation}
+
+\begin{lemma}[Explicit multiplicity and ordinary-point rank]
+\label{lem:effective-multiplicity-input}
+Let $p_1,\ldots,p_q\in\C[z]$ have degree at most $m\geq0$.
+For solutions of $Y'=AY$, write $R_p(Y)=\sum_i p_i y_i$ and let
+$\rho$ be the dimension of the full space of solutions whose remainder
+vanishes identically. Put $\mu=q-\rho$. Let
+$R_p(Y_1),\ldots,R_p(Y_e)$ be linearly independent nonzero remainders
+in the Nilsson class at zero. If
+\[
+ S:=\sum_{j=1}^{e}\ord_0R_p(Y_j)\geq(m+1)\mu-\tau,
+ \qquad \tau\in\Z,
+\]
+then $\tau\geq-c_{\mathrm{mult}}(A)$. If additionally $\tau\geq0$,
+then for every ordinary point $\alpha\neq0$,
+the matrix with columns
+\[
+ p^{[k]}(\alpha),\quad 0\leq k<\tau+c_{\mathrm{mult}}(A)-1,
+ \qquad
+ p^{[0]}=(p_1,\ldots,p_q)^{\mathsf t},\quad
+ p^{[k+1]}=(\partial_z+A^{\mathsf t})p^{[k]},
+\]
+has rank exactly $\mu$.
+Equivalently, its one-based column indices satisfy
+$1\leq k<\tau+c_{\mathrm{mult}}(A)$.
+The constant is uniform over $m,p$, the remainder family, and $\rho$.
+In this one-point formulation with the full zero-remainder space,
+no additional upper restriction on $\tau$ is needed.
+\end{lemma}
+
+\begin{proof}
+If $\mu=0$, the nonzero remainder family is empty, $S=0$, the
+hypothesis forces $\tau\geq0$, and the conclusions are immediate.
+Suppose $\mu>0$.
+
+\paragraph{The cyclic rank and formal lifts.}
+The first dependence in the sequence $p^{[0]},p^{[1]},\ldots$
+makes its rational-function span stable under
+$\partial_z+A^{\mathsf t}$. If its dimension is $r$, its first $r$
+columns are independent and give a scalar equation of order $r$
+annihilating every remainder. At an ordinary point where these
+columns have rank $r$, a solution has zero remainder precisely when
+its first $r$ remainder derivatives vanish. Thus its zero-remainder
+space has dimension $q-r$, so $r=\mu$. In particular
+\[
+ M=(p^{[0]},\ldots,p^{[\mu-1]})
+\]
+has rational-function rank $\mu$.
+
+Work in a common full local formal solution extension with constant
+field $\C$. The scalar cyclic equation has a $\mu$-dimensional
+solution space there. The common rational kernel
+of the first $\mu$ rows $(p^{[j]})^{\mathsf t}$ is an invariant
+submodule of the solution connection of rank $q-\mu$: differentiating
+the defining equations preserves them because the row span is stable.
+Its formal solution space therefore has dimension $q-\mu$.
+The remainder map from the $q$-dimensional formal solution space of $A$
+has precisely this kernel and hence maps onto the scalar solution space.
+The given convergent Nilsson remainders solve the scalar equation;
+their formal expansions remain linearly independent, since these
+expansions are convergent. Thus each has a formal lift. They can be completed
+with $\rho$ independent zero-remainder solutions and $\mu-e$ further
+solutions to a formal fundamental matrix $F$ for $A$.
+This is the local Picard--Vessiot transfer used in
+\cite[\S3.1]{Fischler2018}; it does not assert that every analytic
+solution of an irregular equation has a convergent power series.
+
+\paragraph{Orders of all maximal minors.}
+Arrange the first $\rho$ columns of $F$ to have zero remainder,
+and the next $e$ to give the specified remainders. Then $F^{\mathsf t}M$
+has $\rho$ zero rows and a square $\mu$-row block $W$ of nonzero
+remainder derivatives. Differentiation lowers generalized order by
+at most $\kappa+1$; for a Nilsson remainder it lowers it by at most
+one. Each term of the determinant expansion therefore gives
+\[
+ \ord_0\det W\geq
+ S-(\mu-e)R-(\kappa+1)\binom{\mu}{2}.
+\]
+Sums or cancellations can only increase this lower bound.
+
+By the determinant equation,
+$\det F$ has generalized order
+$c=\operatorname{res}_0\operatorname{tr}A$:
+it is a nonzero constant times
+$z^c\exp(Q(z^{-1}))$ times a formal unit.
+For every $\mu$-element row set $I$, Cauchy--Binet and Jacobi's
+complementary-minor identity give
+\[
+ \det M_I
+ =\det\bigl((F^{-\mathsf t})_{I,J}\bigr)\det W,\qquad
+ \det\bigl((F^{-\mathsf t})_{I,J}\bigr)
+ =\pm\frac{\det F_{I^c,J^c}}{\det F},
+ \quad J=\{\rho+1,\ldots,q\}.
+\]
+The complementary minor has size $\rho$ and order at least $-\rho R$.
+Since $c\leq C$, every nonzero maximal minor $\Delta=\det M_I$
+therefore satisfies
+\begin{equation}\label{eq:mult-minor-order}
+ \ord_0\Delta
+ \geq S-(q-e)R-C-(\kappa+1)\binom{\mu}{2}
+ \geq S-qR-C-(\kappa+1)\binom{\mu}{2}.
+\end{equation}
+The order on the left is the usual integer valuation of a rational
+function. This argument retains all $\rho$ zero-remainder solutions.
+
+\paragraph{Polynomial degree accounting.}
+Writing $p^{[k]}=v_k/D^k$ gives
+\[
+ v_{k+1}=Dv_k'-kD'v_k+P^{\mathsf t}v_k,
+ \qquad \deg(v_k)\leq m+kd.
+\]
+Thus, with $b_\mu=\binom{\mu}{2}$,
+$N_I=D^{b_\mu}\Delta$ is a nonzero polynomial of degree at most
+$\mu m+db_\mu$. Its order at zero is at least the right side of
+\eqref{eq:mult-minor-order}, since $\ord_0D\geq0$.
+Consequently
+\begin{equation}\label{eq:mult-budget}
+ S\leq\mu m+qR+C+(d+\kappa+1)b_\mu\leq\mu m+K.
+\end{equation}
+Combining this with the hypothesis gives
+$\tau\geq\mu-K\geq-c_{\mathrm{mult}}(A)$.
+
+If $\alpha\neq0$ is ordinary, minimality of $D$ gives $D(\alpha)\neq0$.
+The distinct zeros at zero and $\alpha$ of $N_I$ then imply
+\[
+ \ord_\alpha\Delta
+ \leq\deg N_I-\ord_0N_I
+ \leq\mu m-S+K
+ \leq\tau-\mu+K.
+\]
+In particular, the minimum $t$ of the orders of the nonzero maximal
+minors of $M$ at $\alpha$ satisfies the same bound.
+
+\paragraph{From a minor to derivative rank.}
+Choose an analytic fundamental matrix $F_\alpha$ with
+$F_\alpha(\alpha)=I_q$ and put $u=F_\alpha^{\mathsf t}p$.
+Then $u^{(k)}=F_\alpha^{\mathsf t}p^{[k]}$.
+The analytic exterior product
+$u\wedge u'\wedge\cdots\wedge u^{(\mu-1)}$ has order exactly $t$.
+Its $t$th derivative at $\alpha$ is nonzero. By Leibniz's rule it is
+a sum of exterior products of vectors $u^{(j)}(\alpha)$ with
+$0\leq j\leq\mu-1+t$; these vectors therefore span dimension at least
+$\mu$. At $\alpha$ they equal $p^{[j]}(\alpha)$, and
+\[
+ \mu-1+t\leq\tau+K-1
+ <\tau+c_{\mathrm{mult}}(A)-1.
+\]
+All larger minors vanish identically by the rational-function rank,
+so the numerical rank is exactly $\mu$. This proves the stated
+strict column-index convention.
+\end{proof}
+
+\paragraph{A finite computation of the local data.}
+The following branches are taken in order, using exact rational
+polynomial and matrix arithmetic.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item If $A$ is holomorphic at zero, take $R=\kappa=0$.
+\item If $A$ has at most a simple pole at zero, form the rational
+residue matrix $A_{-1}$. Take
+\[
+ \kappa=0,\qquad
+ R=\left\lceil\max_i\sum_j|(A_{-1})_{ij}|\right\rceil.
+\]
+The leading exponents of local solutions are eigenvalues of the
+residue; the displayed row norm bounds their moduli. Frobenius
+expansions, including logarithms and resonances, give the claimed
+lower order for every component.
+\item Otherwise construct a cyclic scalar equation as follows.
+Choose the first integer $b$ in $\{1,\ldots,\deg D+1\}$ with
+$D(b)\neq0$. Construct a polynomial row $\ell$ of degree at most
+$q-1$ such that
+\[
+ \ell^{[j]}(b)=e_{j+1}^{\mathsf t}\quad(0\leq j<q),\qquad
+ \ell^{[j+1]}=(\ell^{[j]})'+\ell^{[j]}A.
+\]
+Starting with $\ell=0$, at stage $j$ add
+$(z-b)^j(e_{j+1}^{\mathsf t}-\ell^{[j]}(b))/j!$.
+This fixes the $j$th condition without changing the earlier ones.
+The matrix $G$ with rows $\ell^{[0]},\ldots,\ell^{[q-1]}$ has
+$G(b)=I_q$. Compute the rational coefficients $a_j$ in
+\[
+ \ell^{[q]}+\sum_{j=0}^{q-1}a_j\ell^{[j]}=0,\qquad
+ L=\partial_z^q+\sum_{j=0}^{q-1}a_j\partial_z^j.
+\]
+For $y=\ell Y$ one has
+$Y=G^{-1}(y,y',\ldots,y^{(q-1)})^{\mathsf t}$.
+
+If $\ord_0a_j\geq j-q$ for every nonzero $a_j$, the scalar equation
+is regular singular at zero. Form its monic indicial polynomial
+\[
+ I(X)=(X)_{\underline q}+
+ \sum_{j=0}^{q-1}
+       \left.(z^{q-j}a_j)\right|_{z=0}(X)_{\underline j}
+ =X^q+\sum_{j<q}b_jX^j.
+\]
+Let
+\[
+ B=\left\lceil1+\max_{j<q}|b_j|\right\rceil,\qquad
+ g=\max\bigl(0,\max_{i,j}(-\ord_0(G^{-1})_{ij})\bigr),
+\]
+omitting zero entries in the second maximum.
+Cauchy's root bound and Frobenius theory give
+\[
+ R=B+q-1+g,\qquad \kappa=0.
+\]
+In particular this branch always succeeds if the original connection
+is regular singular at zero, even when its displayed matrix has
+higher-order poles.
+\item If the scalar Fuchs test fails, use the following universal
+bound. Put
+\[
+ d_{\rm B}=\max\bigl(\deg D,\max_{i,j}\deg P_{ij}\bigr).
+\]
+Let $\delta$ be the least common denominator of all rational
+coefficients of $D$ and $P$, and set
+\[
+ H_{\rm B}=\max\left(1,\delta,
+       \left\lceil\max|\text{coefficients of }D,P|\right\rceil\right),
+ \qquad a=2(d_{\rm B}+1)q.
+\]
+An explicit safe consequence of
+\cite[Remark 1.5, p.~246; \S3, pp.~252--259]{BCY} is
+\begin{equation}\label{eq:mult-bcy-fallback}
+ R=(2H_{\rm B})^{\,a^{\,a^{8q}}}+5(d_{\rm B}+1)q^2.
+\end{equation}
+Their height is the maximum of the common coefficient denominator
+and the largest coefficient modulus, with the monic least common
+polynomial denominator; it is not a projective height.
+Their bound for the intermediate scalar exponent uses $7q$ in the
+innermost exponent on p.~259, so the $8q$ in
+\eqref{eq:mult-bcy-fallback} is an enlargement.
+The additive term accounts for the cyclic gauge and for derivatives.
+The bound controls every solution coordinate, rather than only the
+scalar exponents.
+
+If $p_0$ is the maximal pole order of the entries of $A$ at zero,
+take $\kappa=\max(0,p_0-1)$. Indeed, in a formal solution block with
+exponential slope $s>0$ and least component order $r$, differentiation
+has leading vector order $r-s-1$, whereas multiplication by $A$
+has order at least $r-p_0$. Thus $s+1\leq p_0$.
+\end{enumerate}
+
+\paragraph{Termination and verification.}
+The degree, residue, order, denominator, norm, and height calculations
+use only finite rational arithmetic. The ordinary point
+search has at most $\deg D+1$ trials; the cyclic row construction has
+exactly $q$ stages. Invertibility is certified by $G(b)=I_q$, and the
+scalar equation, Fuchs inequalities, indicial polynomial, and inverse
+gauge are checked by rational identities. The fallback uses a fixed
+expression involving only positive integer powers and additions;
+it makes no search through prospective multiplicity constants.
+Thus every rational matrix input terminates.
+
+The program \path{multiplicity/constant.py} returns the intermediate
+data and \eqref{eq:explicit-c-mult}. Its cyclic-vector convention stores
+the transpose of the row matrix $G$ above, and its inverse-gauge field
+stores $G^{-1}$. For the universal
+fallback it retains the enormous integer as an exact arithmetic
+expression; this is a finite exact representation, not a floating-point
+approximation. Expanding the expression into an integer also terminates
+mathematically, but can be infeasible. A separate verifier checks the
+certificate's rational identities and recomputes its stated bounds.
+This routine supplies the multiplicity input; it does not implement
+the other algebraic and analytic stages of the full selected-value
+algorithm.
+
+\paragraph{Checked instances.}
+In the original derivative-coordinate Bessel system
+\eqref{eq:bessel-system}, the data are
+$q=5$, $D=z$, $d=1$, $R=1$, $C=0$, and $\kappa=0$.
+Thus the routine returns $c_{\mathrm{mult}}=26$.
+For the seven-function polyexponential system of
+Section~\ref{sec:parameters}, $D=z$, $d=1$, $R=2$, $C=\kappa=0$,
+so it returns $57$ for every nonzero rational rescaling parameter.
+For the constant system $\operatorname{diag}(0,1,2)$ it returns $4$.
+These constants concern the specified differential systems, not the
+final Diophantine measures.
+
+A higher-pole gauge tests the necessary inverse-gauge correction:
+\[
+ A=\begin{pmatrix}0&z^3\\z^{-5}&-3/z\end{pmatrix},
+ \qquad
+ G=\operatorname{diag}(1,z^3),\qquad
+ L=\partial_z^2-z^{-2}.
+\]
+Here the scalar indicial polynomial is $X^2-X-1$, its integer
+Cauchy bound is $B=2$, the inverse-gauge pole order is $g=3$,
+and $R=6$. With $d=8$, $C=\kappa=0$, the returned constant is $22$.
+Omitting $g$ would be incorrect: one solution has a component of
+order $(-7-\sqrt5)/2<-4$.
+
+The recorded tests also include positive zero-remainder rank,
+strict derivative-index boundaries, genuinely irregular systems,
+common coefficient denominators, and rejection of altered
+certificates. They test the implementation and finite symbolic
+identities; the uniform theorem is established by the proof above.

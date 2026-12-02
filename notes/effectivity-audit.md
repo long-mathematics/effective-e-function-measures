@@ -36,7 +36,7 @@ The smallest-rank maximal-slope module used by CFR is not assumed computable. Th
 
 An adjoint-orbit relation space in fixed homogeneous degree is the largest differential submodule whose ordinary fiber at one lies in the kernel of evaluation at the specified rational point. This is a finite-dimensional computation once submodule degrees are bounded. The same observation computes the common kernel T.
 
-It is unnecessary to compute an infinite-degree ideal or the entire differential Galois group. The search in the homogeneous degree terminates by the slow-growth lemma. A known termination proof is sufficient for an algorithm; a separate universal degree bound on the stopping index is not required for the claimed effectivity.
+It is unnecessary to compute an infinite-degree ideal or the entire differential Galois group. The search in the homogeneous degree terminates by the slow-growth lemma. A known termination proof is sufficient for an algorithm; a separate universal degree bound on the stopping index is not required for the claimed effectivity. The subsequent parameter section nevertheless supplies such a bound, as recorded in [the parameter audit](parameter-transfer-audit.md).
 
 Polynomial lattices are saturated before fiber evaluation. Clearing denominators of an arbitrary basis without saturation could multiply a basis vector by z − 1 and lose the correct fiber. The ordinary point and the injectivity of the saturated fiber are used explicitly.
 
@@ -52,7 +52,7 @@ The algebraic algorithms work over the algebraic numbers and use finite construc
 
 The effectivity section gives the following replacements for existential constants:
 
-- **Multiplicity constant c1:** the computed ambient system and FRapprox, Theorem A plus Remark 1, now isolated as the numbered lemma `lem:effective-multiplicity-input`. Its computability is expressly part of the cited result. It is independent of the chosen auxiliary polynomial and its generated submodule. The repository invokes this external terminating routine; it does not implement it or give a separately extracted closed formula.
+- **Multiplicity constant c1:** the explicit routine in `multiplicity/constant.py` returns `max(2,1+qR+C+(d+kappa+1)q(q-1)/2)` from the fixed rational ambient system. Its certificate gives the denominator, degree growth, trace residue, local-order and slope bounds, and any cyclic gauge/indicial data. The [multiplicity proof audit](multiplicity-proof-audit.md) proves the formula, including nonzero obstruction rank, and records the explicit BCY bound used for the universal irregular fallback. This replaces the earlier implementation dependency on FRapprox, Theorem A plus Remark 1.
 - **Reduction minor:** exact E-value relations determine a nonzero minor at one; all its Taylor coefficients and arithmetic bounds are computable.
 - **Order loss c2:** a cyclic scalar regular-singular equation and its indicial polynomial bound all adjoint orders at zero. The order of the reduction minor is found by a terminating Taylor search.
 - **Nonvanishing radius:** certified approximation gives a positive rational lower bound at one; an explicit derivative majorant gives a rational disk on which the same minor stays away from zero.
@@ -65,11 +65,11 @@ The effectivity section gives the following replacements for existential constan
 The qualitative proof of the slope–target-fiber estimate uses an auxiliary locally chosen minimal-rank module. Its existence is sufficient for that structural inequality: none of its bases or constants is passed into the numerical algorithm. This is not an ineffective constant hidden in the output.
 
 The computation list in the proposition on effective constants explicitly
-includes the cited multiplicity routine alongside finite algebra and
-certified approximation. A further source-chain check is recorded in
-[the review resolution](review-resolution-2026-12-02.md). The theorem
-does not add a supplied-multiplicity-constant hypothesis: that constant
-is computed from the rational differential matrix by the cited result.
+includes the implemented multiplicity routine alongside finite algebra and
+certified approximation. The earlier source-chain check remains recorded
+in [the review resolution](review-resolution-2026-12-02.md); its
+implementation boundary is superseded by the explicit extraction.
+The theorem does not add a supplied-multiplicity-constant hypothesis.
 
 ## What must not be claimed
 

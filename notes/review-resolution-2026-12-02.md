@@ -68,6 +68,14 @@ coordinates and normalization at the ordinary point remain essential.
 
 ## 2. The exact status of the multiplicity constant
 
+**Subsequent extraction:** the paragraphs below record the resolution at
+the time of this review. The implementation boundary they describe has
+now been removed for the multiplicity subroutine: see the
+[explicit proof audit](multiplicity-proof-audit.md) and
+[executable routine](../multiplicity/constant.py). The new proof supplies
+the actual formula and local-data algorithm, while still citing BCY's
+published local-order estimate for the general irregular case.
+
 The immediate external input is
 [FRapprox v2, Section 3.1, Theorem A and Remark 1](https://arxiv.org/pdf/2312.12043v2).
 The remark expressly asserts computability from the differential matrix;
