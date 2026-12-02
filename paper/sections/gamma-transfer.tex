@@ -1,0 +1,232 @@
+\subsection{An exact incomplete-gamma identity}
+\label{subsec:gamma-identity}
+
+Use the normalization of $\mathcal E_r$ in
+Subsection~\ref{subsec:polyexponential-family}, also with
+$\mathcal E_0(z)=e^z-1$.
+Write $\gamma_E$ for Euler's constant.  All logarithms of positive real
+numbers in this section are real logarithms.
+
+\begin{proposition}[Exact identity and signed tail]
+\label{prop:gamma-exact}
+For every $T>0$ and integer $r\geq0$,
+\begin{align}
+ \mathcal E_r(-T)&=-[u^r]\bigl(T^u\Gamma(1-u)\bigr)+R_r(T),
+ \label{eq:gamma-exact}\\
+ R_r(T)&=\frac{(-1)^r}{r!}
+       \int_T^\infty e^{-t}\log(t/T)^r\,dt,
+ &|R_r(T)|&\leq e^{-T}T^{-r}.
+ \label{eq:gamma-tail}
+\end{align}
+In particular, $(-1)^rR_r(T)>0$.
+\end{proposition}
+
+\begin{proof}
+For $|u|<1$, absolute convergence permits summation and integration:
+\begin{align*}
+ \sum_{r\geq0}\mathcal E_r(-T)u^r
+ &=\sum_{n\geq1}\frac{(-T)^n}{n!}\frac{n}{n-u}
+ =-T^u\int_0^T e^{-t}t^{-u}\,dt\\
+ &=-T^u\Gamma(1-u)
+       +\int_T^\infty e^{-t}(t/T)^{-u}\,dt.
+\end{align*}
+Extracting coefficients proves the identity.  With $t=T+s$, the inequality
+$\log(1+s/T)\leq s/T$ gives
+\[
+ |R_r(T)|\leq\frac{e^{-T}}{r!T^r}
+       \int_0^\infty e^{-s}s^r\,ds=e^{-T}T^{-r}.
+\]
+Positivity follows directly from the integral, including when $r=0$.
+\end{proof}
+
+The gamma expansion, equivalently \cite[Eq.~5.7.3]{DLMFgamma}, is
+\[
+ \log\Gamma(1-u)=\gamma_Eu+
+       \sum_{k\geq2}\frac{\zeta(k)}{k}u^k\qquad(|u|<1).
+\]
+Set $L_T=\log T+\gamma_E$ and
+$\mathcal A_r(T)=[u^r]T^u\Gamma(1-u)$.  Direct expansion gives
+\begin{align}
+ \mathcal A_3(T)
+ &=\frac{L_T^3}{6}+\frac{\pi^2L_T}{12}
+       +\frac{\zeta(3)}3,
+ \label{eq:gamma-a3}\\
+ \mathcal A_5(T)
+ &=\frac{L_T^5}{120}+\frac{\pi^2L_T^3}{72}
+       +\frac{\zeta(3)L_T^2}{6}+\frac{\pi^4L_T}{160}
+       +\frac{\pi^2\zeta(3)}{36}+\frac{\zeta(5)}5.
+ \label{eq:gamma-a5}
+\end{align}
+Thus $\mathcal E_3(-T)=-\mathcal A_3(T)+R_3(T)$ and
+$\mathcal E_5(-T)=-\mathcal A_5(T)+R_5(T)$, with both tails negative.
+The coefficient $\pi^4/160$ in \eqref{eq:gamma-a5} contains both
+$\zeta(4)/4$ and $\zeta(2)^2/8$; omitting the second contribution changes
+the formula.
+
+\subsection{What a pointwise measure transfers}
+\label{subsec:gamma-comparison}
+
+Fix $\varepsilon>0$ and write $\kappa=2+\varepsilon$.  Suppose that, at
+an admissible rational $T>0$, a positive constant $c(T)$ has been certified
+such that every nonzero $h=(h_0,h_1,h_2)\in\mathbb Z^3$, of height
+$H=\max(1,|h_0|,|h_1|,|h_2|)$, satisfies
+\[
+ |h_0+h_1\mathcal E_3(-T)+h_2\mathcal E_5(-T)|
+       \geq c(T)H^{-\kappa}.
+\]
+In particular, this premise includes linear independence of that tuple.
+The exact identity implies
+\begin{align}
+ |h_0-h_1\mathcal A_3(T)-h_2\mathcal A_5(T)|
+ &\geq c(T)H^{-\kappa}-H\Delta_{\rm raw}(T),
+ \label{eq:gamma-transfer-raw}\\
+ \Delta_{\rm raw}(T)&=|R_3(T)|+|R_5(T)|
+       \leq e^{-T}(T^{-3}+T^{-5}).\notag
+\end{align}
+The factor $H$ cannot be discarded: the maximum of
+$|h_1R_3+h_2R_5|$ over $|h_1|,|h_2|\leq H$ is exactly
+$H\Delta_{\rm raw}(T)$, attained when $h_1=h_2=H$.
+Consequently the right-hand side of \eqref{eq:gamma-transfer-raw} is
+positive exactly when
+\[
+ H^{3+\varepsilon}\Delta_{\rm raw}(T)<c(T).
+\]
+A directly checkable sufficient condition preserving half the lower bound
+is
+\begin{equation}
+ 2H^{3+\varepsilon}e^{-T}(T^{-3}+T^{-5})\leq c(T).
+ \label{eq:gamma-half-comparison}
+\end{equation}
+These are comparisons for the displayed triangle-inequality estimate,
+not necessary conditions for the target form itself to be nonzero.
+
+The target in \eqref{eq:gamma-transfer-raw} is a form in
+$1,\mathcal A_3(T),\mathcal A_5(T)$.  It retains powers of
+$\gamma_E+\log T$, even zeta values, and products such as
+$\pi^2\zeta(3)$.  It is not a form in $1,\zeta(3),\zeta(5)$ alone.
+Differentiating in $\log T$, or applying a finite difference that kills
+constants, deletes the pure terms $\zeta(3)/3$ and $\zeta(5)/5$ in the
+respective formulas.  Choosing $T$ to prescribe its logarithm does not automatically
+preserve the rational-argument hypothesis of the E-value theorem.
+
+\subsection{Rational cumulants isolate the zeta values}
+\label{subsec:gamma-cumulants}
+
+Define the rational polynomial
+\[
+ K_r(X_1,\ldots,X_r)=[u^r]
+       \log\left(1+\sum_{j=1}^rX_ju^j\right)
+\]
+and the rational-coefficient E-function
+\[
+ \mathcal Z_r(z)=rK_r(-\mathcal E_1(z),\ldots,-\mathcal E_r(z)).
+\]
+Here the logarithm is a formal power series: coefficient extraction gives
+a finite polynomial, so no analytic logarithm of an E-function is taken.
+The E-function assertion uses closure under sums and products.  In particular,
+\begin{align*}
+ K_3&=X_3-X_1X_2+X_1^3/3,\\
+ K_5&=X_5-X_1X_4-X_2X_3+X_1^2X_3+X_1X_2^2
+             -X_1^3X_2+X_1^5/5.
+\end{align*}
+For an integer $T\geq1$, the pair
+$(\mathcal Z_3(-Tz),\mathcal Z_5(-Tz))$ has simultaneous arithmetic
+certificates $C=\max(31,5T)$ and $D=1024$.
+Indeed, written in the $\mathcal E_j$, the integer polynomials
+$3K_3(-\mathcal E_1,\ldots)$ and $5K_5(-\mathcal E_1,\ldots)$ have
+absolute coefficient sums $7$ and $31$.  Every monomial in the $r$th
+polynomial has weighted degree $r$ when $\mathcal E_j$ has weight $j$.
+Consequently its divided-power coefficients through index $m$ have
+denominators dividing $\operatorname{lcm}(1,\ldots,m)^r$.
+The multinomial formula bounds the coefficient at index $m$ by
+$(2^r-1)(rT)^m$.  Using
+$\operatorname{lcm}(1,\ldots,m)\leq4^m$ gives the stated common
+certificates, including index zero.  These certificates make no assertion
+about independence of the values.  A containing differential system is
+provided by the fifth symmetric power of the seven-function packet,
+with dimension $\binom{11}{5}=462$ before any functional relations are
+removed.  Its rank and independence questions are separate from those
+of the original seven-function system.
+Since $\mathcal A_0(T)=1$, the gamma expansion gives, for $r\geq2$,
+$rK_r(\mathcal A_1(T),\ldots,\mathcal A_r(T))=\zeta(r)$.
+Thus the cumulants remove $\gamma_E+\log T$ and all lower-weight product
+terms while retaining $\zeta(r)$.
+
+\begin{proposition}[Explicit normalized tails]
+\label{prop:gamma-cumulant-tail}
+For $T\geq1$, put $B_T=\log T+5$.  For every integer $r\geq2$,
+\[
+ |\mathcal Z_r(-T)-\zeta(r)|
+       \leq r^2(2B_T)^{r-1}\frac{e^{-T}}{T}.
+\]
+In particular the sum of the errors for $r=3,5$ is at most
+\begin{equation}
+ \Delta_{\rm norm}(T)=
+       (36B_T^2+400B_T^4)\frac{e^{-T}}{T}.
+ \label{eq:gamma-normalized-tail}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The positive coefficients $a_j=[u^j]\Gamma(1-u)$ satisfy
+$a_j\leq 2^j\Gamma(1/2)<2^{j+1}\leq4^j$ for $j\geq1$.
+Multiplication by $\exp(u\log T)$ therefore gives
+$0\leq\mathcal A_j(T)\leq(\log T+4)^j$.
+By \eqref{eq:gamma-tail}, the segment joining
+$(\mathcal A_j(T))_{j=1}^r$ to $(-\mathcal E_j(-T))_{j=1}^r$ has
+coordinates bounded in absolute value by $B_T^j$.
+On this segment,
+\[
+ \frac{\partial K_r}{\partial X_j}
+ =[u^{r-j}]\left(1+\sum_{k=1}^rX_ku^k\right)^{-1},
+ \qquad
+ \left|\frac{\partial K_r}{\partial X_j}\right|
+       \leq(2B_T)^{r-j}.
+\]
+Indeed, for degree $m\geq1$, the reciprocal expansion has
+$2^{m-1}$ ordered compositions of $m$, each contributing at most $B_T^m$;
+the degree-zero coefficient is $1$.
+The polynomial mean-value identity and \eqref{eq:gamma-tail} now give
+\[
+ |\mathcal Z_r(-T)-\zeta(r)|
+ \leq r\sum_{j=1}^r e^{-T}T^{-j}(2B_T)^{r-j}
+ \leq r^2(2B_T)^{r-1}e^{-T}/T.
+\]
+\end{proof}
+
+A measure for $(1,\mathcal E_3(-T),\mathcal E_5(-T))$ does not itself
+give a measure for $(1,\mathcal Z_3(-T),\mathcal Z_5(-T))$.
+The latter tuple requires its own independence certificate and constant
+$c_{\rm norm}(T)$.  If these are available, the comparison
+$2H^{3+\varepsilon}\Delta_{\rm norm}(T)\leq c_{\rm norm}(T)$ gives
+\[
+ |h_0+h_1\zeta(3)+h_2\zeta(5)|
+       \geq\tfrac12c_{\rm norm}(T)H^{-2-\varepsilon}.
+\]
+No independence assertion for the normalized tuple is made here.
+
+\subsection{The missing uniform estimate}
+\label{subsec:gamma-uniformity}
+
+For a family of these triangle-inequality arguments, with certified error
+$\Delta(T)$ and constant $c(T)$, comparison is possible at every height
+if and only if $c(T)/\Delta(T)$ is unbounded along the admissible parameters.
+This statement concerns the uniform bounds just displayed, not all possible
+methods of studying the limiting constants.  Computability of each positive
+$c(T)$ does not imply this unboundedness.
+Writing $b(T)=-\log c(T)$ and $\Delta(T)=e^{-T}f(T)$, the half-bound test is
+\[
+ T-b(T)-\log f(T)\geq(3+\varepsilon)\log H+\log2.
+\]
+For example, a bound $b(T)\leq aT+C\log(T+2)+C$, with known
+$0\leq a<1$ and $C$, is sufficient for the error bounds above, while a
+supplied bound $c(T)=e^{-T^2}$ does not pass this test for arbitrarily
+large heights.  If all sufficiently large integers are admissible, the
+former rate yields a normalized power-measure exponent arbitrarily larger
+than $(2+\varepsilon+a)/(1-a)$, by taking $T$ proportional to $\log H$.
+Pointwise effectiveness alone supplies no such rate.
+Indeed, if a fixed nonzero integer relation of height $H_*$ held among
+$1,\zeta(3),\zeta(5)$, any valid normalized-family constants would satisfy
+$c_{\rm norm}(T)\leq H_*^{3+\varepsilon}\Delta_{\rm norm}(T)$.
+Proving unboundedness of their ratio would therefore already exclude
+every such relation; it is substantive additional arithmetic input.

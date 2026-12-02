@@ -70,7 +70,7 @@ The qualitative proof of the slope–target-fiber estimate uses an auxiliary loc
 - The general proof is not independently peer reviewed merely because its component arguments have been cross-checked during development.
 - A small exact Padé example or a finite height scan does not establish the general algorithm or its all-height conclusion.
 - In-principle effectivity does not imply that the constants are numerically useful or that every cited algorithm has a readily available implementation.
-- The current theorem is stated for strict rational E-data. Algebraic coefficient fields, arbitrary algebraic evaluation points, and uniformity in moving input families require their own explicit descent and height accounting.
+- The current theorem is stated for strict rational E-data. Algebraic coefficient fields and arbitrary algebraic evaluation points require their own explicit descent and height accounting. A uniformly certified rational family already has one uniform terminating algorithm; an asymptotic envelope or a useful uniform constant across that family is an additional quantitative claim. The parameter section makes this distinction explicit.
 - An effective E-value lower bound alone does not make an asymptotic moment theorem effective: explicit remainder constants and a verified nonzero limiting coefficient are also needed.
 
 ## Repository scope
@@ -79,4 +79,4 @@ The general differential-module and E-value result belongs in this focused repos
 
 ## Status of this audit
 
-The effectivity section is a human mathematical proof using the external results listed in `dependencies.md`. Its elementary constant propagation and all-height endgame are written out explicitly. The conclusion depends on the structural and bounded-module results proved in the other manuscript sections. The repository should retain the distinction between this written proof, implementations of particular computations, and any future formal proof.
+The effectivity section is a written mathematical proof using the external results listed in `dependencies.md`. Its elementary constant propagation and all-height endgame are written out explicitly. The conclusion depends on the structural and bounded-module results proved in the other manuscript sections. The repository should retain the distinction between this written proof, implementations of particular computations, and any future formal proof.

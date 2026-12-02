@@ -1,0 +1,184 @@
+\subsection{A parameterized polyexponential family}
+\label{subsec:polyexponential-family}
+
+For integers $s\geq1$ define
+\[
+ \mathcal E_s(z)=\sum_{n\geq1}\frac{z^n}{n!\,n^s},
+ \qquad \mathcal E_0(z)=e^z-1.
+\]
+These definitions fix the normalization; in particular $\mathcal E_s(0)=0$.
+Termwise differentiation of the absolutely convergent series gives
+\begin{equation}\label{eq:polyexp-chain}
+ z\mathcal E_s'(z)=\mathcal E_{s-1}(z)\qquad(s\geq1).
+\end{equation}
+Our selected tuple is
+\[
+ \theta(T)=\bigl(1,\mathcal E_3(-T),\mathcal E_5(-T)\bigr),\qquad T\in\Q\setminus\{0\}.
+\]
+Positive integer $T$ is the principal test family below.
+
+\begin{lemma}[Certified arithmetic data]
+\label{lem:polyexp-arithmetic}
+Write $T=a/b$ in lowest terms, with $b>0$, and set
+\[
+ C_T=\max\{1,\lceil|T|\rceil\},\qquad D_T=1024b.
+\]
+The seven functions
+\[
+ 1,\ e^{-Tz},\ \mathcal E_1(-Tz),\ldots,\mathcal E_5(-Tz)
+\]
+simultaneously have the certified coefficient bound $C_T$ and
+common-denominator bound $D_T$ of Definition~\ref{def:certified-input}.
+For $\mathcal E_s(-Tz)$ alone one may use $D_{T,s}=4^s b$.
+\end{lemma}
+
+\begin{proof}
+The divided-power coefficients of $\mathcal E_s(-Tz)$ are zero at $n=0$ and
+$(-T)^n/n^s$ at $n\geq1$.  Their magnitudes are at most $C_T^n$.
+The exponential has coefficients $(-T)^n$, and the constant function
+causes no additional denominator.
+
+Put $L_N=\operatorname{lcm}(1,\ldots,N)$ and $L_0=1$.  We record an
+elementary uniform bound.  If $N\geq2$ and $k=\lceil N/2\rceil$, then
+\[
+ L_N/L_k\ \text{divides}\ \binom{N}{\lfloor N/2\rfloor}
+       \leq2^{N-1}.
+\]
+For the divisibility, each new prime power lies in $(k,N]$, and its prime
+contributes a factor to the binomial coefficient by the factorial
+valuation formula.  There is at most one new power for each prime.
+The binomial bound follows by induction from Pascal's rule.  Induction
+now gives $L_N\leq4^{N-1}$ for $N\geq1$: the required inequality is
+$2(k-1)+N-1\leq2(N-1)$.  In particular $L_N\leq4^N$.
+The common denominator through index $N$ of the entire seven-function
+packet divides
+\[
+ b^N L_N^5\leq(1024b)^N.
+\]
+Replacing $5$ by $s$ proves the last assertion.
+\end{proof}
+
+The exact rational system is especially small.  Put
+\[
+Y_T=(1,e^{-Tz},\mathcal E_1(-Tz),\ldots,\mathcal E_5(-Tz))^{\mathsf t}.
+\]
+Then
+\begin{equation}\label{eq:polyexp-seven-system}
+ zY_T'=S_T(z)Y_T,\qquad
+ S_T(z)=
+ \begin{pmatrix}
+ 0&0&0&0&0&0&0\\
+ 0&-Tz&0&0&0&0&0\\
+ -1&1&0&0&0&0&0\\
+ 0&0&1&0&0&0&0\\
+ 0&0&0&1&0&0&0\\
+ 0&0&0&0&1&0&0\\
+ 0&0&0&0&0&1&0
+ \end{pmatrix}.
+\end{equation}
+Its only possible finite singularity is $0$, which is regular singular;
+the residue is nilpotent and all its eigenvalues are zero.  If
+$A=\max\{|a|,b\}$, the integer polynomial matrix $bS_T$ has degree at
+most one and coefficient height at most $A$.  For positive integer $T$,
+the packet therefore has rank $7$, coefficient bound $T$, denominator
+bound $1024$, and polynomial-matrix height $T$.
+
+\begin{lemma}[Functional and value independence]
+\label{lem:polyexp-independence}
+For every $T\ne0$, the seven functions in
+\eqref{eq:polyexp-seven-system} are linearly independent over $\C(z)$.
+For every nonzero algebraic $T$, the seven values
+$1,e^{-T},\mathcal E_1(-T),\ldots,\mathcal E_5(-T)$ are linearly independent over $\Qbar$.
+In particular, $\theta(T)$ is independent over both $\Q$ and $\Qbar$.
+\end{lemma}
+
+\begin{proof}
+It suffices first to consider the unscaled functions.  Suppose
+\[
+ P_0(z)+P_e(z)e^z+\sum_{s=1}^5P_s(z)\mathcal E_s(z)=0,
+ \qquad P_0,P_e,P_s\in\C[z].
+\]
+Write $P_s=\sum_k p_{s,k}z^k$, and similarly for $P_e$.
+For every integer $n$ larger than all the polynomial degrees,
+comparison of divided-power coefficients gives
+\[
+ \sum_{s=1}^5\sum_k p_{s,k}\frac{(n)_k}{(n-k)^s}
+       +\sum_k p_{e,k}(n)_k=0,
+ \qquad (X)_k=X(X-1)\cdots(X-k+1),\quad (X)_0=1.
+\]
+Thus the corresponding rational function of $X$ vanishes identically.
+At $X=k$, its pole of highest order first forces $p_{5,k}=0$, since
+$(k)_k=k!\ne0$.  Descending through the pole orders gives
+$p_{s,k}=0$ for every $s,k$; terms with another index have no pole at
+$X=k$.  The remaining falling-factorial polynomials are independent,
+so $P_e=0$, and then $P_0=0$.  Clearing denominators proves independence
+over $\C(z)$.  Nonzero linear rescaling preserves this independence.
+
+The arithmetic lemma and the system show that the unscaled functions
+are strict rational $E$-functions.  Apply Beukers' lifting theorem in
+the form \cite[Theorem~3]{FRalg}, at the nonzero algebraic point $-T$.
+A linear relation between the values would lift to a linear relation
+between the functions, since the system is ordinary there.  The
+functional independence just proved excludes that relation.
+\end{proof}
+
+This system already has the singularity structure required by the main
+construction, so no initial desingularization is needed.  On
+$|z-1|\leq1/2$, its connection matrix has maximum row-sum norm at most
+$\max(|T|,4)$.  A logarithmic Frobenius fundamental matrix at zero has no
+negative powers, because the residue is nilpotent with all exponents
+zero.  Thus $\mu=0$ is a permissible lower bound in the computation of
+$c_2$, and $c_2=\operatorname{ord}_0\delta_0$ suffices for this family.
+For $n=2,k=7$, \eqref{eq:parameter-degree-cap} specializes to
+$D\leq\lceil7200/\delta^2\rceil$, independently of $T$.
+
+The differential closure of the selected three functions has rank
+exactly $7$.  Indeed, repeated application of $z\partial_z$ to
+$\mathcal E_5(-Tz)$ produces $\mathcal E_4(-Tz),\ldots,\mathcal E_1(-Tz)$ and $e^{-Tz}-1$.
+Together with $1$ these give every function in the independent packet.
+This makes the family a selected-value test with a larger differential
+closure, for every nonzero rational parameter.
+
+\begin{corollary}[A uniform algorithm in the parameter]
+\label{cor:polyexp-effective-family}
+There is a single terminating algorithm which, on input
+$T\in\Q\setminus\{0\}$ and rational $\varepsilon>0$, returns
+$c(T,\varepsilon)\in\Q_{>0}$ such that
+\[
+ |h_0+h_1\mathcal E_3(-T)+h_2\mathcal E_5(-T)|
+ \geq c(T,\varepsilon)\,H^{-2-\varepsilon},
+ \qquad h\in\Z^3\setminus\{0\},\quad H=\max_i|h_i|.
+\]
+\end{corollary}
+\begin{proof}
+The displayed series, system, and arithmetic bounds give certified input
+data effectively from the numerator and denominator of $T$.
+Lemma~\ref{lem:polyexp-independence} verifies the independence hypothesis
+for every such parameter.  Apply Theorem~\ref{thm:main} with $n=2$.
+\end{proof}
+
+The constant is allowed to depend on $T$; the uniform assertion concerns
+the single algorithm.  A constant valid for all integers $1\leq T\leq B$
+is obtained by taking the minimum of its finitely many outputs.  No
+numerical value of $c(T,\varepsilon)$ is computed in this subsection.
+
+\subsection{Sharper product bounds for a common parameter}
+\label{subsec:parameter-bookkeeping}
+
+For the parameterized packet sharper bookkeeping is available.  Every
+monomial of degree at most $q\geq1$ in its seven functions simultaneously
+has bounds
+\[
+ C_{T,q}=\max\{1,\lceil q|T|\rceil\},\qquad
+ D_{T,q}=b\,4^{5q}.
+\]
+All terms of a divided-power convolution of total index $N$ carry the
+same factor $(-T)^N$; their remaining denominator divides $L_N^{5q}$.
+The multinomial theorem bounds their magnitudes by $(q|T|)^N$.
+The vector of degree-$q$ monomials satisfies the $q$th symmetric-power
+system of \eqref{eq:polyexp-seven-system}, of dimension $\binom{q+6}{6}$;
+its differential span has rank at most this number.
+In these monomial coordinates the polynomial matrix $bS_T^{[q]}$ has
+degree at most one and coefficient height at most $q\max\{|a|,b\}$.
+The constant coordinate allows monomials of lower degree to be included
+by padding with factors of $1$.

@@ -19,6 +19,7 @@ The general algorithm is proved to terminate but is not implemented here.
 | [Structural audit](notes/structural-audit.md) | Canonical module, descent, and the modified rank argument |
 | [Algorithm audit](notes/algorithm-audit.md) | Bounded charts, exact rank strata, and termination |
 | [Effectivity audit](notes/effectivity-audit.md) | Arithmetic input, analytic constants, and all-height estimates |
+| [Parameter and transfer audit](notes/parameter-transfer-audit.md) | Rescaling, a uniform auxiliary-degree bound, and the exact gamma–zeta comparison |
 | [Examples guide](examples/README.md) | Executable certificates, commands, and their precise scope |
 
 ## The theorem
@@ -88,6 +89,42 @@ The proof has four linked parts:
 The audit notes record the hypotheses and interfaces for each step. In
 particular, optimization is over algebraic-coefficient modules; substituting
 arbitrary complex-coefficient modules would give a different problem.
+
+## Parameter dependence and gamma–zeta tests
+
+The manuscript now tracks rational rescaling, derivative order, polynomial
+degree, coefficient and denominator certificates, ambient rank, and epsilon.
+It also gives an explicit upper bound on the auxiliary degree search. Thus
+the degree and auxiliary ranks can be bounded independently of the evaluation
+parameter for a fixed-size family and fixed epsilon.
+
+For
+
+$$
+\mathcal E_s(z)=\sum_{n\ge1}\frac{z^n}{n!n^s},
+$$
+
+the family `(1, E_3(-T), E_5(-T))` has a proved uniform algorithm for its
+all-height constant. At positive integer `T`, the containing system has
+exact rank 7 and simultaneous input bounds `C=T`, `D=1024`. This is a
+uniform computability statement; no asymptotic rate for the output constant
+has been proved or computed.
+
+Rational polynomial cumulants also give E-functions `Z_3,Z_5` converging to
+`zeta(3),zeta(5)` with explicit exponential tails. These new functions require
+their own independence and all-height constant analysis. The exact example
+program tests both families at `T=1,2,4,8,16,32,64`, through height 100. At
+`T=32,64`, its normalized tail comparison certifies the finite statement
+
+$$
+|h_0+h_1\zeta(3)+h_2\zeta(5)|>27/10^6
+\qquad(0<\max_i|h_i|\le100).
+$$
+
+The missing all-height transfer estimate is stated precisely in the
+[parameter audit](notes/parameter-transfer-audit.md). These computations
+do not establish that estimate or a new all-height independence result
+for the limiting constants.
 
 ## Examples
 

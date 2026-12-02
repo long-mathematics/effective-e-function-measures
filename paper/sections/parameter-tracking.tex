@@ -1,0 +1,203 @@
+\subsection{Uniform computation and quantitative dependence}
+\label{subsec:parameter-uniformity}
+
+Theorem~\ref{thm:main} gives one procedure for all valid certified inputs,
+not a separate existence argument for each input.  Fix deterministic
+versions of its algebraic algorithms, orders on the finite chart choices,
+and a rule for selecting the first certified nonzero minor.  The output is
+then a computable function of the full input description and the positive
+rational $\varepsilon$.  The full description includes the differential
+equations, initial values, selected coordinates, and the supplied
+arithmetic bounds.  Different valid descriptions or certificates for the
+same functions may give different output constants.
+
+This uniform computable procedure is distinct from a proved asymptotic
+upper bound for the size of its output in terms of a rescaling parameter
+or input bit length.  No polynomial, exponential, or fixed iterated
+exponential envelope of that kind is established here.  The general
+procedure is not implemented in this repository; the executable examples
+are the particular certificates described in Section~\ref{sec:examples}.
+
+\subsection{Rescaling and elementary arithmetic operations}
+\label{subsec:parameter-rescaling}
+
+Let $F(z)=\sum_{m\geq0}a_mz^m/m!$ have certified bounds $C,D\geq1$.
+Write a nonzero rational rescaling as $T=p/q$ in lowest terms, $q>0$, and
+put $U_T=\max(1,\lceil|T|\rceil)$.  Then
+\begin{equation}
+\label{eq:parameter-rescaling-bounds}
+ C_T=CU_T,\qquad D_T=Dq
+\end{equation}
+are valid bounds for $F(Tz)$.  Indeed its divided-power coefficients are
+$T^ma_m$, and $q^m\operatorname{den}(a_0,\ldots,a_m)$ clears all
+coefficients through index $m$.  Thus magnitude and denominator dependence
+must be recorded separately, even when $|T|$ is small.
+
+The differential system must also be transformed.  If $f'=A(z)f$, then
+$f(Tz)'=TA(Tz)f(Tz)$.  In the desingularized notation,
+\begin{equation}
+\label{eq:parameter-system-rescaling}
+ A(z)=z^{-i_0}S_0(z)
+ \quad\Longrightarrow\quad
+ S_{0,T}(z)=T^{1-i_0}S_0(Tz).
+\end{equation}
+The differential rank and polynomial matrix degree are unchanged by
+nonzero dilation; the rational coefficient heights need not be.  If
+$S_0(z)=\sum_a S_a z^a$, its new coefficient matrices are
+$T^{a+1-i_0}S_a$.  A polynomial gauge expressing a selected function as
+$\sum_\ell Q_\ell(z)f_\ell(z)$ likewise contributes the rational
+coefficients $Q_\ell(T)$ at the new evaluation point.
+
+For a scalar integer annihilating operator of order $r$, polynomial
+coefficient degree at most $d$, and coefficient height $H_L$, the rescaled
+operator can be chosen with the same order and degree bound and height
+at most $H_L\max(|p|,q)^{r+d}$.  Indeed, in
+$\sum_j p_j(pz/q)(q/p)^j\partial^j$, multiplication by $p^rq^d$
+clears denominators; each coefficient acquires powers of $p,q$ whose
+exponents sum to $r+d$.
+
+Derivative order has its own contribution.  Direct coefficient comparison
+gives the following safe bounds:
+\begin{align}
+ F^{(j)}(Tz)&:\quad C^{j+1}U_T,\quad D^{j+1}q,
+ \label{eq:parameter-pre-derivative}\\
+ \left(\frac{d}{dz}\right)^jF(Tz)&:\quad
+ (CU_T)^{j+1},\quad(Dq)^{j+1}.
+ \label{eq:parameter-post-derivative}
+\end{align}
+The distinction is the chain-rule factor $T^j$:
+$(d/dz)^jF(Tz)=T^jF^{(j)}(Tz)$.
+
+Polynomial multiplication can also be bounded explicitly.  If
+$P\in\Q[z]$ has degree at most $L$, its coefficients have common
+denominator $q_P$, and $S_P\geq1$ is an integer at least their sum of
+absolute values, then
+\begin{equation}
+\label{eq:parameter-polynomial-multiplier}
+ C_{PF}=S_P2^L C,\qquad D_{PF}=q_PD
+\end{equation}
+are valid.  Use
+$[z^m/m!](PF)=\sum_j p_j(m)_ja_{m-j}$ and
+$(m)_j\leq m^j\leq2^{Lm}$ for $m\geq1$; the constant coefficient is
+immediate.  If the multiplier itself is rescaled, $P(Tz)$ has coefficient
+sum at most $S_PU_T^L$ and common denominator dividing $q_Pq^L$.
+
+For products, suppose a finite family has a simultaneous denominator
+bound $D$ and a common growth bound $C$.  All its monomials of total
+degree at most $L\geq1$ have simultaneous bounds
+\begin{equation}
+\label{eq:parameter-monomial-bounds}
+ C_L=\max(C^L,LC,1),\qquad D_L=D^L.
+\end{equation}
+A product of $u\leq L$ factors has coefficient magnitude at most
+$C^u(uC)^m$, by the multinomial formula; the common denominator is
+cleared by the $L$th power of the original common denominator.  For
+separately certified input functions, first combine their denominator
+certificates, for example by their product.  Taking only the maximum of
+individual denominator constants need not clear the whole family.
+
+\subsection{Selected dimension, ambient rank, and auxiliary degree}
+\label{subsec:parameter-dimensions}
+
+Assume $n\geq1$ in the remainder of this section; for $n=0$ the output
+is simply $c=1$.  The exponent $n+\varepsilon$ uses the $n+1$ selected independent values.
+The rank $k$ of a containing differential system affects the auxiliary
+construction and its constant, but does not replace $n$ in this exponent.
+Similarly, in Corollary~\ref{cor:polynomial} the exponent is
+$t-1+\varepsilon$, where $t$ is the rational dimension of the evaluated
+monomial span.  Polynomial degree affects the number of monomials, their
+arithmetic bounds \eqref{eq:parameter-monomial-bounds}, and the rational
+coordinate transformations used to reduce to a basis.  Those rational
+transformation matrices and their denominators must be retained in the
+height calculation.  Explicitly, if the monomial values satisfy
+$m_i=\sum_j r_{ji}v_j$ in the chosen independent basis, let $q_R$ clear
+all $r_{ji}$ and put $K_R=\max(1,\max_j\sum_i|q_Rr_{ji}|)$.
+A basis measure with exponent $\kappa=t-1+\varepsilon$ and constant $c$
+then yields the rational constant $c/(q_RK_R^{\lceil\kappa\rceil})$
+for the original polynomial coefficient height, whenever its value is
+nonzero.  If a rank-$k$ closed system contains $1$ and the
+selected functions, degree-at-most-$L$ products lie in its $L$th symmetric
+power, of rank at most $\binom{k+L-1}{L}$.
+
+There is a coarse uniform bound for the auxiliary degree search itself.
+Let $v=nk$ be the number of adjoint variables and $0<\eta<1$ the Hilbert
+ratio tolerance; in the final proof $\eta=\delta/n$.  Put
+\begin{equation}
+\label{eq:parameter-degree-cap}
+ D_{\max}=\left\lceil\frac{8(v+1)^2}{\eta^2}\right\rceil.
+\end{equation}
+Some $2\leq D\leq D_{\max}$ satisfies
+$H(D-1)\geq(1-\eta)H(D)$.  Otherwise, with $N=D_{\max}$,
+$H(N)>(1-\eta)^{-(N-1)}$, whereas $1\leq H(j)\leq(j+1)^v$.
+This is impossible because
+\[
+ \eta(N-1)\geq\eta N/2
+ \geq\sqrt{2}(v+1)\sqrt N
+ >v\sqrt{2N}\geq v\log(N+1).
+\]
+Here $-\log(1-\eta)\geq\eta$ and $\log x\leq\sqrt x$ suffice.
+Thus fixed $n,k,\varepsilon$ give a rescaling-independent upper bound on
+the searched degree and on the corresponding auxiliary ranks.  This does
+not bound the heights of the quotient bases or the small nonzero minors.
+
+\subsection{An exact dyadic encoding of the final constant}
+\label{subsec:parameter-dyadic}
+
+All the remaining dependence is passed through the integer $M_1$ in
+\eqref{eq:explicit-M-one} and the $M_*$ of
+Proposition~\ref{prop:effective-endgame}.  Use its notation
+\[
+ d=n+1,\qquad b=(1+\delta)n,\qquad
+ \gamma=\frac{(1+\delta)^2n}{1-d\delta},\qquad U=2d!.
+\]
+For an integer $a\geq1$, define
+$\lambda_2(a)=\min\{j\geq0:2^j\geq a\}$; it is exactly the binary
+bit length of $a-1$, with bit length zero for zero.  The integer
+\begin{equation}
+\label{eq:parameter-output-bits}
+ \mathcal B(\mathcal I,\varepsilon)=
+ \max\left\{
+ \lambda_2(U)+M_*\lceil b\rceil\lambda_2(M_*),\quad
+ (\lceil\gamma\rceil+1)\lambda_2(U)
+ \right\}
+\end{equation}
+is a computable upper encoding of the inverse constant, where
+$\mathcal I$ denotes the full certified input.  In fact
+$2^{\mathcal B}\geq U M_*^{M_*\lceil b\rceil}$ and
+$2^{\mathcal B}\geq U^{\lceil\gamma\rceil+1}$, so
+$2^{-\mathcal B}\leq c_{\mathrm{eff}}$.  Consequently the theorem holds
+with $c=2^{-\mathcal B}$.  Formula~\eqref{eq:parameter-output-bits} uses
+only exact integer operations and rational ceilings; no floating-point
+logarithm is used to certify the constant.
+
+\subsection{The dependency ledger still required for a family estimate}
+\label{subsec:parameter-bottlenecks}
+
+For a moving family, the following dependencies should remain visible:
+\begin{enumerate}[leftmargin=*,label=\textup{(\arabic*)}]
+\item The rescaled operator and arithmetic certificates depend on the
+numerator and denominator of $T$, derivative orders, polynomial degrees,
+and the heights of the selected rational combinations.
+\item The degree cap \eqref{eq:parameter-degree-cap} depends on
+$n,k,\varepsilon$.  Within it, the orbit and submodule charts require
+right-factor bounds and exact elimination.  The computed quotient bases,
+canonical module, and gauge matrices have their own coefficient heights.
+\item Value-relation computations determine the rational equations of
+the rank strata and the nonzero reduction minor.  Their finite output
+degrees and coefficient heights are not estimated asymptotically here.
+\item The certified lower bound $\ell\leq|\delta_0(1)|$ controls the disk
+radius and the reciprocal factors in the analytic estimates.  Its
+approximation search terminates for each input, but no uniform separation
+rate in $T$ is supplied.  Adjacent norm bounds, the multiplicity constant,
+and the order loss also depend on the computed system and bases.
+\item Finally $\varepsilon$ enters $\delta$, the degree tolerance, $Q$,
+and the exponent $\lceil8/\delta\rceil$ in the threshold.  Thus its effect
+is substantially more than the explicit $H^{-\varepsilon}$ in the result.
+\end{enumerate}
+
+An explicit, uniformly certified rational family therefore gives a single
+terminating procedure for $\mathcal B(T,\varepsilon)$.  Bounding the last
+three items by a specified function of the numerator, denominator, or
+size of $T$ would give an additional quantitative family theorem.  Such
+an envelope is not inferred from uniform computability or from finite
+scans at selected values of $T$.

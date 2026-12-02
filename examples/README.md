@@ -227,3 +227,118 @@ Both documented temporary-output commands were executed on December 2, 2026, wit
 | `partial_e_triple_finite_scan_results.json` | Exact match except runtime | 2.635 seconds |
 
 These times describe the verification run and are not performance guarantees. No certificate values or source programs were changed by the reproduction check.
+
+## Moving polyexponential parameters
+
+[polyexponential_family.py](polyexponential_family.py) and its recorded output
+[polyexponential_family_results.json](polyexponential_family_results.json) study
+
+$$
+E_s(z)=\sum_{n\ge1}\frac{z^n}{n!n^s},\qquad
+(1,E_3(-T),E_5(-T)),\qquad (1,Z_3(-T),Z_5(-T)),
+$$
+
+where the rational polynomial normalization is
+
+$$
+Z_r(z)=r[u^r]\log\left(1-\sum_{j\ge1}E_j(z)u^j\right).
+$$
+
+Only the finitely many terms needed for the indicated coefficient are used.
+For example, $Z_3=-3E_3-3E_1E_2-E_1^3$. The program uses the Python standard
+library and requires no numerical or symbolic mathematics package. From this
+directory, reproduce the recorded parameters and precision with
+
+```sh
+python3 polyexponential_family.py --parameters 1 2 4 8 16 32 64 --height 100 --digits 70 --output /tmp/polyexponential_family_recheck.json
+```
+
+These parameter, height, and precision arguments are also the defaults. Run
+without `-O` or `-OO`, because certificate checks use assertions. The comparison
+procedure above applies after removing only `elapsed_seconds`.
+
+### Exact finite certificates
+
+For each positive integer $T$, the alternating series for $E_s(-T)$ is summed
+with exact fractions until the first omitted term is at most
+$10^{-(\mathrm{digits}+20)}$ and the truncation index is at least $T$.
+The ratio of successive term magnitudes is
+$Tn^s/(n+1)^{s+1}<1$ in this range. Consequently, the partial sum and the
+partial sum plus the first omitted term are rigorous endpoints. Rational
+interval arithmetic propagates these enclosures through $Z_3$ and $Z_5$.
+Outward rounding onto a denominator $10^{70}$ then allows all scan decisions
+to use integers. Decimal strings are presentation approximations.
+
+For either pair $(a,b)$, write $H(h)=\max_i|h_i|$ and
+
+$$
+c_{100}(a,b)=\min_{0<H(h)\le100}
+  |h_0+h_1a+h_2b|\,H(h)^{5/2}.
+$$
+
+Each scan covers all $201^3-1=8{,}120{,}600$ nonzero integer triples in this
+box. It examines $20{,}200$ sign-normalized pairs $(h_1,h_2)$, certifies the
+nearest integer choice of $h_0$, and clamps it to the allowed interval when
+necessary. Every omitted non-nearest integer has absolute error greater than
+$1/2$. At height at least two its scaled error exceeds one, while $(1,0,0)$
+gives one; all 13 sign-normalized height-one triples are checked separately.
+The computed absolute minimum is also certified below $1/2$. Strict interval
+separation proves the recorded absolute and scaled minimizers unique up to
+sign. Comparisons of scaled values use their squares, so no floating-point
+square root enters a decision.
+
+The JSON stores exact rational absolute enclosures, squared scaled enclosures,
+and a positive rational `certified_finite_scaled_lower_bound`. That last
+quantity is a valid constant in the stated box. The following rounded numbers
+describe the minima; the JSON fractions carry the certificates.
+
+| $T$ | Raw $c_{100}$ | Normalized $c_{100}$ | Raw gamma-polynomial transfer | Normalized zeta transfer |
+|---:|---:|---:|:---:|:---:|
+| 1 | 0.0149773199010 | 0.0805916398790 | No | No |
+| 2 | 0.151659977717 | 0.0333424065855 | No | No |
+| 4 | 0.0932248782022 | 0.0359805356276 | No | No |
+| 8 | 0.530615077827 | 0.0370166316466 | Yes | No |
+| 16 | 1 | 0.0369278307027 | Yes | No |
+| 32 | 1 | 0.0369277551434 | Yes | Yes |
+| 64 | 0.712306610047 | 0.0369277551434 | Yes | Yes |
+
+### What the tail comparisons establish
+
+The raw quantities satisfy $E_r(-T)=-A_r(T)+R_r(T)$, where
+
+$$
+A_r(T)=[u^r]T^u\Gamma(1-u),\qquad
+|R_r(T)|\le e^{-T}T^{-r}.
+$$
+
+Thus the raw scan transfers to $(1,-A_3(T),-A_5(T))$, which contains
+polynomials in $\log T$, Euler's constant, and zeta values. The normalized
+quantities instead tend to $\zeta(3)$ and $\zeta(5)$. These are distinct
+transfers, as explained in the manuscript's gamma-transfer section.
+
+The code makes both tail tests rational. Put
+$q=\sum_{k=0}^{12}1/k!<e$ and
+$L_T=(T-1).\mathrm{bit\_length}()+5\ge\log T+5$. It uses the pair-error
+upper bounds
+
+$$
+\widehat\Delta_{\rm raw}(T)=q^{-T}(T^{-3}+T^{-5}),\qquad
+\widehat\Delta_{\rm norm}(T)=
+  (36L_T^2+400L_T^4)\frac{q^{-T}}{T}.
+$$
+
+If $m$ is the certified rational lower endpoint for the absolute minimum in
+the box, the test is exactly $m>100\widehat\Delta(T)$. A successful test
+certifies the positive lower bound $m-100\widehat\Delta(T)$ for **every**
+nonzero target form of height at most 100. A failed test says only that this
+particular error bound did not establish a transfer. At $T=64$, for example,
+the normalized calculation certifies a lower bound approximately
+$2.73075327545\times10^{-5}$ for all such forms in
+$(1,\zeta(3),\zeta(5))$.
+
+An independent full enumeration at height seven for $T=1,4,32$ agreed with
+the optimized scan in all six raw and normalized cases. This is a check of
+the finite enumeration reduction. The program neither assumes independence
+of the normalized values nor proves it at unrestricted height. Its output
+explicitly records `all_height_constants_computed: false`: no general
+all-height $c(T)$ or asymptotic bound for that constant is computed here.

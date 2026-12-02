@@ -93,3 +93,8 @@ This is reference [8] of FRapprox and reference [7] of FRalg. The exact external
 ## Standard effective algebra
 
 The remaining algebraic operations are rational polynomial/module normal forms, cyclic-vector constructions, exact algebraic-number arithmetic, and elimination/emptiness for constructible sets over the algebraic numbers. Every family to which they are applied has finitely many variables and a previously computed degree bound. Effective enumeration alone would not justify a negative answer to an existence question; the construction uses decision/elimination for those negative answers.
+
+
+## Gamma expansion used only in the application section
+
+NIST, *Digital Library of Mathematical Functions*, [Equation 5.7.3](https://dlmf.nist.gov/5.7.E3), supplies the Taylor expansion of log Gamma. The parameter section combines it with its own exact incomplete-gamma identity and elementary tail estimates. This application input is not needed for the general effectivity theorem. The section proves the rational polynomial normalizations and their error bounds; it does not infer limiting-value independence from the gamma expansion.

@@ -57,7 +57,10 @@ slope--fiber inequality allows nonzero obstruction rank in the multiplicity
 estimate. Every subsequent threshold is effective, including the initial
 height range. The argument uses the established inputs listed below; it
 does not implement their general-purpose algorithms or claim a complexity
-bound. A worked partial exponential tuple is included.
+bound. Worked exponential and polyexponential families are included.
+Parameter accounting distinguishes a uniform algorithm from a quantitative
+rate in a moving family, and explicit gamma--zeta tails record the
+additional estimate needed for a limiting application.
 \end{abstract}
 
 \paragraph{Status and audit scope.}
@@ -112,7 +115,8 @@ input requires the additional arithmetic bounds in
 Definition~\ref{def:certified-input}; the existence of a qualitative
 relation algorithm does not supply these bounds automatically.
 The same result holds at a nonzero rational argument by replacing
-$g_i(z)$ with $g_i(\alpha z)$ and updating $C,D$.
+$g_i(z)$ with $g_i(\alpha z)$, transforming the differential system,
+and updating $C,D$ as detailed in Section~\ref{sec:parameters}.
 
 \paragraph{Source inputs.}
 The proof uses (i) effective desingularization of rational $E$-systems;
@@ -293,6 +297,7 @@ arbitrary algebraic coefficient fields. It establishes a terminating
 algorithm in principle; the repository's numerical programs implement
 only the stated exponential examples, not the full general algorithm.
 
+\input{sections/parameters}
 \input{sections/examples}
 
 \begin{thebibliography}{9}
@@ -329,5 +334,11 @@ J. \'{E}c. polytech. Math. \textbf{11} (2024), 1--18,
 B. Adamczewski and T. Rivoal,
 \emph{Exceptional values of $E$-functions at algebraic points},
 \href{https://arxiv.org/abs/1708.00217}{arXiv:1708.00217}.
+
+\bibitem{DLMFgamma}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions},
+\S5.7, Eq.~5.7.3,
+\href{https://dlmf.nist.gov/5.7.E3}{dlmf.nist.gov/5.7.E3}.
 \end{thebibliography}
 \end{document}

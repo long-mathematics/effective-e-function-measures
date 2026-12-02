@@ -1,0 +1,68 @@
+\section{Parameter dependence and gamma--zeta transfers}
+\label{sec:parameters}
+
+This section records dependence needed when a family of finite
+$E$-values approximates other constants.  It strengthens the accounting
+in the effectivity theorem and gives a fully specified test family.
+An effective constant for each parameter and a useful asymptotic bound
+for that constant are different conclusions.
+
+\input{sections/parameter-tracking}
+\input{sections/polyexponential-family}
+\input{sections/gamma-transfer}
+
+\subsection{Exact finite tests of the moving family}
+\label{subsec:parameter-finite-tests}
+
+The program \texttt{polyexponential\_family.py} uses rational alternating
+Taylor enclosures for $\mathcal E_1(-T),\ldots,\mathcal E_5(-T)$.
+It evaluates the two cumulant polynomials by rational interval arithmetic
+and checks both triples through height $100$.  Every sign class of height
+one is checked; the remaining triples are covered by certified
+nearest-integer decisions for $(h_1,h_2)$, as explained in the code.
+Each test covers all $8{,}120{,}600$ nonzero triples in its box.
+
+For $\theta=(1,a,b)$, let
+$c_{100}(\theta)=\min_{0<H(h)\leq100}|h\cdot\theta|H(h)^{5/2}$.
+The following are decimal summaries of certified intervals, not outputs
+of the general all-height algorithm:
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+$T$ & $c_{100}(1,\mathcal E_3(-T),\mathcal E_5(-T))$
+    & $c_{100}(1,\mathcal Z_3(-T),\mathcal Z_5(-T))$\\
+\midrule
+1  & $0.01497731990$ & $0.08059163988$\\
+2  & $0.15165997772$ & $0.03334240659$\\
+4  & $0.09322487820$ & $0.03598053563$\\
+8  & $0.53061507783$ & $0.03701663165$\\
+16 & $1$             & $0.03692783070$\\
+32 & $1$             & $0.03692775514$\\
+64 & $0.71230661005$ & $0.03692775514$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For an exact tail comparison the code uses
+$e^{-T}< (\sum_{j=0}^{12}1/j!)^{-T}$ and
+$\log T\leq\lceil\log_2T\rceil$, with the latter ceiling computed by
+integer bit length.  At $T=32$, the normalized absolute minimum is
+greater than $2.73075326809\cdot10^{-5}$ and the error of every
+height-at-most-$100$ form is less than $1.584445416\cdot10^{-7}$.
+Their exact rational difference is greater than $27/10^6$.
+Consequently this calculation proves the finite statement
+\[
+ |h_0+h_1\zeta(3)+h_2\zeta(5)|>\frac{27}{10^6}
+ \qquad(0<H(h)\leq100).
+\]
+At $T=64$ the certified difference is greater than
+$2.73075327545\cdot10^{-5}$.
+
+The finite computations require no independence assumption for the
+normalized tuple; they certify nonvanishing only in the stated boxes.
+An independent check recomputed the cumulants by
+$\mathcal Z_r=rA_r-\sum_{j<r}\mathcal Z_jA_{r-j}$ and enumerated all
+$3374$ nonzero triples through height $7$, at $T=1,4,32$, obtaining the
+same minima in all six raw and normalized cases.  No all-height
+$c(T,\varepsilon)$, growth envelope, or new all-height statement about
+the limiting zeta values is inferred from these tests.
