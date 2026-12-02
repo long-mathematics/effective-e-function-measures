@@ -1,0 +1,428 @@
+\section{Effective selection of the canonical module}
+\label{sec:algorithm}
+
+This section supplies an algorithm for the module selection used in the
+structural argument.  All optimization is over differential submodules with
+coefficients in $\Qbar(z)$, not over arbitrary complex coefficients.  The
+algorithm first describes these submodules by finitely many algebraic
+parameter spaces, computes the relevant rank strata, and then uses uniqueness
+to descend the selected module to $\Q(z)$.  In particular, it does not require
+an algorithm for finding rational points on arbitrary varieties.
+
+\subsection{Bounded charts for differential submodules}
+
+We use the convention that a connection on column vectors is
+\[
+ \nabla v=v'+A(z)v,
+ \qquad A(z)\in\operatorname{Mat}_{d}(\Q(z)).
+\]
+The point $z=1$ is assumed ordinary.  A submodule below means a
+$\Qbar(z)$-linear subspace invariant under $\nabla$.  Its fibre at $1$ is the
+fibre of its intersection with the regular local lattice.  The exactness
+properties of this fibre are given by Lemma~\ref{lem:ordinary-fibre}.
+
+\begin{lemma}[Effective bounded graph charts]
+\label{lem:alg-bounded-charts}
+From $A$ one can compute an integer $B_*$ with the following property.
+Every invariant subspace $U\subseteq\Qbar(z)^d$ of dimension $r$ has a basis
+matrix $C(z)$ for which, for some set $I$ of $r$ row indices,
+\[
+ C_I(z)=I_r,\qquad
+ C_{I^c}(z)=\frac{P(z)}{D(z)},\qquad
+ \deg P_{ij},\deg D\le B_*,\qquad D(1)=1.
+\]
+For each fixed $r,I$, invariance of such a matrix is expressed by finitely
+many polynomial equations over $\Q$ in the coefficients of $P$ and $D$.
+Consequently, finitely many explicitly computable algebraic parameter spaces
+cover all invariant $\Qbar(z)$-subspaces, in every rank.
+\end{lemma}
+
+\begin{proof}
+We give a degree bound as well as a construction.  A cyclic vector can be
+chosen without extending the constant field or conducting an unbounded
+search.  Recursively prescribe the jets of a polynomial vector $v(z)$ of
+degree less than $d$ so that
+\[
+ \nabla^jv(1)=e_{j+1}\qquad(0\le j<d).
+\]
+Indeed, the coefficient of $v^{(j)}(1)$ in $\nabla^jv(1)$ is the identity,
+and all remaining terms involve previously prescribed jets and derivatives
+of $A$ at $1$.  These data are rational and computable.  The resulting
+cyclic gauge
+\[
+ G(z)=\bigl(v,\nabla v,\ldots,\nabla^{d-1}v\bigr)
+\]
+satisfies $G(1)=I_d$.  Expressing $\nabla^dv$ in this basis gives a monic
+operator $L\in\Q(z)[\partial]$ of order $d$ with $Lv=0$.  Thus the module
+is identified with
+\[
+ \Qbar(z)[\partial]\big/\Qbar(z)[\partial]L.
+\]
+Here and below multiplication in this operator ring satisfies
+$\partial a=a\partial+a'$.
+
+Clear denominators in $L$, obtaining a polynomial-coefficient operator
+$\widetilde L$ of order $d$.  Theorem~1 of Bostan--Rivoal--Salvy
+\cite{BRS} gives an explicit common numerator-and-denominator degree bound
+for every monic right factor of $\widetilde L$ over $\C(z)$, hence also over
+$\Qbar(z)$.  Importantly, this bound depends on $\widetilde L$, not on the
+degree or the height of the constant field of the factor.  Their equation
+(3) makes the bound effective from rational input coefficients.  For
+example, let $q=\deg_z\widetilde L$, and let $\mathcal E$ be the explicit
+upper bound from that equation for the moduli of its generalized local
+exponents.  A safe common bound is
+\[
+ B=1+\left\lceil
+ d^2(q+1)\mathcal E+d(d+q+1)q+d(d+q)
+       +d^3(q+1)(d+q+1)
+ \right\rceil.
+\]
+This follows from their Theorem~1 using $S\le q$, $N\le d+q$, and
+discarding the negative term in its last summand.  It is deliberately
+larger than necessary.
+
+Let $U$ have rank $r$.  The inverse image of $U$ in the operator ring is a
+principal left ideal.  Therefore
+\[
+ U=\Qbar(z)[\partial]M\big/\Qbar(z)[\partial]L,
+ \qquad L=QM,
+\]
+where $M$ is monic of order $d-r$.  It is also a right factor of
+$\widetilde L$, so its coefficients have a common denominator $D_0$ and
+numerators of degree at most $B$.  A basis of $U$ in the cyclic model is
+\[
+ M,\partial M,\ldots,\partial^{r-1}M.
+\]
+All these operators have order less than $d$; thus no reduction modulo $L$
+is needed.  The coefficients of $\partial^kM$ have common denominator
+$D_0^{k+1}$ and numerators of degree at most $(k+1)B$.  This follows directly
+by differentiating a rational function with numerator and denominator of
+degree at most $B$ and using the Leibniz rule.
+
+Choose a common denominator for the entries of $G$, and let $g$ bound the
+degrees of that denominator and of all resulting numerators.  After applying
+$G$, the $k$th basis column of $U$ can therefore be written with polynomial
+numerators and a common denominator, each of degree at most
+$g+(k+1)B$.  Clearing denominators separately in the $r$ columns gives
+polynomial Pl\"ucker coordinates of degrees at most
+\[
+ rg+\frac{r(r+1)}2 B\le dg+d^2B=:B_*.
+\]
+Divide these coordinates by their common polynomial factor.  The resulting
+primitive coordinates still satisfy the same degree bound and do not all
+vanish at $1$.  Choose a coordinate indexed by $I$ which is nonzero at $1$.
+On that Grassmann chart the basis with $C_I=I_r$ has entries which are signed
+ratios of primitive Pl\"ucker coordinates.  Dividing their common numerator
+and denominator by the value of the denominator at $1$ gives the stated
+normalization $D(1)=1$.  This matrix represents the saturated local lattice:
+if $Ca$ is regular at $1$, its pivot coordinates are $a$, so $a$ is regular
+at $1$ as well.
+
+Finally, invariance is equivalent to
+\begin{equation}
+ \label{eq:alg-chart-invariance}
+ C'+AC=C(AC)_I.
+\end{equation}
+Indeed, the pivot rows of $C$ are constant and equal to $I_r$.  Multiplying
+\eqref{eq:alg-chart-invariance} by $D^2$ and by a fixed common denominator
+of $A$, and then equating coefficients of $z$, gives finitely many
+polynomial equations over $\Q$.  The additional equation $D(1)=1$ prevents
+a zero denominator and ensures regularity at the evaluation point.  Rank
+$0$ and the full module may also be included directly.
+\end{proof}
+
+\begin{remark}
+The use of primitive Pl\"ucker coordinates is essential.  A particular
+right-factor basis, or a matrix obtained by clearing its denominators, may
+have a vanishing maximal minor at $1$ for reasons unrelated to the fibre of
+the saturated submodule.  The chart in Lemma~\ref{lem:alg-bounded-charts}
+represents the actual fibre and avoids this problem.
+\end{remark}
+
+\subsection{Computing the orbit annihilators}
+
+The preceding charts can compute the orbit relations needed in the CFR
+construction.  This avoids making the orbit calculation depend on an
+unspecified functional-relation algorithm.
+
+\begin{lemma}[Effective common annihilator]
+\label{lem:alg-annihilator}
+Let a rational connection be ordinary at $1$, and let finitely many solution
+pairings be specified by rational initial rows $b_1,\ldots,b_t$ at $1$.
+There is an algorithm computing their largest common invariant annihilator
+over $\Q(z)$.  Its extension to $\Qbar(z)$ is the largest common invariant
+annihilator over $\Qbar(z)$.
+\end{lemma}
+
+\begin{proof}
+In each chart of Lemma~\ref{lem:alg-bounded-charts}, impose
+\[
+ b_jC(1)=0\qquad(1\le j\le t).
+\]
+These are polynomial equations over $\Q$, since $D(1)=1$.  For an invariant
+submodule, vanishing of a solution pairing on its fibre at an ordinary point
+is equivalent to vanishing on the submodule: restrict the pairing to the
+induced connection and use uniqueness for the initial-value problem.
+
+By Lemma~\ref{lem:ordinary-fibre}, the sum of two invariant annihilators is
+again an invariant annihilator, with the expected fibre.  Hence a
+maximal-rank annihilator is unique.  Test the finitely many ranks and charts
+for nonemptiness over $\Qbar$, and obtain a point in a chart of maximal
+rank.  All defining equations are rational, so every Galois conjugate of
+the resulting submodule is another maximal-rank annihilator.  Uniqueness
+makes it Galois invariant.  The normalized graph matrix $C_I=I_r$ is unique
+for a given subspace in that chart, so all its entries belong to $\Q(z)$.
+Reducing these rational functions gives the desired rational submodule.
+
+For completeness, all algebraic decisions just invoked are terminating
+procedures.  The emptiness of a polynomial system over $\Qbar$ is decided
+by a Gr\"obner basis and the Nullstellensatz.  A nonvanishing condition
+$g\ne0$ can be replaced by $ug-1=0$.  Once nonemptiness is known, an exact
+algebraic point can be produced by standard algebraic elimination; even an
+enumeration of tuples of algebraic numbers with exact testing is a
+terminating alternative.  Thus no a priori height bound for that point is
+required.
+\end{proof}
+
+Apply this lemma to the finite module of homogeneous polynomials of degree
+$j$ in the auxiliary variables of CFR.  Its connection is explicitly
+obtained from the adjoint system.  The initial row of the orbit pairing is
+evaluation at the rational point $c$.  Its invariant annihilator is exactly
+$\mathcal O_j$.  In particular, $\mathcal O_D$ and $\mathcal O_{D-1}$ are
+computable, as are
+\[
+ \T=\mathcal O_D\oplus\mathcal O_{D-1}^{\oplus n},\qquad \W/\T.
+\]
+Intersections with the polynomial lattice, saturated bases, and quotient
+bases can be computed by polynomial matrix normal forms over the PID
+$\Q[z]$.  Because $\T$ is saturated, this quotient is free and carries an
+explicit rational connection ordinary at $1$.
+
+There is also a direct check of the constant-field extension in this
+application.  The adjoint fundamental matrix normalized by $\phi(1)=I$ has
+rational Taylor coefficients at $1$.  Clear the denominators in an orbit
+relation over $\Qbar(z)$ and expand its algebraic coefficients in a basis
+of their number field over $\Q$.  Comparing the components of the resulting
+Taylor identity expresses it as a finite sum of rational orbit relations.
+Thus extending the constants creates no new orbit relations except scalar
+extensions of the old ones.
+
+\subsection{A computable matrix for the space of small remainders}
+
+Let $\mathcal P_{j,1}$ denote the fibre at $1$ of the module $\mathcal P_j$
+of homogeneous polynomials of degree $j$ in the auxiliary variables.  Write
+$\mathcal O_{j,1}\subseteq\mathcal P_{j,1}$ for the fibre computed above.  Put
+$\xi_\ell=f_\ell(1)$, where the $f_\ell$ are the rational-coefficient
+$E$-functions in the CFR system, and set
+\[
+ \ell_i(t)=\sum_\ell \xi_\ell t^{(i)}_\ell.
+\]
+On the finite-dimensional fibres, consider the map
+\[
+ \Phi_\xi(P_0;P_1,\ldots,P_n)
+       =P_0+\sum_{i=1}^nP_i\ell_i.
+\]
+
+\begin{lemma}[Matrix description of $\F$]
+\label{lem:alg-f-matrix}
+The map $\Phi_\xi$ induces a surjective map
+\[
+ \Psi_\xi:(\W/\T)_1\otimes_\Q\C
+       \longrightarrow(\mathcal P_{D,1}/\mathcal O_{D,1})\otimes_\Q\C.
+\]
+In computable rational bases its entries are rational affine-linear
+combinations of the values $\xi_\ell$.  The space $\F$ in the CFR datum is
+the row space of $\Psi_\xi$.  In particular, for an invariant submodule
+$U$ with a graph basis regular at $1$,
+\begin{equation}
+ \label{eq:alg-e-rank}
+ e(U)=\operatorname{rank}_{\C}\bigl(\Psi_\xi C_U(1)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The orbit relations form a homogeneous ideal.  Consequently multiplication
+by any $\ell_i$ sends $\mathcal O_{D-1,1}$ into
+$\mathcal O_{D,1}\otimes_\Q\C$.  Moreover,
+the $P_0$ component already maps $\mathcal O_{D,1}$ onto itself.  Hence
+\[
+ \Phi_\xi(\T_1\otimes_\Q\C)=\mathcal O_{D,1}\otimes_\Q\C.
+\]
+The induced map exists and is surjective, again because of its $P_0$
+component.  Its matrix is obtained by ordinary rational quotient linear
+algebra followed by multiplication by the displayed linear forms $\ell_i$.
+
+Evaluation at arbitrary points spans the dual of the space of homogeneous
+polynomials.  The initial rows of the pairings $Y_\rho$ in CFR are precisely
+these evaluations composed with $\Phi_\xi$.  Intersecting their span with
+the annihilator of $\T_1$ therefore gives the image of the dual of
+$\Psi_\xi$.  This is exactly the definition of $\F$.  Restriction to the
+fibre of $U$ yields \eqref{eq:alg-e-rank}.
+\end{proof}
+
+\subsection{Rank strata over the algebraic numbers}
+
+Let $E_\Q$ denote the ring of values at $1$ of $E$-functions with rational
+Taylor coefficients.  We use two published effective or algebraic inputs:
+the algorithm for ideals of relations between $E$-values
+\cite[Theorem~4]{FRalg}, and the linear disjointness of $E_\Q$ and $\Qbar$
+over $\Q$ \cite[Theorem~2]{FRvalues}.
+
+\begin{lemma}[Effective rational equations for rank strata]
+\label{lem:alg-rank-strata}
+Let $\Psi$ be a fixed matrix with entries in $E_\Q$, each represented by a
+rational-coefficient $E$-function.  On every bounded graph chart of
+Lemma~\ref{lem:alg-bounded-charts}, and for every integer $a$, the condition
+\[
+ \operatorname{rank}_{\C}(\Psi C(1))=a
+\]
+on algebraic parameter points is an effectively computable constructible
+condition defined over $\Q$.
+\end{lemma}
+
+\begin{proof}
+Expand all minors that occur.  Since $D(1)=1$, a minor has the form
+\[
+ \sum_{\nu} q_\nu(x)\eta_\nu,
+ \qquad q_\nu\in\Q[x],\quad \eta_\nu\in E_\Q,
+\]
+where $x$ is the finite tuple of chart parameters.  The values $\eta_\nu$
+are products of finitely many fixed entries of $\Psi$.  They are again
+values of explicitly describable rational-coefficient $E$-functions.
+
+One can compute a $\Q$-basis $\eta_1',\ldots,\eta_s'$ of the span of this
+finite list and rational coordinates for every $\eta_\nu$.  To be precise,
+apply \cite[Theorem~4]{FRalg} to the list of $E$-functions representing the
+$\eta_\nu$.  The algorithm supplies an ideal over $\Qbar$; we do not
+assume that it directly supplies rational generators.  Reduce the coordinate
+variables modulo a Gr\"obner basis of that ideal.  Gaussian elimination on
+their finite lists of normal-form coefficients computes all linear
+relations over $\Qbar$, and selects a basis consisting of some of the
+original values.  By \cite[Theorem~2]{FRvalues}, the $\Q$-rank of the
+original list equals its $\Qbar$-rank.  Hence the selected subset is also a
+$\Q$-basis of its $\Q$-span, and the unique coordinates of every other
+value are rational.  Equivalently, the relation kernel over $\Qbar$ is the
+scalar extension of its rational kernel, so its canonical reduced row
+echelon matrix is rational.  Exact algebraic-number arithmetic recognizes
+and recovers these rational coefficients.
+
+After this change of basis, each minor is
+\[
+ \sum_{j=1}^s p_j(x)\eta_j',\qquad p_j\in\Q[x].
+\]
+For an algebraic parameter point $x$, linear disjointness gives the exact
+equivalence
+\begin{equation}
+ \label{eq:alg-minor-zero}
+ \sum_{j=1}^s p_j(x)\eta_j'=0
+       \quad\Longleftrightarrow\quad
+ p_1(x)=\cdots=p_s(x)=0.
+\end{equation}
+Thus vanishing of a minor is a rational algebraic condition, while
+nonvanishing is a finite disjunction of rational nonvanishing conditions.
+Applying these tests to minors of sizes $a$ and $a+1$ gives the required
+constructible rank stratum.
+\end{proof}
+
+\begin{remark}
+\label{rem:alg-algebraic-parameters}
+The restriction to algebraic parameters in
+\eqref{eq:alg-minor-zero} is indispensable.  For example, for the trivial
+rank-two connection and $\Psi=(1,e)$, the complex invariant line generated
+by $(-e,1)$ is in the kernel of $\Psi$, whereas no nonzero invariant line
+with algebraic constant coordinates is in that kernel.  Our construction
+does not optimize over such complex submodules.  It optimizes over
+$\Qbar(z)$ and then descends its canonical output to $\Q(z)$.
+\end{remark}
+
+\begin{lemma}[Positivity after extending the constants]
+\label{lem:alg-positive-e}
+In the CFR datum, assume that $1,\theta_1,\ldots,\theta_n$ are linearly
+independent over $\Q$.  Then every nonzero invariant
+$\Qbar(z)$-submodule of $\W/\T$ has $e(U)>0$.
+\end{lemma}
+
+\begin{proof}
+The values $1,\theta_1,\ldots,\theta_n$ belong to $E_\Q$, so they are
+linearly independent over $\Qbar$ by \cite[Theorem~2]{FRvalues}.  Suppose
+$e(U)=0$, and let $N$ be its saturated inverse image in $\W$ after
+extending the constants.  Because $Y_c\in\F$, the restriction of $Y_c$ to
+$N$ has zero initial value at $1$, and hence is identically zero by the
+fibre lemma.  For a polynomial vector $P\in N$, evaluation at $1$ gives
+\[
+ 0=Y_c(P)(1)=\sum_{\kappa=0}^n\theta_\kappa\beta_\kappa(P)(1),
+ \qquad \beta_\kappa(P)(1)\in\Qbar.
+\]
+Each $\beta_\kappa$ therefore vanishes on the fibre of $N$.  Restricting
+these solution pairings to the invariant module $N$ and applying uniqueness
+again shows that they annihilate $N$ identically.  By the definition and
+constant-field compatibility of the orbit annihilator, $N\subseteq\T$.
+Thus $U=0$, a contradiction.
+\end{proof}
+
+\subsection{The terminating selection algorithm}
+
+\begin{proposition}[Effective selection and rational descent]
+\label{prop:alg-selection}
+For a fixed degree $D$ in the CFR construction, one can compute the
+canonical submodule of maximal rank among the submodules of maximal slope,
+together with a rational polynomial basis modulo $\T$ and its connection
+matrix.  The resulting module maximizes the slope both over $\Qbar(z)$
+and over $\Q(z)$.
+\end{proposition}
+
+\begin{proof}
+Compute $\mathcal O_D,\mathcal O_{D-1}$, the quotient $V=\W/\T$, and
+$\Psi_\xi$ as above.
+For each possible rank $r$ and each possible positive value $a$ of $e(U)$,
+form the finitely many invariant graph charts and impose the rank stratum
+\[
+ \operatorname{rank}_{\C}(\Psi_\xi C(1))=a.
+\]
+Lemma~\ref{lem:alg-rank-strata} expresses this as a finite constructible
+system over $\Q$.  Decide which pairs $(r,a)$ occur by testing
+nonemptiness over $\Qbar$.  Lemma~\ref{lem:alg-positive-e} excludes a
+nonzero module with $a=0$.  There are only finitely many pairs to consider.
+
+Select the largest rational number $r/a$ that occurs, and among its pairs
+select the largest $r$.  Obtain one algebraic point in a nonempty chart of
+this type.  Proposition~\ref{prop:canonical-maximal-slope}, applied over
+$\Qbar$, proves that all points selected in this way represent the same
+submodule $N_+$.  Here the modularity of rank and submodularity of $e$ use
+ordinary-point fibre exactness; this is not an assertion about arbitrary
+saturated submodules without a connection.
+
+All rank strata and invariance equations are defined over $\Q$.
+Consequently every $\sigma\in\operatorname{Gal}(\Qbar/\Q)$ sends $N_+$
+to another module with the same maximizing pair.  By uniqueness it fixes
+$N_+$.  Equivalently, Corollary~\ref{cor:canonical-descent} applies.
+In the chosen graph chart the matrix with pivot rows $I_r$ is unique, so
+its rational-function entries are fixed by every such $\sigma$.  They
+therefore belong to $\Q(z)$.  Reducing each entry to a quotient with monic
+denominator makes this descent effective: its coefficients, initially
+represented as exact algebraic numbers, are rational and can be extracted
+as such.
+
+Intersecting the resulting rational subspace with the polynomial quotient
+lattice, computing a saturated polynomial basis, and lifting to $\W$ are
+effective polynomial-matrix operations over $\Q[z]$.  In that basis the
+induced connection matrix is obtained by exact rational linear algebra.
+Since the module is stable under the original polynomial operator
+$\delta$, its matrix for that operator is polynomial.  These are the
+module and basis data required in the subsequent Pad\'e construction.
+
+Finally, every rational submodule was included in the algebraic search,
+while the algebraic maximizer just obtained is itself rational.  Hence
+the maxima over $\Q(z)$ and over $\Qbar(z)$ agree.
+\end{proof}
+
+\begin{remark}[What this algorithm does and does not require]
+The procedure needs degree bounds for rational functions, but no bounds
+for the heights or field degrees of all submodules.  It uses algebraic
+nonemptiness, not rational-point decision procedures, and it performs no
+numerical tests for equality of transcendental values.  Its complexity may
+be extremely large.  Also, it selects the maximal-rank slope maximizer;
+it does not justify retaining the assertion $\rho=0$ from the original
+minimal-rank selection.  The replacement rank argument is
+Proposition~\ref{prop:maximal-slope-rank}.
+\end{remark}

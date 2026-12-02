@@ -1,0 +1,21 @@
+PYTHON ?= python3
+PDFLATEX ?= pdflatex
+PDFLATEX_FLAGS ?= -interaction=nonstopmode -halt-on-error -file-line-error
+
+.PHONY: all pdf examples clean
+
+all: pdf examples
+
+pdf:
+	mkdir -p output/pdf
+	cd paper && $(PDFLATEX) $(PDFLATEX_FLAGS) -output-directory=../output/pdf effective-measures.tex
+	cd paper && $(PDFLATEX) $(PDFLATEX_FLAGS) -output-directory=../output/pdf effective-measures.tex
+	cd paper && $(PDFLATEX) $(PDFLATEX_FLAGS) -output-directory=../output/pdf effective-measures.tex
+
+examples:
+	mkdir -p tmp/checks
+	$(PYTHON) examples/effective_e_triple.py --height 1000 --output tmp/checks/effective_e_triple_results.json
+	$(PYTHON) examples/partial_e_triple_finite_scan.py --prefixes 10 100 1000 --taylor-order 35 --output tmp/checks/partial_e_triple_finite_scan_results.json
+
+clean:
+	rm -f output/pdf/*.aux output/pdf/*.log output/pdf/*.out output/pdf/*.toc output/pdf/*.fls output/pdf/*.fdb_latexmk

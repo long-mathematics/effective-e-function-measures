@@ -1,0 +1,404 @@
+{
+  "claim": "For every nonzero integer triple, |h0+h1 e+h2 e^2| >= H^-3/16019107872768.",
+  "global_proof": "See the source-file docstring. The finite scan is an independent check, not the all-height proof.",
+  "constants": [
+    {
+      "epsilon": "1",
+      "exponent": "3",
+      "minimizing_m": 6,
+      "certified_constant": "2^-44",
+      "certified_constant_decimal": "5.684341886080801486968994140625E-14",
+      "log10_of_optimized_constant": "-13.204638325935327187190024831262111816890077346211",
+      "dyadic_bound_verified_by_integer_comparison": true,
+      "optimized_constant_exact": "1/16019107872768"
+    },
+    {
+      "epsilon": "1/2",
+      "exponent": "5/2",
+      "minimizing_m": 29,
+      "certified_constant": "2^-59",
+      "certified_constant_decimal": "1.73472347597680709441192448139190673828125E-18",
+      "log10_of_optimized_constant": "-17.713422604054530113296909191104200062470609304405",
+      "dyadic_bound_verified_by_integer_comparison": true
+    },
+    {
+      "epsilon": "1/4",
+      "exponent": "9/4",
+      "minimizing_m": 1050,
+      "certified_constant": "2^-431",
+      "certified_constant_decimal": "1.8033161362862765196794786645501627808298073671985E-130",
+      "log10_of_optimized_constant": "-129.7250558171529359618485418666145399286309865745",
+      "dyadic_bound_verified_by_integer_comparison": true
+    }
+  ],
+  "hermite_matrices": [
+    {
+      "m": 1,
+      "matrix": [
+        [
+          2,
+          5,
+          14
+        ],
+        [
+          10,
+          27,
+          74
+        ],
+        [
+          60,
+          163,
+          444
+        ]
+      ],
+      "determinant": -8
+    },
+    {
+      "m": 2,
+      "matrix": [
+        [
+          124,
+          337,
+          916
+        ],
+        [
+          1008,
+          2740,
+          7448
+        ],
+        [
+          9048,
+          24595,
+          66856
+        ]
+      ],
+      "determinant": 32
+    },
+    {
+      "m": 4,
+      "matrix": [
+        [
+          7123456,
+          19363561,
+          52635616
+        ],
+        [
+          100158800,
+          272259846,
+          740078992
+        ],
+        [
+          1500452160,
+          4078651841,
+          11086925184
+        ]
+      ],
+      "determinant": 512
+    },
+    {
+      "m": 6,
+      "matrix": [
+        [
+          3207773385664,
+          8719632104065,
+          23702417499328
+        ],
+        [
+          64281108673600,
+          174734169620648,
+          474976718090688
+        ],
+        [
+          1348962275077760,
+          3666859639620647,
+          9967557925890688
+        ]
+      ],
+      "determinant": 8192
+    },
+    {
+      "m": 7,
+      "matrix": [
+        [
+          3667615719963008,
+          9969613165346183,
+          27100218304126592
+        ],
+        [
+          84477308229725056,
+          229633131877995375,
+          624207569596094336
+        ],
+        [
+          2026357144126246656,
+          5508209802846542815,
+          14972866614417737472
+        ]
+      ],
+      "determinant": -32768
+    },
+    {
+      "m": 12,
+      "matrix": [
+        [
+          282988081186145338466998630322176,
+          769241358758791889254001980339897,
+          2091014807213169208373239014559744
+        ],
+        [
+          10758935824699425880287299206991872,
+          29245819745837481160293245393872910,
+          79498380373498757887849993360207872
+        ],
+        [
+          419509609340947659837670905869606912,
+          1140345347935450967391683823260128025,
+          3099780037460743780280872691123298304
+        ]
+      ],
+      "determinant": 33554432
+    }
+  ],
+  "canonical_subsystem_test": {
+    "auxiliary_degree": 3,
+    "canonical_rank": 6,
+    "pairing_rank": 2,
+    "slope": 3,
+    "minimal_rank_maximizer_rank": 3,
+    "canonical_basis": [
+      "A1",
+      "B1",
+      "C0",
+      "A2",
+      "B2",
+      "C1"
+    ],
+    "weight_image_supports": {
+      "2": [
+        0,
+        1
+      ],
+      "3": [
+        0,
+        1,
+        2
+      ],
+      "4": [
+        1,
+        2,
+        3
+      ],
+      "5": [
+        2
+      ],
+      "6": [
+        3
+      ]
+    },
+    "residue_class_image_supports": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "maximal_slope_image_rows": [
+      1,
+      2
+    ],
+    "connection_diagonal": [
+      -4,
+      -3,
+      -2,
+      -5,
+      -4,
+      -3
+    ],
+    "derivative_rows_at_one": [
+      [
+        4,
+        4,
+        -2,
+        0,
+        0,
+        0
+      ],
+      [
+        -15,
+        -8,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        56,
+        12,
+        -12,
+        0,
+        0,
+        0
+      ]
+    ],
+    "projected_rows": [
+      [
+        4,
+        4,
+        -2
+      ],
+      [
+        -15,
+        -8,
+        5
+      ],
+      [
+        56,
+        12,
+        -12
+      ]
+    ],
+    "projected_determinant": 8,
+    "pade_remainder_order": 5,
+    "first_nonzero_taylor_coefficient": "1/30",
+    "zero_remainder_dimension_rho": 3,
+    "scope": "Structural rank test; global numeric bound is independently proved by Hermite integrals."
+  },
+  "finite_scan": {
+    "method": "Exact rational Taylor enclosure and nearest-integer candidate enumeration",
+    "fixed_point_denominator": "100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "e_scaled_interval": [
+      "271828182845904523536028747135266249775724709369995957496696762772407663035354759",
+      "271828182845904523536028747135266249775724709369995957496696762772407663035354760"
+    ],
+    "e_squared_scaled_interval": [
+      "738905609893065022723042746057500781318031557055184732408712782252257379607905773",
+      "738905609893065022723042746057500781318031557055184732408712782252257379607905780"
+    ],
+    "pairs_examined_after_sign_symmetry": 2002000,
+    "candidate_triples_examined_individually": 541883,
+    "all_other_triples": "Their absolute remainder is at least 1, or they are pure nonzero integers.",
+    "analytic_constant_inequality_verified": true,
+    "summaries": [
+      {
+        "height_bound": 10,
+        "nonzero_integer_triples_covered": 9260,
+        "minimum_absolute_linear_form": {
+          "minimizing_coefficients_up_to_sign": [
+            5,
+            -10,
+            3
+          ],
+          "minimizer_certified_unique_up_to_sign": true,
+          "certified_interval": [
+            "0.01564998779850167191159233180",
+            "0.01564998779850167191159233181"
+          ],
+          "scaled_integer_interval": [
+            "1564998779850167191159233180160153803152422534405377740829280967304491529830250",
+            "1564998779850167191159233180160153803152422534405377740829280967304491529830281"
+          ]
+        },
+        "minimum_H_cubed_times_absolute_linear_form": {
+          "minimizing_coefficients_up_to_sign": [
+            -2,
+            -2,
+            1
+          ],
+          "minimizer_certified_unique_up_to_sign": true,
+          "certified_interval": [
+            "0.3800604638995219479211798570",
+            "0.3800604638995219479211798571"
+          ],
+          "scaled_integer_interval": [
+            "38006046389952194792117985704253745867342893478457460677445946340463571702429904",
+            "38006046389952194792117985704253745867342893478457460677445946340463571702429976"
+          ]
+        }
+      },
+      {
+        "height_bound": 100,
+        "nonzero_integer_triples_covered": 8120600,
+        "minimum_absolute_linear_form": {
+          "minimizing_coefficients_up_to_sign": [
+            -33,
+            -83,
+            35
+          ],
+          "minimizer_certified_unique_up_to_sign": true,
+          "certified_interval": [
+            "0.0004282995279965818388990021457",
+            "0.0004282995279965818388990021458"
+          ],
+          "scaled_integer_interval": [
+            "42829952799658183889900214571385254046380778198837920883931280827745657742697",
+            "42829952799658183889900214571385254046380778198837920883931280827745657743025"
+          ]
+        },
+        "minimum_H_cubed_times_absolute_linear_form": {
+          "minimizing_coefficients_up_to_sign": [
+            -2,
+            -2,
+            1
+          ],
+          "minimizer_certified_unique_up_to_sign": true,
+          "certified_interval": [
+            "0.3800604638995219479211798570",
+            "0.3800604638995219479211798571"
+          ],
+          "scaled_integer_interval": [
+            "38006046389952194792117985704253745867342893478457460677445946340463571702429904",
+            "38006046389952194792117985704253745867342893478457460677445946340463571702429976"
+          ]
+        }
+      },
+      {
+        "height_bound": 1000,
+        "nonzero_integer_triples_covered": 8012006000,
+        "minimum_absolute_linear_form": {
+          "minimizing_coefficients_up_to_sign": [
+            562,
+            -378,
+            63
+          ],
+          "minimizer_certified_unique_up_to_sign": true,
+          "certified_interval": [
+            "0.000003075111865349328265844919068",
+            "0.000003075111865349328265844919069"
+          ],
+          "scaled_integer_interval": [
+            "307511186534932826584491906807812047952618166207997528953922118287933964419",
+            "307511186534932826584491906807812047952618166207997528953922118287933965238"
+          ]
+        },
+        "minimum_H_cubed_times_absolute_linear_form": {
+          "minimizing_coefficients_up_to_sign": [
+            -2,
+            -2,
+            1
+          ],
+          "minimizer_certified_unique_up_to_sign": true,
+          "certified_interval": [
+            "0.3800604638995219479211798570",
+            "0.3800604638995219479211798571"
+          ],
+          "scaled_integer_interval": [
+            "38006046389952194792117985704253745867342893478457460677445946340463571702429904",
+            "38006046389952194792117985704253745867342893478457460677445946340463571702429976"
+          ]
+        }
+      }
+    ]
+  },
+  "elapsed_seconds": 1.935
+}

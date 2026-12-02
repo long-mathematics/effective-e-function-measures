@@ -1,0 +1,648 @@
+\section{A canonical module and the target fibre}
+\label{sec:structural}
+
+This section proves the structural replacement for the maximal-slope,
+minimal-rank choice in \cite[\S3]{CFR}.  The replacement is the \emph{largest}
+module of maximal slope.  Its existence alone does not assert that it can be
+computed; the bounded parameterization and the algorithm are separate
+questions.  The purpose of the arguments below is to show that this canonical
+choice supports the same quantitative construction, even when an auxiliary
+vector has a nontrivial space of zero remainders.
+
+Fix $n\geq1$ and the concrete datum of degree $D$ of \cite[\S4]{CFR}.  Thus
+$\mathcal W$ is a finite free $\mathbb Q[z]$-module, $\mathcal T$ is its
+saturated orbit-annihilator submodule, and $\delta$ satisfies
+\[
+ \delta(pa)=z^{i_0}p'a+p\delta(a),\qquad i_0\in\mathbb Z_{\geq0}.
+\]
+Both $\mathcal W$ and $\mathcal T$ are $\delta$-stable.  Put
+$\mathcal M=\mathcal W/\mathcal T$.  The induced connection is ordinary at
+$z=1$.  A module $N$ in this section is a saturated $\delta$-stable
+$\mathbb Q[z]$-submodule with
+$\mathcal T\subseteq N\subseteq\mathcal W$; the zero object is
+$N=\mathcal T$.  When a field extension is specified, the same convention is
+used after extension of scalars.
+
+Write $N_1$ for the fibre at $1$ of $N/\mathcal T$, considered as a subspace
+of $\mathcal M_1$.  Let $\mathcal F$ be the space of pairings in the CFR
+datum, restricted to $\mathcal W$, and let $\mathcal F_1$ be their space of
+initial functionals on $\mathcal M_1\otimes\mathbb C$.  We use
+\[
+ r(N)=\operatorname{rank}_{\mathbb Q[z]}(N/\mathcal T),\qquad
+ e(N)=\dim_{\mathbb C}\mathcal F_1-
+       \dim_{\mathbb C}(\mathcal F_1\cap N_1^{\perp}).
+\]
+These are the numbers in \cite[Definition 3.5 and Lemma 3.7]{CFR}.
+In particular, $e(N)$ is the rank of the fixed linear map
+$\mathcal M_1\otimes\mathbb C\longrightarrow\mathcal F_1^*$ on $N_1$.
+The good-datum hypothesis says that $e(N)>0$ for $N\ne\mathcal T$.
+We set $r(\mathcal T)=e(\mathcal T)=0$.
+
+Let $\beta_0,\ldots,\beta_n$ be the distinguished pairings, and put
+\[
+ \theta=(\theta_0,\ldots,\theta_n)=(1,g_1(1),\ldots,g_n(1)),
+ \qquad Y_c=\sum_{\kappa=0}^n\theta_\kappa\beta_\kappa.
+\]
+The entries of $\theta$ are assumed linearly independent over $\mathbb Q$.
+Since the orbit starts at the rational point $c$ and $\phi(1)=I$, the map
+\[
+ b\colon\mathcal M_1\longrightarrow\mathbb Q^{n+1},\qquad
+ [a]\longmapsto(\beta_0(a)(1),\ldots,\beta_n(a)(1))
+\]
+is rational.  Our target-fibre space is
+\begin{equation}
+ V(N)=b(N_1)\subseteq\mathbb Q^{n+1}.
+ \label{eq:target-fibre-definition}
+\end{equation}
+
+\subsection{Saturation and the ordinary fibre}
+
+\begin{lemma}[Exactness at the ordinary point]
+\label{lem:ordinary-fibre}
+Let $K$ be a field of characteristic zero, let
+$R=K[z]_{(z-1)}$, and let $E$ be a finite free $R$-module with a connection
+$\nabla$ satisfying
+$\nabla(fv)=f'v+f\nabla(v)$.  If $L_1,L_2\subseteq E$ are saturated
+$\nabla$-stable submodules, then $L_1+L_2$ is saturated.  Taking the fibre
+at $1$ preserves their sum and intersection.
+
+Consequently, for saturated differential submodules of $\mathcal M$, let
+$N\vee N'$ denote the saturation of their sum, with the notation lifted
+back to $\mathcal W$.  Then
+\begin{align}
+ r(N)+r(N')&=r(N\vee N')+r(N\cap N'),
+ \label{eq:rank-modular}\\
+ e(N)+e(N')&\geq e(N\vee N')+e(N\cap N').
+ \label{eq:remainder-rank-submodular}
+\end{align}
+These assertions hold over both $\mathbb Q$ and $\overline{\mathbb Q}$.
+\end{lemma}
+
+\begin{proof}
+Put $S=L_1+L_2$ and
+$S^{\mathrm{sat}}=(K(z)S)\cap E$.  The saturation is stable under
+$\nabla$, since both $K(z)S$ and $E$ are stable.  The quotient
+$U=S^{\mathrm{sat}}/S$ is a finite torsion $R$-module with an induced
+connection.  Its annihilator ideal $I$ is nonzero.  If $f\in I$, then
+for every $u\in U$ the Leibniz rule gives
+\[
+ 0=\nabla(fu)=f'u+f\nabla(u)=f'u;
+\]
+thus $f'\in I$.  Every nonzero ideal of the discrete valuation ring $R$
+has the form $((z-1)^m)$.  In characteristic zero such an ideal is stable
+under differentiation only when $m=0$.  Hence $I=R$ and $U=0$.
+
+The modules in
+\[
+ 0\longrightarrow L_1\cap L_2\longrightarrow L_1\oplus L_2
+ \longrightarrow L_1+L_2\longrightarrow0
+\]
+are free over $R$, and the last one is saturated in $E$.  Tensoring this
+sequence with $R/(z-1)$ is therefore exact, and all its fibres inject in
+the appropriate ambient fibres.  This proves the assertions about sums
+and intersections.
+
+Apply this to the localization of $\mathcal M$ at $1$, with
+$\nabla=z^{-i_0}\delta$.  Global saturation can change a polynomial sum,
+but the preceding argument shows that it does not change its localization
+at $1$.  Formula \eqref{eq:rank-modular} is the dimension formula over
+$K(z)$.  If $L$ denotes the fixed map to $\mathcal F_1^*$, then
+\[
+ L(N_1+N'_1)=L(N_1)+L(N'_1),\qquad
+ L(N_1\cap N'_1)\subseteq L(N_1)\cap L(N'_1).
+\]
+The ordinary dimension formula for the two image spaces proves
+\eqref{eq:remainder-rank-submodular}.
+\end{proof}
+
+\begin{lemma}[The admissible class]
+\label{lem:admissible-stable}
+In the concrete CFR datum, the nonzero saturated differential submodules
+used above are exactly the admissible annihilator modules of
+\cite[Definition 3.5]{CFR}.  The same assertion holds after extending
+the coefficient field to $\overline{\mathbb Q}$.
+\end{lemma}
+
+\begin{proof}
+The basic polynomial-evaluation pairings span the full dual of the fibre
+$\mathcal W_1\otimes\mathbb C$: a polynomial in the initial coordinates
+which vanishes at every complex point has all its coefficients zero.
+This is the monomial-separation argument of
+\cite[Lemma 4.2(a)]{CFR}.  Every functional on $\mathcal M_1$ can therefore
+be represented by a pairing whose initial functional annihilates
+$\mathcal T_1$.  The fibre lemma, proved by uniqueness for the induced
+linear differential system with zero initial value, shows that this
+pairing annihilates $\mathcal T$ identically.
+
+Let $N$ be saturated and differential.  Take all these pairings whose
+initial functionals annihilate $N_1$.  The same fibre lemma shows that
+they annihilate $N$ identically.  Their common annihilator $N'$ in
+$\mathcal W$ is saturated and differential, contains $N$, and has fibre
+contained in $N_1$, because all functionals in the annihilator of $N_1$
+have been used.  Saturation makes the fibres of $N/\mathcal T$ and
+$N'/\mathcal T$ inject in $\mathcal M_1$, with dimensions their ranks.
+Thus $N'$ and $N$ have the same rank.  Their rational-function spans are
+equal, and saturation gives $N'=N$.
+
+Conversely, a common annihilator of pairings is stable by differentiation
+and saturated: a nonzero polynomial cannot annihilate a nonzero analytic
+remainder.  This is the argument of \cite[Lemma 3.3]{CFR}.  The proof uses
+only characteristic zero and the complete complex fibre dual, so it also
+works over $\overline{\mathbb Q}$.
+\end{proof}
+
+\subsection{The largest module of maximal slope}
+
+\begin{proposition}[Canonical maximal-slope module]
+\label{prop:canonical-maximal-slope}
+Suppose that $e(N)>0$ for every nonzero saturated differential submodule.
+There is a unique largest module $N_+$ among the modules of maximal slope
+$r(N)/e(N)$.  Equivalently, it is the unique module obtained by first
+maximizing the slope and then maximizing the rank.  No minimal-rank
+choice is involved.
+\end{proposition}
+
+\begin{proof}
+The possible pairs $(r,e)$ form a finite set of integer pairs with
+$1\leq e\leq r\leq\operatorname{rank}\mathcal M$, so the maximal slope
+$\lambda$ is attained.  Define $f(N)=r(N)-\lambda e(N)$, including
+$f(\mathcal T)=0$.  We have $f(N)\leq0$ for every $N$.  By
+\eqref{eq:rank-modular} and \eqref{eq:remainder-rank-submodular},
+\[
+ f(N\vee N')+f(N\cap N')\geq f(N)+f(N').
+\]
+If both $N$ and $N'$ have slope $\lambda$, the right side is zero and
+both terms on the left are nonpositive.  Both terms are therefore zero.
+In particular their saturated sum also has maximal slope.
+
+Choose a maximal-slope module $N_+$ of largest rank.  Its saturated sum
+with any other maximal-slope module has the same slope and cannot have
+larger rank.  Saturation then makes that sum equal to $N_+$.  Thus $N_+$
+contains every maximal-slope module, proving both assertions.
+\end{proof}
+
+\begin{corollary}[Descent of the canonical module]
+\label{cor:canonical-descent}
+For the rational CFR datum, maximal slope may first be optimized over
+$\overline{\mathbb Q}(z)$.  The resulting largest maximal-slope module is
+defined over $\mathbb Q(z)$, and its saturated polynomial lattice is
+defined over $\mathbb Q[z]$.  In particular the maximal slopes over
+$\mathbb Q(z)$ and $\overline{\mathbb Q}(z)$ agree.
+\end{corollary}
+
+\begin{proof}
+We record both positivity and invariance, since uniqueness alone would
+not prove descent.  Let $\mathcal E_{\mathbb Q}$ be the ring of values at
+$1$ of rational E-functions.  By \cite[Theorem 2]{FRvalues}, a finite
+family in this ring is linearly independent over $\mathbb Q$ if and only
+if it is linearly independent over $\overline{\mathbb Q}$.  Equivalently,
+$\mathcal E_{\mathbb Q}$, and hence its fraction field, is linearly
+disjoint from $\overline{\mathbb Q}$ over $\mathbb Q$.
+
+First the good-datum condition persists after this extension of scalars.
+Indeed, suppose $Y_c(a)\equiv0$ for an algebraic-coefficient polynomial
+vector $a$.  Then $Y_c(\delta^j a)\equiv0$ for all $j\geq0$.  At $1$,
+the numbers $\beta_\kappa(\delta^j a)(1)$ are algebraic, so the
+$\overline{\mathbb Q}$-linear independence of $\theta$ gives
+\[
+ \beta_\kappa(\delta^j a)(1)=0
+ \quad(0\leq\kappa\leq n,\ j\geq0).
+\]
+The finitely generated differential module generated by these iterates
+has zero initial value under each $\beta_\kappa$.  The fibre lemma gives
+$\beta_\kappa(a)\equiv0$ for every $\kappa$.
+The Taylor coefficients at $1$ of the normalized orbit pairings are
+rational.  Expanding the finitely many coefficients of $a$ in a
+$\mathbb Q$-basis of a number field consequently shows that their common
+kernel over $\overline{\mathbb Q}[z]$ is precisely
+$\mathcal T\otimes\overline{\mathbb Q}$.  Thus $e(N)>0$ for every
+nonzero algebraic-coefficient differential submodule.
+
+For invariance, put
+$N_0=\operatorname{Ann}_{\mathcal W}(\beta_1,\ldots,\beta_n)$ and choose
+a rational polynomial basis of $N_0/\mathcal T$.  The coordinate formula
+of \cite[Lemma 5.1]{CFR}, evaluated at $1$, gives a matrix for the fixed
+map to $\mathcal F_1^*$ whose entries are rational linear combinations
+of the numbers $f_\ell(1)$ in the system input.  For every $N$, its rank
+on $N_1$ is $e(N)$.  Thus this matrix has coefficients in
+$\mathcal E_{\mathbb Q}$.
+
+Each automorphism of $\overline{\mathbb Q}/\mathbb Q$ extends to its
+compositum with the fraction field of $\mathcal E_{\mathbb Q}$ while
+fixing that fraction field.  It preserves the ranks of the preceding
+matrices.  It also preserves differential stability and $r(N)$, because
+the ambient connection is rational.  Proposition
+\ref{prop:canonical-maximal-slope} therefore implies that it fixes the
+unique largest maximal-slope module over $\overline{\mathbb Q}(z)$.
+The reduced row-echelon matrix of that rational-function subspace is
+unique; its entries are fixed by all these automorphisms and hence lie
+in $\mathbb Q(z)$.  Intersecting with the rational polynomial module
+gives the asserted saturated lattice.  This rational module attains the
+algebraic-coefficient maximum, proving the last assertion.
+\end{proof}
+
+\subsection{A quantitative input valid for every admissible module}
+
+We isolate exactly which part of the CFR construction does not require
+any slope hypothesis.  All constants in the next lemma are attached to
+one fixed rational module $N$ and one fixed polynomial basis of
+$N/\mathcal T$.
+
+\begin{lemma}[Auxiliary polynomials before the rank argument]
+\label{lem:module-pade-package}
+Let $N\ne\mathcal T$ be rational and admissible, let
+$C_1,\ldots,C_r$ be a polynomial basis modulo $\mathcal T$, and write
+\[
+ \delta C_i\equiv\sum_j B_{ij}C_j\pmod{\mathcal T},
+ \qquad B\in M_r(\mathbb Q[z]),\qquad e=e(N).
+\]
+There are fixed constants
+\[
+ c_2\in\mathbb Z_{\geq0},\quad
+ d_B,d_\beta,C_0,C_1\in\mathbb Z_{\geq1},\quad
+ 0<r_0<1,\quad A_1,A_2\geq1
+\]
+with the following properties.  Whenever positive integers $M,K,Q$
+satisfy
+\begin{equation}
+ eKQ+eM\leq rMQ,
+ \label{eq:structural-siegel-condition}
+\end{equation}
+there is a nonzero vector
+\[
+ p_i(z)=\sum_{\nu=0}^{M-1}\pi_{i,\nu}\frac{z^\nu}{\nu!},
+ \qquad \pi_{i,\nu}\in\mathbb Z,
+ \qquad |\pi_{i,\nu}|\leq C_0^{MQ},
+\]
+such that, for $P=\sum_i p_iC_i$, every $Y(P)$ with $Y\in\mathcal F$
+has Nilsson order at least $K-c_2$ at $0$.
+
+For every integer $L\geq1$ put
+\[
+ d_L=(M-1)!d_B^L d_\beta,
+ \qquad b_k=d_L\bigl(\beta_\kappa(P)^{(k)}(1)\bigr)_{\kappa=0}^{n}
+ \quad(0\leq k<L).
+\]
+These are integer vectors.  They satisfy
+\begin{align}
+ \|b_k\|_\infty&\leq
+ d_L L! A_1 C_0^{MQ}r_0^{-L}=:\mathcal H_L,
+ \label{eq:structural-height-bound}\\
+ |\theta\cdot b_k|&\leq
+ d_L L! A_2 M C_0^{MQ}\frac{C_1^K}{K!}r_0^{-L}
+ =:\mathcal E_L.
+ \label{eq:structural-error-bound}
+\end{align}
+No assertion about the rank of the $b_k$ is made in this lemma.
+\end{lemma}
+
+\begin{proof}
+We give the dependency argument, since applying a result stated for
+$N^*$ without checking it would conceal the point needed below.
+The polynomial quotient basis of $N_0/\mathcal T$ in
+\cite[Lemma 5.1]{CFR} gives rational E-functions $\chi_b(C_i)$ for every
+$C_i\in N$.  The restrictions of $\mathcal F$ to $N$ have dimension
+$e$.  Taking a basis of these restrictions and applying the fibre lemma
+is exactly the argument of \cite[Lemma 5.3]{CFR}; it does not use a slope
+condition.  The rank reduction of \cite[Lemma 5.2 and Proposition 5.4]{CFR}
+therefore supplies $e$ columns $E_{i,j}$ of this matrix of E-functions,
+a determinant $\delta_0$ with $\delta_0(1)\ne0$, and an identity
+\[
+ \delta_0(z)Y(P)(z)
+ =\sum_{j=1}^{e}\left(\sum_i p_i(z)E_{i,j}(z)\right)
+       \sum_{s=1}^{e}\alpha_{j,s}(z)Y(C_{I(s)})(z).
+\]
+Here the $\alpha_{j,s}$ are entire cofactors.  This identity is first
+obtained where the chosen minor is invertible near $1$, and then extends
+to the connected domain by the identity theorem.
+
+The $eK$ vanishing conditions on the series
+$\sum_i p_iE_{i,j}$ are rational linear equations in the $rM$ integers
+$\pi_{i,\nu}$.  The E-function coefficient and common-denominator bounds,
+followed by Siegel's lemma, give the asserted bound $C_0^{MQ}$ under
+\eqref{eq:structural-siegel-condition}; this is
+\cite[Lemma 5.5]{CFR}.  Its proof uses only the displayed E-functions
+and $rM-eK\geq eM/Q$.
+
+The fixed order of $\delta_0$ at $0$ and fixed lower Nilsson-order bounds
+for a basis of the restricted pairings give $c_2$.  On a sufficiently
+small closed disc about $1$, $\delta_0$ is bounded away from zero.  The
+same identity and the factorial tail estimate for the $e$ auxiliary
+series give the bound used in \cite[Lemma 5.6]{CFR} for $Y_c(P)$.
+Each $\beta_\kappa(P)$ has a bound of the form
+$O(C_0^{MQ})$ on that disc, because its finitely many basis pairings are
+fixed.  Cauchy's inequalities give the two displayed estimates.
+
+Finally, choose $d_B$ so that $d_BB$ is integral and $d_\beta$ so that
+all $\beta_\kappa(C_i)(1)$ have denominator dividing $d_\beta$.
+The derivative recursion of \cite[\S2.3 and Lemma 6.2]{CFR} shows that
+$(M-1)!d_B^k$ clears its polynomial coefficients at stage $k$.
+Multiplication by $d_L$ therefore makes every $b_k$ integral.  None of
+these steps uses maximality or minimality of $N$.
+\end{proof}
+
+\subsection{The zero estimate with zero remainders retained}
+
+The multiplicity estimate used here is precisely input (A2) of
+\cite{CFR}, obtained from \cite[Theorem A]{FRapprox}.  For the fixed
+system $y'=z^{-i_0}By$, enlarge its constant, if necessary, to an integer
+$c_1\geq2$.  For polynomial coefficients of degree at most $M-1$, let
+$\rho$ be the dimension of the space of solutions having identically
+zero remainder.  If $e'$ independent remainders have order at least
+$\kappa$, its two consequences needed below are
+\begin{align}
+ e'\kappa&<M(r-\rho)+c_1+1,
+ \label{eq:structural-A2-first}\\
+ \operatorname{rank}\bigl(p_i^{[k]}(1)\bigr)_{0\leq k<\tau+c_1-1}
+ &\geq r-\rho
+ \quad\hbox{if }M(r-\rho)-\tau\leq e'\kappa,
+ \quad0\leq\tau\leq M-1-c_1.
+ \label{eq:structural-A2-second}
+\end{align}
+The first follows by testing (A2)(i) with $\tau=-c_1-1$.
+The system is regular at $0$ by the complete-pairing and Nilsson
+properties of the concrete datum, as in \cite[Lemma 3.7]{CFR}.
+
+\begin{proposition}[Rank inside the cyclic module]
+\label{prop:maximal-slope-rank}
+Let $N$ be a rational admissible module which has maximal slope among
+its own nonzero admissible submodules.  Put $r=r(N)$ and $e=e(N)$, and
+fix its basis and the constant $c_1$ above.  Let $s$ be any fixed integer
+bounding $e(A)$ for all admissible $A\subseteq N$; the number of
+monomial generators of $\mathcal W$ is one such choice.
+
+Let $p\ne0$ have degree at most $M-1$, put $P=\sum_i p_iC_i$, and
+suppose that every $Y(P)$, $Y\in\mathcal F$, has order at least
+$\kappa$ at $0$.  Assume
+\begin{equation}
+ M(rs-1)+(c_1+1)es\leq es\kappa.
+ \label{eq:structural-slope-gap-condition}
+\end{equation}
+Define
+\[
+ N_P=\operatorname{Ann}_{\mathcal W}
+ \{R\in\mathcal R(\mathcal T):R(P)\equiv0\},
+ \qquad r'=r(N_P),\quad e'=e(N_P),
+\]
+where $\mathcal R(\mathcal T)$ is the space of basic pairings vanishing
+on $\mathcal T$.  Then
+\begin{equation}
+ N_P\subseteq N,\qquad r'=r-\rho(p),\qquad
+ \frac{r'}{e'}=\frac re.
+ \label{eq:structural-equal-cyclic-slope}
+\end{equation}
+If an integer $\tau$ satisfies
+\begin{equation}
+ Mr-\tau\leq e\kappa,\qquad 0\leq\tau\leq M-1-c_1,
+ \label{eq:structural-rank-budget}
+\end{equation}
+the rows $p^{[k]}(1)$, $0\leq k<\tau+c_1-1$, span exactly the fibre
+$(N_P)_1$ inside $N_1$.  Their projections by $b$ span $V(N_P)$.
+There is no assertion that $\rho(p)=0$.
+\end{proposition}
+
+\begin{proof}
+The definition of $N_P$ shows that it is saturated and differential and
+contains $P\notin\mathcal T$, hence is admissible.  Any pairing
+annihilating $N$ annihilates $P$, which proves $N_P\subseteq N$.
+Moreover, a pairing kills $P$ identically if and only if it annihilates
+$N_P$.  The complete solution pairing identifies the quotient of these
+pairing spaces with the solution space of the fixed system on $N$.
+Consequently $r'=r-\rho(p)$, as in
+\cite[Lemma 3.7(c)]{CFR}.  Choose $e'$ pairings in $\mathcal F$ whose restrictions to
+$N_P$ are independent.  Their remainders on $P$ are independent: a
+linear combination killing $P$ belongs to the annihilator of $N_P$.
+We may therefore apply \eqref{eq:structural-A2-first} to obtain
+\[
+ e'\kappa<Mr'+c_1+1.
+\]
+
+If $r'e<re'$, integrality gives $r'e\leq re'-1$, so
+\[
+ ee'\kappa<M(re'-1)+e(c_1+1).
+\]
+On the other hand, \eqref{eq:structural-slope-gap-condition}, multiplied
+by $e'/s$, gives
+\[
+ ee'\kappa
+ \geq M\left(re'-\frac{e'}s\right)+(c_1+1)ee'
+ \geq M(re'-1)+e(c_1+1),
+\]
+because $1\leq e'\leq s$.  This is a contradiction.  The assumed
+maximality of the slope inside $N$ gives the reverse inequality
+$r'e\leq re'$, proving equality.
+
+Put $a=r'/r=e'/e$, so $0<a\leq1$.  From
+\eqref{eq:structural-rank-budget} and $\tau\geq0$ we obtain
+\[
+ Mr'-e'\kappa=a(Mr-e\kappa)\leq a\tau\leq\tau.
+\]
+Apply \eqref{eq:structural-A2-second} to the \emph{same ambient system}
+on $N$, with its same constant $c_1$.  The resulting row rank is at least
+$r'$; no basis or zero-estimate constant for $N_P$ is introduced.
+
+For completeness, define $Q_0=P$ and
+\[
+ Q_{k+1}=\delta Q_k-k i_0z^{i_0-1}Q_k,
+\]
+where the second term is zero when $i_0=0$.  These elements all lie in
+$N_P$, and their coordinate vectors modulo $\mathcal T$ are
+$p^{[k]}$.  Thus the displayed rows lie in $(N_P)_1$.
+The quotient $N/N_P$ is torsion-free, since $N_P$ is saturated in
+$\mathcal W$.  Specialization therefore embeds $(N_P)_1$ in $N_1$
+with dimension $r'$.  The lower rank bound proves equality with this
+fibre.  The row entries are rational, so their complex and rational
+ranks agree.  Applying the rational map $b$ proves the last assertion.
+\end{proof}
+
+\subsection{Slope is bounded by the target-fibre dimension}
+
+\begin{proposition}[Slope--fibre inequality]
+\label{prop:slope-fibre}
+For every nonzero rational admissible module $A$ in the concrete datum,
+\begin{equation}
+ \frac{r(A)}{e(A)}\leq\dim_{\mathbb Q}V(A).
+ \label{eq:slope-fibre-inequality}
+\end{equation}
+This statement is qualitative.  Its proof neither invokes the main
+linear-independence measure of \cite{CFR} nor supplies constants needed
+by the later algorithm.
+\end{proposition}
+
+\begin{proof}
+Among the nonzero admissible submodules of $A$, choose $B$ of maximal
+slope and then of minimal rank.  Such a choice exists because only
+finitely many pairs $(r,e)$ occur.  Fix it for this proof, and write
+\[
+ r=r(B),\qquad e=e(B),\qquad\lambda=r/e,\qquad
+ \ell=\dim_{\mathbb Q}V(B).
+\]
+Here $\ell\geq1$.  Otherwise all $\beta_\kappa$ would vanish at $1$ on
+$B$, and the fibre lemma would imply $B\subseteq\mathcal T$.
+
+Choose an integer $Q>es$, to be increased below, and put
+\[
+ K_M=\left\lfloor\left(\lambda-\frac1Q\right)M\right\rfloor.
+\]
+For all sufficiently large $M$ this is positive, it satisfies
+\eqref{eq:structural-siegel-condition}, and it satisfies
+\begin{align}
+ Mrs+(c_1+1)es+esc_2&\leq esK_M+M,
+ \label{eq:structural-package-first}\\
+ Mr+ec_2+c_1+1&\leq eK_M+M.
+ \label{eq:structural-package-second}
+\end{align}
+Indeed, substituting the lower bound
+$K_M\geq(\lambda-1/Q)M-1$ leaves positive coefficients
+$1-es/Q$ and $1-e/Q$ multiplying $M$.
+
+Apply Lemma \ref{lem:module-pade-package} in $B$, set
+$\kappa=K_M-c_2$, and put
+\[
+ \tau_M=Mr-eK_M+ec_2,\qquad L_M=\tau_M+c_1-1.
+\]
+Equations \eqref{eq:structural-package-first} and
+\eqref{eq:structural-package-second} are exactly the hypotheses of
+Proposition \ref{prop:maximal-slope-rank}; the first gives
+\eqref{eq:structural-slope-gap-condition}, and the second gives the
+upper bound on $\tau_M$.  That proposition says that $N_P$ has the
+same slope as $B$.  Since $N_P\subseteq B\subseteq A$, the minimal-rank
+choice of $B$ gives $r(B)\leq r(N_P)$.  The reverse inequality is
+automatic.  Saturation gives $N_P=B$, so the integer vectors in the
+auxiliary package span the fixed space $V(B)$.
+
+All constants attached to $B$ are now fixed.  For this fixed $Q$,
+\[
+ K_M=\left(\lambda-\frac1Q\right)M+O(1),\qquad
+ L_M=\frac eQ M+O(1).
+\]
+The factorials in \eqref{eq:structural-height-bound} and
+\eqref{eq:structural-error-bound} consequently give
+\begin{align*}
+ \log\mathcal H_{L_M}
+ &\leq\left(1+\frac eQ+o(1)\right)M\log M,\\
+ \log\mathcal E_{L_M}
+ &\leq\left(1-\lambda+\frac{e+1}{Q}+o(1)\right)M\log M.
+\end{align*}
+For example, $C_0^{MQ}$ contributes $O(M)$ because $Q$ was fixed before
+letting $M$ grow.  The other fixed exponential factors have the same
+property.
+
+Choose $\ell$ coordinate positions for which coordinate projection
+$\pi\colon V(B)\longrightarrow\mathbb Q^\ell$ is an isomorphism.
+Projection preserves integrality and does not increase coordinate
+height.  The functional $v\mapsto\theta\cdot v$ on $V(B)$ becomes a
+fixed functional $x\mapsto\theta'\cdot x$ on $\mathbb Q^\ell$.
+It is nonzero: the inverse image of a nonzero rational coordinate vector
+is a nonzero rational vector, and the entries of $\theta$ are
+$\mathbb Q$-linearly independent.
+
+Select $\ell$ independent projected integer vectors.  Cramer's rule and
+the fact that their nonzero integer determinant has modulus at least
+$1$ give
+\[
+ 0<c\leq \mathcal E_{L_M}\mathcal H_{L_M}^{\ell-1},
+ \qquad
+ c=\frac{\max_i|\theta'_i|}{\ell!}>0.
+\]
+This is precisely the elementary determinant estimate of
+\cite[Lemma 7.1]{CFR}, in dimension $\ell$.
+If $\lambda>\ell$, choose $Q$ so large that
+\[
+ \ell-\lambda+\frac{e\ell+1}{Q}<0.
+\]
+The two logarithmic bounds show that the right side tends to zero,
+a contradiction.  Hence $\lambda\leq\ell$.
+
+Finally, maximality inside $A$ gives
+$r(A)/e(A)\leq\lambda$, and $B\subseteq A$ gives
+$V(B)\subseteq V(A)$.  These two inequalities prove
+\eqref{eq:slope-fibre-inequality}.
+\end{proof}
+
+\begin{remark}[Why the qualitative choice is harmless]
+The module $B$, the constant $c$, and the auxiliary constants used in the
+preceding contradiction are not computed and are not passed to the
+effective construction.  The conclusion used later is the finite
+dimensional inequality \eqref{eq:slope-fibre-inequality}, valid for every
+rational admissible module.  Thus this proof does not replace one
+uncomputed quantitative constant by another.
+\end{remark}
+
+\subsection{The full-rank interface for the effective construction}
+
+\begin{proposition}[The fixed-module forms package]
+\label{prop:effective-forms-interface}
+\label{cor:maximal-slope-forms}
+Fix a rational admissible module $N$ which has maximal slope among its
+nonzero admissible submodules, and suppose
+\[
+ \frac{r(N)}{e(N)}>n.
+\]
+Use the fixed basis, constants and notation of
+Lemma \ref{lem:module-pade-package} and
+Proposition \ref{prop:maximal-slope-rank}, with $r=r(N)$ and $e=e(N)$.
+For every triple of positive integers $M,K,Q$ satisfying
+\eqref{eq:structural-siegel-condition} and
+\begin{align}
+ Mrs+(c_1+1)es+esc_2&\leq esK+M,
+ \label{eq:effective-forms-threshold-one}\\
+ Mr+ec_2+c_1+1&\leq eK+M,
+ \label{eq:effective-forms-threshold-two}
+\end{align}
+put
+\[
+ \tau=Mr-eK+ec_2,\qquad k_0=\tau+c_1-1,\qquad
+ d_{k_0}=(M-1)!d_B^{k_0}d_\beta.
+\]
+There are integer vectors $b_0,\ldots,b_{k_0-1}$ spanning
+$\mathbb Q^{n+1}$, with
+\begin{align*}
+ \|b_k\|_\infty
+ &\leq d_{k_0}k_0! A_1 C_0^{MQ}r_0^{-k_0},\\
+ |\theta\cdot b_k|
+ &\leq d_{k_0}k_0! A_2 M C_0^{MQ}
+          \frac{C_1^K}{K!}r_0^{-k_0}.
+\end{align*}
+Moreover $k_0+eK\leq Mr+ec_2+c_1$.
+
+All constants here belong to the one fixed ambient module $N$.
+The assertion holds for \emph{every} $M,K,Q$ satisfying the displayed
+conditions, even if $N_P$ is proper and $\rho(p)>0$.
+\end{proposition}
+
+\begin{proof}
+Use Lemma \ref{lem:module-pade-package} and put $\kappa=K-c_2$.
+The first threshold is
+\eqref{eq:structural-slope-gap-condition}; the second is
+$\tau\leq M-1-c_1$.  The Siegel condition gives $\tau\geq0$.
+Proposition \ref{prop:maximal-slope-rank} therefore gives
+\[
+ \frac{r(N_P)}{e(N_P)}=\frac re>n
+\]
+and shows that the derivative rows span $(N_P)_1$.
+By Proposition \ref{prop:slope-fibre},
+\[
+ \dim_{\mathbb Q}V(N_P)\geq\frac{r(N_P)}{e(N_P)}>n.
+\]
+Since $V(N_P)\subseteq\mathbb Q^{n+1}$, it is the whole target space.
+Thus the integer rows already have full target rank.  Their denominator,
+height and error bounds are exactly those of
+Lemma \ref{lem:module-pade-package} with $L=k_0$.
+The last bound follows directly from the definition of $k_0$.
+\end{proof}
+
+\begin{remark}[The changes to the CFR argument]
+The canonical module $N_+$ has the hypothesis of Proposition
+\ref{prop:effective-forms-interface}.  Choosing the slow-growth parameter
+with $\varepsilon_0<1/n$ gives
+$r(N_+)/e(N_+)\geq1+n(1-\varepsilon_0)>n$.
+The original proof of \cite[Proposition 3.8]{CFR} uses minimal rank after
+proving equality of slopes in order to conclude $\rho=0$.
+Here equality of slopes is retained, (A2) is applied to the fixed ambient
+system with $\rho$ unchanged, and Proposition \ref{prop:slope-fibre}
+supplies full target rank.  In particular, the qualitative cutoff coming
+from \cite[Lemma 7.2]{CFR} is not used.  The numerical estimates from
+\cite[Proposition 6.4]{CFR} and the subsequent determinant endgame retain
+the same fixed-module constants.
+\end{remark}
