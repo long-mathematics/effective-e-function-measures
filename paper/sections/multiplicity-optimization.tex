@@ -1,0 +1,247 @@
+\subsection{Sharper multiplicity constants}
+\label{subsec:multiplicity-optimization}
+
+The preceding routine is a deliberately coarse baseline. We now retain
+the denominator's order at zero and the signed trace residue, and use
+exterior powers when the local system is explicit. All constants below
+satisfy the same multiplicity and strict derivative-rank interface as
+Lemma~\ref{lem:effective-multiplicity-input}. The baseline implementation
+and its certificates are retained for reproducible comparisons.
+
+Put
+\[
+ v=\ord_0D,\qquad c_{\rm tr}=\operatorname{res}_0\operatorname{tr}A,
+ \qquad h_j=\binom j2,\qquad h=h_q.
+\]
+Unlike $C$ in \eqref{eq:mult-degree-data}, $c_{\rm tr}$ keeps its sign.
+
+\begin{proposition}[Retaining local orders and integer budgets]
+\label{prop:optimized-multiplicity-basic}
+For any certified $R,\kappa$ as above, put
+\begin{equation}\label{eq:optimized-multiplicity-basic}
+ K_0=dh,\qquad
+ B_1=(q-1)R+c_{\rm tr}+(d+\kappa+1-v)h,
+ \qquad
+ c_{\rm ret}=\max\{2,1+K_0,1+\lfloor B_1\rfloor\}.
+\end{equation}
+Then $c_{\rm ret}$ is permissible in
+Lemma~\ref{lem:effective-multiplicity-input}. It also has the following
+integer-budget property: if $L$ is an integer and
+\[
+ L\leq S=\sum_{j=1}^e\ord_0R_p(Y_j),
+\]
+then
+\begin{equation}\label{eq:optimized-integer-budget}
+ L\leq m\mu+c_{\rm ret}-1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $e\geq1$, retain the first inequality of
+\eqref{eq:mult-minor-order}, the exact trace residue, and the order
+$vh_\mu$ of $D^{h_\mu}$. Every nonzero polynomial numerator
+$N_I=D^{h_\mu}\Delta_I$ then satisfies
+\[
+ \ord_0N_I\geq
+ S-(q-e)R-c_{\rm tr}-(\kappa+1-v)h_\mu,\qquad
+ \deg N_I\leq\mu m+dh_\mu.
+\]
+The coefficient $d+\kappa+1-v$ is nonnegative, since
+$d\geq\deg D-1\geq v-1$. Therefore
+\[
+ S\leq\mu m+B_1,\qquad
+ t\leq\mu m-S+B_1,
+\]
+where $t$ is the minimum ordinary-point order of the nonzero maximal
+minors. The quantities $L-\mu m$, $\mu-\tau$, and
+$t-\tau+\mu$ to which this is applied are integers. Thus their upper
+bound $B_1$ can be replaced by $\lfloor B_1\rfloor$.
+The exterior-product argument in the preceding lemma gives the same
+strict derivative cutoff.
+
+If $e=0$, then $S=0$ and the hypothesis of that lemma gives
+$\tau\geq(m+1)\mu$. The raw numerator-degree bound gives
+$t\leq\mu m+dh_\mu$, so the required derivative index is at most
+$\mu-1+t\leq\tau-1+K_0$. This explains the separate $K_0$ term,
+which also makes \eqref{eq:optimized-integer-budget} immediate for
+the empty family. The case $\mu=0$ is as before.
+\end{proof}
+
+The floor in this proposition concerns an \emph{integer lower bound}
+on the sum of orders. It does not assert $S\leq m\mu+c_{\rm ret}-1$
+when $S$ is nonintegral. This distinction matters in the spectral
+optimization below and in the improved quantitative rank argument.
+
+\paragraph{Improved regular-singular local data.}
+For the cyclic scalar equation of the previous subsection, let
+$\underline\lambda$ be a certified rational lower bound for the real
+parts of all roots of its indicial polynomial. Set
+\[
+ H=G^{-1}\operatorname{diag}(1,z^{-1},\ldots,z^{-(q-1)}),
+ \qquad
+ u_H=\min_{H_{ij}\neq0}\ord_0H_{ij}.
+\]
+Then a permissible bound is
+\begin{equation}\label{eq:optimized-local-R}
+ R_{\rm wt}=
+ \max\{0,\lceil-\underline\lambda-u_H\rceil\},
+ \qquad \kappa=0.
+\end{equation}
+Indeed, the coordinates of
+$(y,zy',\ldots,z^{q-1}y^{(q-1)})^{\mathsf t}$ all have order at
+least $\underline\lambda$, including logarithmic terms; multiplication
+by $H$ proves the assertion. This keeps the actual column powers
+instead of charging the largest inverse-gauge pole and $q-1$
+derivatives separately. One may take the smaller of this bound and
+the preceding certified bound.
+
+\begin{proposition}[A spectral bound at a simple pole]
+\label{prop:optimized-multiplicity-spectral}
+Suppose that $A$ has at most a simple pole at zero, and that zero is
+not ordinary. Let $\lambda_1,\ldots,\lambda_q$ be the residue
+eigenvalues, with multiplicities, and put
+\[
+ V=\sum_{i=1}^q\max(0,\Re\lambda_i).
+\]
+For any rational upper bound $\overline V\geq V$, the constant
+\begin{equation}\label{eq:optimized-multiplicity-spectral}
+ c_{\rm sp}=
+ \max\{2,\,1+dh+\lfloor\overline V\rfloor\}
+\end{equation}
+satisfies both the interface of
+Lemma~\ref{lem:effective-multiplicity-input} and the integer-budget
+property \eqref{eq:optimized-integer-budget}.
+\end{proposition}
+
+\begin{proof}
+Order the real parts of the residue eigenvalues decreasingly, and
+write $\sigma_e$ for the sum of the first $e$, with $\sigma_0=0$.
+The $e$th exterior power of the dual system has residue eigenvalues
+equal to the negatives of the $e$-term sums. Its formal solution
+coordinates consequently have order at least $-\sigma_e$.
+This follows directly by comparing the lowest power and highest
+logarithmic term in a Frobenius expansion: its leading coefficient
+is an eigenvector of the residue.
+
+Here is the determinant argument that avoids charging every
+solution coordinate separately. Take an adapted fundamental matrix
+$F$ as in the preceding proof and let $X$ consist of the $e$ columns
+of $F^{-\mathsf t}$ dual to the selected remainder solutions.
+The columns of $X$ lie in the $\mu$-dimensional span of the recursion
+columns. If $r_j$ is the column of selected remainder derivatives of
+order $j$, write
+\[
+ p^{[j]}=Xr_j+z_j.
+\]
+The vectors $z_j$ lie in a space of dimension $\mu-e$. Expanding
+the $\mu$-fold exterior product therefore leaves exactly $e$ factors
+from $X$. Replacing the other $z_j$ by $p^{[j]}$ changes nothing,
+because the extra terms would contain more than $e$ factors from $X$.
+Every maximal minor is thus a sum of products of:
+an $e$-remainder derivative determinant, an $e$-minor of $X$, and
+a minor of the remaining recursion columns.
+
+For a simple pole, $\ord_0p^{[j]}\geq-j$. In a term indexed by
+$J\subseteq\{0,\ldots,\mu-1\}$ of size $e$, the three order losses
+are at most
+\[
+ \sum_{j\in J}j,\qquad \sigma_e,\qquad
+ \sum_{j\notin J}j.
+\]
+It follows that
+\[
+ \ord_0\Delta_I\geq S-h_\mu-\sigma_e.
+\]
+Since $v=1$, multiplication by $D^{h_\mu}$ cancels the $h_\mu$
+loss exactly. Comparing with the numerator degree gives
+\[
+ S\leq\mu m+dh_\mu+\sigma_e,\qquad
+ t\leq\mu m-S+dh_\mu+\sigma_e.
+\]
+Use $\sigma_e\leq V\leq\overline V$ and $h_\mu\leq h$.
+The same integer rounding and exterior-product argument finish the
+proof. The empty family is covered by $\sigma_0=0$ and the raw
+degree bound.
+\end{proof}
+
+\paragraph{Exact spectral certificates.}
+Rational isolating intervals and rectangles for the characteristic
+polynomial give rational lower and upper bounds on each real part.
+A fixed positive enclosure width suffices: sum the positive parts
+of the upper endpoints, with multiplicities, to obtain $\overline V$.
+There is no need to decide whether the true sum is an integer.
+Rational roots can be recorded exactly. The floor is taken
+\emph{after} summing: for residues $3/5,7/10,4/5$ the sum is
+$21/10$, and the permissible spectral output is $3$. Flooring
+the three residues separately would incorrectly give $2$.
+For $p=(1,1,1)^{\mathsf t}$, $m=0$, and the three power remainders,
+$S=21/10$, $\mu=3$, and $\tau=1$; three derivative columns are needed.
+
+\paragraph{Diagonal and scalar irregular systems.}
+If $A$ is diagonal, its formal fundamental matrix is diagonal with
+entries $z^{a_i}\exp(Q_i(z^{-1}))$ times formal units, where
+$a_i=\operatorname{res}_0A_{ii}$. Thus
+$R=\max(0,\lceil-\min_i a_i\rceil)$ is a direct local bound,
+even at an irregular singularity. No BCY bound is required for this
+case. More precisely, if $v\geq1$, the same exterior expansion gives
+the real budget
+\[
+ dh_\mu+\sigma_e-(v-1)h_e,
+\]
+where $\sigma_e$ is the sum of the $e$ largest diagonal residues.
+Indeed the remaining recursion columns now have order at least
+$-vj$, while the selected Nilsson derivatives lose only $j$.
+The largest loss occurs when their $e$ indices are $0,\ldots,e-1$.
+Let $r_0^{\rm diag}$ be the number of diagonal entries with pole order
+at most one. Formal terms with different exponential principal parts
+are independent, and cancellation within one nonzero exponential
+part can only remove that part. Thus the Nilsson remainder space is
+contained in the span of the $r_0^{\rm diag}$ regular coordinate
+remainders, and $e\leq r_0^{\rm diag}$. Consequently a valid diagonal
+constant is
+\[
+ \max\left\{2,\,
+ 1+dh+\left\lfloor
+       \max_{0\leq e\leq r_0^{\rm diag}}
+            \bigl(\sigma_e-(v-1)h_e\bigr)
+                   \right\rfloor\right\}.
+\]
+
+For a scalar system with a pole of order at least two, the
+nonzero exponential principal part prevents every nonzero polynomial
+remainder from being Nilsson at zero. Only the empty family is
+possible, so $c_{\mathrm{mult}}=2$ suffices. For a scalar system with
+pole order at most one, the output
+\[
+ c_{\mathrm{mult}}=\max\{2,\,1+\lfloor\operatorname{res}_0A\rfloor\}
+\]
+is optimal under the convention $c_{\mathrm{mult}}\geq2$.
+For necessity, if $n=\lfloor\operatorname{res}_0A\rfloor\geq1$,
+take $p=(z-\alpha)^{n-1}$ at an ordinary nonzero point and $\tau=0$.
+The remainder order at zero is at least $n=m+1$, while the first
+nonzero recursion column at $\alpha$ has zero-based index $n-1$.
+The strict cutoff forces $c_{\mathrm{mult}}\geq n+1$.
+
+\paragraph{Selection and audit scope.}
+Every displayed candidate is separately certified. Taking their
+minimum, including the baseline candidate, preserves both conclusions
+and the integer-budget property. Denote the selected integer by
+$c_{\mathrm{mult}}^{\rm opt}(A)$.
+The implementation \path{multiplicity/optimized.py} records the
+candidate data and the chosen bound; it retains exact arithmetic
+expressions for a genuinely irregular non-diagonal fallback.
+The checks in \path{multiplicity/optimization_tests.py} include the
+fractional spectral rounding example, positive and negative scalar
+residues, complex residue eigenvalues, hidden regular singularities,
+and rejection of altered certificates.
+
+For the derivative-coordinate Bessel system, the residue spectrum
+is $0,0,0,-1,-1$, so $V=0$, $d=1$, and the output decreases from
+$26$ to $11$. For the seven-function polyexponential packet the
+residue is nilpotent, and the output decreases from $57$ to $22$,
+uniformly for nonzero rational $T$. The two triangular higher-pole
+fixtures decrease from $9,12$ to $2,3$, and the inverse-gauge fixture
+decreases from $22$ to $9$. The constant system
+$\operatorname{diag}(0,1,2)$ remains at $4$; that value is optimal,
+as the remainders $1,e^z-1,(e^z-1)^2$ with $p=(1,1,1)^{\mathsf t}$
+and $m=\tau=0$ require three columns.

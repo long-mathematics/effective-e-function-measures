@@ -1,0 +1,182 @@
+{
+  "Q_candidates": [
+    10
+  ],
+  "baseline": {
+    "M1": "13367494538843734067838845976576",
+    "M1_bit_length": 104,
+    "M_star": "13367494538843734067838845976576",
+    "M_star_bit_length": 104,
+    "Q": 14,
+    "common_factor": "36",
+    "constant_if_admissible": {
+      "denominator": {
+        "args": [
+          {
+            "args": [
+              {
+                "op": "int",
+                "value": "4"
+              },
+              {
+                "base": {
+                  "op": "int",
+                  "value": "13367494538843734067838845976576"
+                },
+                "exponent": {
+                  "op": "int",
+                  "value": "26734989077687468135677691953152"
+                },
+                "op": "pow"
+              }
+            ],
+            "op": "mul"
+          },
+          {
+            "base": {
+              "op": "int",
+              "value": "4"
+            },
+            "exponent": {
+              "op": "int",
+              "value": "11"
+            },
+            "op": "pow"
+          }
+        ],
+        "op": "max"
+      },
+      "numerator": "1"
+    },
+    "label": "Previous sufficient threshold and determinant formulas; not an optimal baseline",
+    "old_endgame_admissible_for_same_delta": true,
+    "old_gamma": "49/5",
+    "optimized_M1_no_larger": true,
+    "optimized_M_star_no_larger": true,
+    "power": 20
+  },
+  "candidates": [
+    {
+      "G_E": "100/11",
+      "G_H": "100/99",
+      "M1": "83",
+      "M1_bit_length": 7,
+      "M_linear": "38",
+      "M_star": "83",
+      "M_star_bit_length": 7,
+      "Q": 10,
+      "R_B": "100/99",
+      "alpha": "19/10",
+      "at_M1": {
+        "K": "157",
+        "Siegel_slack": "7",
+        "k0": "10",
+        "rank_slack": "73"
+      },
+      "derivative_cutoff": "38",
+      "error_power_threshold": "83",
+      "fractional_part_cap": "9/10",
+      "height_power_threshold": "2",
+      "nu": "37/20",
+      "rank_cutoff": "2",
+      "sigma_E": "1/2",
+      "sigma_H": "1/4",
+      "status": "admissible",
+      "t": "3/20"
+    }
+  ],
+  "canonical_Q": 10,
+  "constant": {
+    "denominator": {
+      "args": [
+        {
+          "args": [
+            {
+              "op": "int",
+              "value": "2"
+            },
+            {
+              "base": {
+                "op": "int",
+                "value": "83"
+              },
+              "exponent": {
+                "op": "int",
+                "value": "117"
+              },
+              "op": "pow"
+            }
+          ],
+          "op": "mul"
+        },
+        {
+          "args": [
+            {
+              "op": "int",
+              "value": "2"
+            },
+            {
+              "base": {
+                "op": "int",
+                "value": "2"
+              },
+              "exponent": {
+                "op": "int",
+                "value": "9"
+              },
+              "op": "pow"
+            }
+          ],
+          "op": "mul"
+        }
+      ],
+      "op": "max"
+    },
+    "numerator": "1"
+  },
+  "endgame": {
+    "D0": "1",
+    "D1": "1",
+    "a": "1/5",
+    "b": "7/5",
+    "cofactor_bound_J_n": "1",
+    "constant_convention": "c_eff is 1 divided by the displayed exact integer-expression denominator",
+    "gamma": "9",
+    "step_cutoff_J_eta_minus_one": "6",
+    "step_threshold_J_eta": "7",
+    "target_exponent": "11"
+  },
+  "parameters": {
+    "A1": "1",
+    "A2": "1",
+    "C0": "1",
+    "C1": "1",
+    "c1": "2",
+    "c2": "0",
+    "d_B": "1",
+    "d_beta": "1",
+    "delta": "2/5",
+    "e": "1",
+    "epsilon": "10",
+    "eta": "2/7",
+    "n": "1",
+    "r": "2",
+    "r0": "99/100",
+    "s": "2"
+  },
+  "schema": "conditional-e-function-threshold-certificate-v1",
+  "scope": {
+    "E_function_input_certified": false,
+    "all_height_Bessel_or_polyexponential_constant_computed": false,
+    "canonical_module_computed": false,
+    "computed_here": "Exact thresholds, a finite Q comparison, and the determinant-endgame rational constant",
+    "conditional_input": "The fixed-module forms interface and all numerical bounds are supplied and certified separately",
+    "global_optimum_claimed": false,
+    "integer_expression_semantics": "int, mul, pow and max are exact operations on nonnegative integers",
+    "optimization_scope": "Provided finite Q list together with the guaranteed canonical Q, for fixed delta and eta"
+  },
+  "selected_M1": "83",
+  "selected_M_star": "83",
+  "selected_Q": 10,
+  "selection_rule": "Smallest M_star; ties use the smaller Q"
+}

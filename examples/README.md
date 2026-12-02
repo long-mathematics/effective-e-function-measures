@@ -6,6 +6,7 @@ These programs reproduce exact arithmetic certificates for the following tuples 
 |---|---|---|
 | `effective_e_triple.py` | $(1,e,e^2)$ | Constants in an all-height Hermite integral proof, a finite structural rank example, and an independent finite height scan. |
 | `partial_e_triple_finite_scan.py` | $(1,e+e^2,e^3)$ | A finite height certificate, one exact Padé example, and arithmetic associated with separately proved analytic estimates. |
+| `partial_e_triple_optimized.py` | $(1,e+e^2,e^3)$ | Exact arithmetic, all floor classes, and proper-rank exclusions for the improved all-height proof. |
 | `polyexponential_family.py` | $(1,E_3(-T),E_5(-T))$ and the cumulant normalization | Finite height certificates at seven parameters and exact gamma–zeta tail comparisons. |
 | `bessel_selected_values.py` | $(1,J_0(1),J_0(2))$ | A finite height certificate with an independent direct-factorial, full-box verification. |
 
@@ -20,11 +21,12 @@ Run these commands from this `examples` directory to regenerate the recorded JSO
 ```bash
 python3 effective_e_triple.py --height 1000 --output effective_e_triple_results.json
 python3 partial_e_triple_finite_scan.py --prefixes 10 100 1000 --taylor-order 35 --output partial_e_triple_finite_scan_results.json
+python3 partial_e_triple_optimized.py --output partial_e_triple_optimized_results.json
 python3 polyexponential_family.py --parameters 1 2 4 8 16 32 64 --height 100 --digits 70 --output polyexponential_family_results.json
 python3 bessel_selected_values.py --prefixes 10 100 1000 --digits 70 --check-height 10 --output bessel_selected_values_results.json
 ```
 
-For the first program, `--height 1000` automatically includes prefix summaries at 10, 100, and 1000. The second and fourth programs take those prefixes explicitly. All print a compact summary and write the complete certificate to the requested JSON file.
+For the first program, `--height 1000` automatically includes prefix summaries at 10, 100, and 1000. The partial-tuple finite scan and Bessel program take those prefixes explicitly. All print a compact summary and write the complete certificate to the requested JSON file.
 
 Run the suite without Python's `-O` or `-OO` options because the earlier programs use assertions. The Bessel program uses explicit checks that remain active under optimization. A successful run exits with code zero. Insufficient precision or a failed certificate raises an exception; the code does not silently accept an unresolved sign or nearest-integer decision.
 
@@ -223,7 +225,36 @@ $$
 
 whose positive margin is $349/16300$. It records the proposed all-height constant $2^{-2^{10000025}}$, but it does not verify the analytic estimates or infer that conclusion from the scan. Its field `all_height_proof_verified_by_finite_scan` is explicitly `false`.
 
-The written proof of that all-height selected-tuple bound is now in the manuscript, Proposition `prop:partial-example`, in [examples.tex](../paper/sections/examples.tex). The metadata's reference to estimates established separately in chat records its provenance; it is not a substitute for the mathematical proof. In particular, the much larger constant $73/100$ is asserted only through height 1000.
+The written proof of that baseline all-height selected-tuple bound is in the manuscript, Proposition `prop:partial-example`, in [examples.tex](../paper/sections/examples.tex). The metadata's reference to estimates established separately in chat records its provenance; it is not a substitute for the mathematical proof. In particular, the much larger constant $73/100$ is asserted only through height 1000.
+
+## Optimized all-height selected-tuple proof
+
+The new [proof subsection](../paper/sections/selected-exponential-optimization.tex)
+gives, for every nonzero integer triple,
+
+$$
+|h_0+h_1(e+e^2)+h_2e^3|
+\ge 2^{-(2+354596\,2^{173179})}H^{-5/2}
+>2^{-2^{173198}}H^{-5/2}.
+$$
+
+It replaces the preceding baseline constant without changing the exponent.
+The construction uses 15 remainders and 44 polynomial components, with
+`K=floor(703M/240)`. Keeping the positive row sums in the vanishing
+equations, the precise Wronskian derivative loss, and the height and error
+budgets separately reduces the starting exponent to `173179`.
+
+The new program checks 239 possible proper rank pairs, 57,360
+rank-pair/residue combinations, and all 240 simultaneous floor/ceiling
+classes. Exact affine and quadratic continuation checks extend those
+arithmetic inequalities to all later periods. The JSON records the constant
+as an exact expression; it does not attempt to construct the auxiliary
+polynomials at the enormous starting parameter.
+
+The written proof supplies the pigeonhole, Wronskian, tail, and determinant
+arguments. The program verifies their finite arithmetic conditions; it is
+neither a formal proof of the analytic arguments nor an extrapolation of the
+finite-height scan. See the [optimization note](../notes/selected-exponential-optimization.md).
 
 ## Reproduction record
 

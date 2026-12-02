@@ -101,7 +101,7 @@ The source chain was examined further in response to the supplied review reports
 - [Bertrand–Chirskii–Yebbou](https://www.numdam.org/item/AFST_2004_6_13_2_241_0.pdf), Theorem 1.2 and Section 3, gives effective local bounds for number-field differential systems; Section 3.2 includes a cyclic-vector reduction.
 
 The [multiplicity proof audit](multiplicity-proof-audit.md) and manuscript
-subsection "An explicit multiplicity routine" give the replacement:
+subsection "An explicit multiplicity routine" give the retained baseline:
 
 `c_mult(A) = max(2, 1 + q R + C + (d_step + kappa + 1) binomial(q,2))`.
 
@@ -129,6 +129,27 @@ when their hypotheses are verified. BCY's local classification and
 exponent estimate remain cited mathematical theorems; the repository
 does not claim a new proof of them. There is now no unspecified
 constant-computation algorithm inside the multiplicity subroutine.
+
+The later [optimization audit](multiplicity-optimization-audit.md) proves
+the refinements used by `multiplicity/optimized.py`: denominator-order
+retention, the signed trace, exterior-minor bounds at a simple pole,
+Euler-weighted inverse gauges, and direct diagonal irregular analysis.
+These are arguments of this manuscript, not stronger theorems attributed
+to FRapprox or BCY. Integer budgets are rounded only after summing the
+relevant real order bounds.
+
+Exact root enclosures in the implementation use SymPy's documented
+polynomial root-isolation operations after square-free decomposition;
+see the [official polynomial reference](https://docs.sympy.org/latest/modules/polys/reference.html).
+The certificates contain rational endpoints, and the verifier recomputes
+their exact enclosures. No numerical root approximation certifies a sign.
+This software dependency does not replace the written local-order proofs.
+
+The numerical threshold and determinant improvements in
+[the threshold audit](constant-threshold-optimization.md) use elementary
+integer arithmetic and the manuscript's existing forms estimates. The
+selected-exponential improvement likewise uses its proved pivot inequality
+and direct Wronskian estimates, with no new external quantitative theorem.
 
 ## Standard effective algebra
 

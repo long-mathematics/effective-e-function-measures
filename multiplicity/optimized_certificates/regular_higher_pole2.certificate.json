@@ -1,0 +1,655 @@
+{
+  "baseline_certificate": {
+    "common_data": {
+      "C": "0",
+      "D": [
+        "0",
+        "0",
+        "1"
+      ],
+      "D_is_monic_minimal_common_denominator": true,
+      "P": [
+        [
+          [
+            "0"
+          ],
+          [
+            "-1"
+          ]
+        ],
+        [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ]
+      ],
+      "d_BCY": 2,
+      "d_step": 1,
+      "degree_D": 2,
+      "h": 1,
+      "maximum_degree_P_entry": 0,
+      "residue_trace_at_zero": "0"
+    },
+    "constant_expression": {
+      "op": "int",
+      "value": "9"
+    },
+    "constant_integer": "9",
+    "dimension": 2,
+    "input": {
+      "matrix": [
+        [
+          {
+            "denominator": [
+              "1"
+            ],
+            "numerator": [
+              "0"
+            ]
+          },
+          {
+            "denominator": [
+              "0",
+              "0",
+              "1"
+            ],
+            "numerator": [
+              "-1"
+            ]
+          }
+        ],
+        [
+          {
+            "denominator": [
+              "1"
+            ],
+            "numerator": [
+              "0"
+            ]
+          },
+          {
+            "denominator": [
+              "1"
+            ],
+            "numerator": [
+              "0"
+            ]
+          }
+        ]
+      ]
+    },
+    "local_data": {
+      "R": {
+        "op": "int",
+        "value": "3"
+      },
+      "branch": "cyclic_fuchs",
+      "cyclic": {
+        "G": [
+          [
+            {
+              "denominator": [
+                "1"
+              ],
+              "numerator": [
+                "1"
+              ]
+            },
+            {
+              "denominator": [
+                "1"
+              ],
+              "numerator": [
+                "0"
+              ]
+            }
+          ],
+          [
+            {
+              "denominator": [
+                "1"
+              ],
+              "numerator": [
+                "-2",
+                "2"
+              ]
+            },
+            {
+              "denominator": [
+                "0",
+                "0",
+                "1"
+              ],
+              "numerator": [
+                "-1",
+                "0",
+                "2"
+              ]
+            }
+          ]
+        ],
+        "basepoint": 1,
+        "fuchs_checks": [
+          {
+            "derivative_power": 0,
+            "order_at_zero": "infinity",
+            "passes": true,
+            "required_minimum": -2
+          },
+          {
+            "derivative_power": 1,
+            "order_at_zero": -1,
+            "passes": true,
+            "required_minimum": -1
+          }
+        ],
+        "inverse_gauge": [
+          [
+            {
+              "denominator": [
+                "1"
+              ],
+              "numerator": [
+                "1"
+              ]
+            },
+            {
+              "denominator": [
+                "-1/2",
+                "0",
+                "1"
+              ],
+              "numerator": [
+                "0",
+                "0",
+                "1",
+                "-1"
+              ]
+            }
+          ],
+          [
+            {
+              "denominator": [
+                "1"
+              ],
+              "numerator": [
+                "0"
+              ]
+            },
+            {
+              "denominator": [
+                "-1/2",
+                "0",
+                "1"
+              ],
+              "numerator": [
+                "0",
+                "0",
+                "1/2"
+              ]
+            }
+          ]
+        ],
+        "scalar_Fuchs_test_passes": true,
+        "scalar_coefficients_a0_through_aqminus1": [
+          {
+            "denominator": [
+              "1"
+            ],
+            "numerator": [
+              "0"
+            ]
+          },
+          {
+            "denominator": [
+              "0",
+              "-1/2",
+              "0",
+              "1"
+            ],
+            "numerator": [
+              "-1"
+            ]
+          }
+        ],
+        "scalar_operator_convention": "L=partial^q+sum_{j=0}^{q-1} a_j partial^j; Y=G^(-t)(y,...,y^(q-1))^t",
+        "u": [
+          [
+            {
+              "denominator": [
+                "1"
+              ],
+              "numerator": [
+                "1"
+              ]
+            }
+          ],
+          [
+            {
+              "denominator": [
+                "1"
+              ],
+              "numerator": [
+                "-2",
+                "2"
+              ]
+            }
+          ]
+        ]
+      },
+      "kappa": 0,
+      "pole_order_at_zero": 2,
+      "regular_singular_data": {
+        "formula_R": "B+q-1+g",
+        "indicial_polynomial": [
+          "0",
+          "1",
+          "1"
+        ],
+        "integer_Cauchy_root_bound": "2",
+        "inverse_gauge_pole_order": 0
+      }
+    },
+    "schema": "rational-system-multiplicity-certificate-v1",
+    "scope": {
+      "all_height_Diophantine_constant_computed": false,
+      "derivative_convention": "p^[j]=(d/dz+A^t)^j p; one-based column k is p^[k-1]",
+      "evaluation_hypothesis": "The evaluated point is ordinary for A and is not zero",
+      "functional_conclusion": "S >= (m+1)*(q-rho)-tau implies tau >= -c",
+      "input": "Any exactly represented square matrix A over Q(z)",
+      "rank_conclusion": "If also tau>=0, columns 1<=k<tau+c have rank q-rho at every ordinary nonzero point",
+      "remainder_hypothesis": "Selected nonzero remainders are C-linearly independent and Nilsson at zero",
+      "uniform_over": [
+        "polynomial coefficient vectors p",
+        "degree bounds m",
+        "zero-remainder dimensions rho",
+        "selected solution families"
+      ],
+      "upper_restriction_on_tau_needed_by_direct_minor_bound": false
+    },
+    "source_references": {
+      "BCY2004": {
+        "authors": "D. Bertrand, V. Chirskii, J. Yebbou",
+        "locations": "Remark 1.5, p.246; Section 3, pp.251-252; Lemma 3.1, p.253; Section 3.2, p.259",
+        "title": "Effective estimates for global relations on Euler-type series",
+        "url": "https://www.numdam.org/item/AFST_2004_6_13_2_241_0.pdf",
+        "use": "Explicit uniform generalized-order lower bound for arbitrary rational differential systems"
+      },
+      "FRapprox2025": {
+        "authors": "S. Fischler, T. Rivoal",
+        "locations": "Section 3.1, Theorem A and Remark 1, p.9",
+        "title": "Rational approximations to values of E-functions",
+        "url": "https://arxiv.org/pdf/2312.12043v2",
+        "use": "Multiplicity interface allowing a nonzero zero-remainder space"
+      },
+      "direct_minor_bound": {
+        "formula": "max(2,1+q*R+C+(d_step+kappa+1)*q*(q-1)/2)",
+        "use": "The returned numerical formula follows from the local fundamental-matrix minor argument in this repository"
+      }
+    }
+  },
+  "baseline_comparison": {
+    "method": "exact_integer_comparison",
+    "not_larger_than_baseline": true,
+    "strictly_smaller_than_baseline": true
+  },
+  "candidates": [
+    {
+      "constant_expression": {
+        "op": "int",
+        "value": "9"
+      },
+      "constant_integer": "9",
+      "details": {
+        "schema": "rational-system-multiplicity-certificate-v1"
+      },
+      "name": "audited_v1_baseline",
+      "priority": 100
+    },
+    {
+      "constant_expression": {
+        "op": "int",
+        "value": "4"
+      },
+      "constant_integer": "4",
+      "details": {
+        "combined_integer_budget": 3,
+        "empty_family_budget": 1,
+        "formula": "max(2,1+max(d*h,floor((q-1)*R+trace+(d+kappa+1-ord0D)*h)))",
+        "nonempty_integer_budget": 3,
+        "nonempty_real_budget": "3",
+        "signed_trace_retained_exactly": true
+      },
+      "name": "baseline_local_order_retained_denominator",
+      "priority": 20
+    },
+    {
+      "constant_expression": {
+        "op": "int",
+        "value": "2"
+      },
+      "constant_integer": "2",
+      "details": {
+        "combined_integer_budget": 1,
+        "empty_family_budget": 1,
+        "formula": "max(2,1+max(d*h,floor((q-1)*R+trace+(d+kappa+1-ord0D)*h)))",
+        "nonempty_integer_budget": 1,
+        "nonempty_real_budget": "1",
+        "signed_trace_retained_exactly": true
+      },
+      "name": "Euler_gauge_retained_denominator",
+      "priority": 20
+    }
+  ],
+  "common_data": {
+    "C": "0",
+    "D": [
+      "0",
+      "0",
+      "1"
+    ],
+    "D_is_monic_minimal_common_denominator": true,
+    "P": [
+      [
+        [
+          "0"
+        ],
+        [
+          "-1"
+        ]
+      ],
+      [
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ]
+    ],
+    "d_BCY": 2,
+    "d_step": 1,
+    "degree_D": 2,
+    "h": 1,
+    "maximum_degree_P_entry": 0,
+    "residue_trace_at_zero": "0"
+  },
+  "constant_expression": {
+    "op": "int",
+    "value": "2"
+  },
+  "constant_integer": "2",
+  "dimension": 2,
+  "input": {
+    "matrix": [
+      [
+        {
+          "denominator": [
+            "1"
+          ],
+          "numerator": [
+            "0"
+          ]
+        },
+        {
+          "denominator": [
+            "0",
+            "0",
+            "1"
+          ],
+          "numerator": [
+            "-1"
+          ]
+        }
+      ],
+      [
+        {
+          "denominator": [
+            "1"
+          ],
+          "numerator": [
+            "0"
+          ]
+        },
+        {
+          "denominator": [
+            "1"
+          ],
+          "numerator": [
+            "0"
+          ]
+        }
+      ]
+    ]
+  },
+  "local_data": {
+    "Euler_data": {
+      "Euler_matrix_B": [
+        [
+          {
+            "denominator": [
+              "1"
+            ],
+            "numerator": [
+              "0"
+            ]
+          },
+          {
+            "denominator": [
+              "1"
+            ],
+            "numerator": [
+              "1"
+            ]
+          }
+        ],
+        [
+          {
+            "denominator": [
+              "1"
+            ],
+            "numerator": [
+              "0"
+            ]
+          },
+          {
+            "denominator": [
+              "-1/2",
+              "0",
+              "1"
+            ],
+            "numerator": [
+              "1/2",
+              "0",
+              "1"
+            ]
+          }
+        ]
+      ],
+      "Euler_residue_matrix": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ],
+      "Euler_system_convention": "z*V'=B(z)*V, with B holomorphic at zero",
+      "R_integer": 1,
+      "entry_orders_at_zero": [
+        [
+          0,
+          1
+        ],
+        [
+          "infinity",
+          1
+        ]
+      ],
+      "formula_R": "max(0,ceil(-minimum_real_lower_bound-minimum_nonzero_entry_order))",
+      "inverse_Euler_gauge": [
+        [
+          {
+            "denominator": [
+              "1"
+            ],
+            "numerator": [
+              "1"
+            ]
+          },
+          {
+            "denominator": [
+              "-1/2",
+              "0",
+              "1"
+            ],
+            "numerator": [
+              "0",
+              "1",
+              "-1"
+            ]
+          }
+        ],
+        [
+          {
+            "denominator": [
+              "1"
+            ],
+            "numerator": [
+              "0"
+            ]
+          },
+          {
+            "denominator": [
+              "-1/2",
+              "0",
+              "1"
+            ],
+            "numerator": [
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      ],
+      "inverse_Euler_gauge_convention": "H=G^(-t)*diag(1,z^-1,...,z^(-(q-1))); Y=H*(y,z*y',...)^t",
+      "kappa": 0,
+      "minimum_nonzero_entry_order": 0,
+      "root_certificate": {
+        "algorithm": "SymPy Poly.sqf_list then Poly.intervals(all=True,eps=1/(8*degree)) over QQ",
+        "all_roots_counted_with_multiplicity": 2,
+        "degree": 2,
+        "enclosures": [
+          {
+            "imaginary_interval": [
+              "0",
+              "0"
+            ],
+            "kind": "real",
+            "multiplicity": 1,
+            "real_interval": [
+              "-1",
+              "-1"
+            ]
+          },
+          {
+            "imaginary_interval": [
+              "0",
+              "0"
+            ],
+            "kind": "real",
+            "multiplicity": 1,
+            "real_interval": [
+              "0",
+              "0"
+            ]
+          }
+        ],
+        "epsilon": "1/16",
+        "floor_of_actual_positive_real_sum_is_certified": true,
+        "floor_of_positive_real_sum_upper_bound": "0",
+        "minimum_real_lower_bound": "-1",
+        "polynomial": [
+          "0",
+          "1",
+          "1"
+        ],
+        "positive_real_sum_lower_bound": "0",
+        "positive_real_sum_rule": "all_real_parts_nonpositive",
+        "positive_real_sum_upper_bound": "0",
+        "square_free_factors": [
+          {
+            "multiplicity": 1,
+            "polynomial": [
+              "0",
+              "1",
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    "R": {
+      "op": "int",
+      "value": "1"
+    },
+    "branch": "cyclic_fuchs_optimized",
+    "kappa": 0,
+    "order_D_at_zero_retained": 2,
+    "pole_order_at_zero": 2
+  },
+  "schema": "rational-system-multiplicity-optimized-certificate-v2",
+  "scope": {
+    "all_height_Diophantine_constant_computed": false,
+    "baseline_preserved": "constant.py and its v1 certificate format are unchanged",
+    "derivative_convention": "p^[j]=(d/dz+A^t)^j p; one-based column k is p^[k-1]",
+    "evaluation_hypothesis": "The evaluated point is ordinary for A and is not zero",
+    "functional_conclusion": "S >= (m+1)*(q-rho)-tau implies tau >= -c",
+    "global_optimality_claimed": false,
+    "input": "Any exactly represented square matrix A over Q(z)",
+    "integer_multiplicity_budget": "Every integer L<=S satisfies L<=m*mu+c-1; no real bound S<=m*mu+c-1 is inferred by flooring",
+    "rank_conclusion": "If also tau>=0, columns 1<=k<tau+c have rank q-rho at every ordinary nonzero point",
+    "remainder_hypothesis": "Selected nonzero remainders are C-linearly independent and Nilsson at zero",
+    "root_enclosures": "Exact rational real intervals and complex rectangles from SymPy Poly.intervals(all=True,eps=1/(8*q))",
+    "root_verification": "Recompute the deterministic exact root-enclosure certificate; no floating-point roots",
+    "uniform_over": [
+      "polynomial coefficient vectors p",
+      "degree bounds m",
+      "zero-remainder dimensions rho",
+      "selected solution families"
+    ],
+    "upper_restriction_on_tau_needed_by_direct_minor_bound": false
+  },
+  "selected_candidate": "Euler_gauge_retained_denominator",
+  "source_references": {
+    "BCY2004": {
+      "authors": "D. Bertrand, V. Chirskii, J. Yebbou",
+      "locations": "Remark 1.5, p.246; Section 3, pp.251-252; Lemma 3.1, p.253; Section 3.2, p.259",
+      "title": "Effective estimates for global relations on Euler-type series",
+      "url": "https://www.numdam.org/item/AFST_2004_6_13_2_241_0.pdf",
+      "use": "Explicit uniform generalized-order lower bound for arbitrary rational differential systems"
+    },
+    "FRapprox2025": {
+      "authors": "S. Fischler, T. Rivoal",
+      "locations": "Section 3.1, Theorem A and Remark 1, p.9",
+      "title": "Rational approximations to values of E-functions",
+      "url": "https://arxiv.org/pdf/2312.12043v2",
+      "use": "Multiplicity interface allowing a nonzero zero-remainder space"
+    },
+    "direct_minor_bound": {
+      "formula": "max(2,1+q*R+C+(d_step+kappa+1)*q*(q-1)/2)",
+      "use": "The returned numerical formula follows from the local fundamental-matrix minor argument in this repository"
+    },
+    "optimized_minor_bound": {
+      "diagonal_bound": "K=d*h+floor(max_{0<=e<=nilsson_sector_dimension}(s_e-(ord0D-1)*e*(e-1)/2))",
+      "proof_note": "notes/multiplicity-optimization-audit.md",
+      "retained_bound": "K=max(d*h,floor((q-1)*R+trace+(d+kappa+1-ord0D)*h)); c=max(2,1+K)",
+      "spectral_bound": "K=d*h+floor(upper_bound(sum max(Re residue_eigenvalue,0)))"
+    }
+  }
+}

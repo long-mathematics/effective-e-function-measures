@@ -52,15 +52,15 @@ The algebraic algorithms work over the algebraic numbers and use finite construc
 
 The effectivity section gives the following replacements for existential constants:
 
-- **Multiplicity constant c1:** the explicit routine in `multiplicity/constant.py` returns `max(2,1+qR+C+(d+kappa+1)q(q-1)/2)` from the fixed rational ambient system. Its certificate gives the denominator, degree growth, trace residue, local-order and slope bounds, and any cyclic gauge/indicial data. The [multiplicity proof audit](multiplicity-proof-audit.md) proves the formula, including nonzero obstruction rank, and records the explicit BCY bound used for the universal irregular fallback. This replaces the earlier implementation dependency on FRapprox, Theorem A plus Remark 1.
+- **Multiplicity constant c1:** `multiplicity/optimized.py` returns a certified improvement of the retained baseline `max(2,1+qR+C+(d+kappa+1)q(q-1)/2)`. It retains denominator orders and the signed trace residue, uses exact residue spectra at simple poles, and improves the inverse-gauge estimate at regular singularities displayed with higher poles. Explicit diagonal irregular systems have a direct shortcut; the general BCY fallback remains. The [baseline proof audit](multiplicity-proof-audit.md) and [optimization audit](multiplicity-optimization-audit.md) include the full zero-remainder space and the integer-budget rounding needed downstream. These routines replace the earlier implementation dependency on FRapprox, Theorem A plus Remark 1.
 - **Reduction minor:** exact E-value relations determine a nonzero minor at one; all its Taylor coefficients and arithmetic bounds are computable.
 - **Order loss c2:** a cyclic scalar regular-singular equation and its indicial polynomial bound all adjoint orders at zero. The order of the reduction minor is found by a terminating Taylor search.
 - **Nonvanishing radius:** certified approximation gives a positive rational lower bound at one; an explicit derivative majorant gives a rational disk on which the same minor stays away from zero.
 - **Analytic norms:** the normalized adjoint equation at one, Gronwall's inequality, finite polynomial evaluations, and E-series majorants give rational upper bounds. No transcendental connection matrix or chosen basis of pairings is needed.
 - **Arithmetic denominators:** exact common denominators of finite rational matrices and the factorial denominator of the auxiliary polynomial.
 - **Auxiliary polynomial:** a finite integer linear system with an explicit coefficient bound and Siegel search box.
-- **Threshold:** an explicit integer M1 bounds every later parameter; the proof does not infer a tail estimate from finitely many numerical checks.
-- **Final constant:** a rational determinant bound covers both the growing-parameter case and the boundary case M = M*. There are no unexamined small heights.
+- **Threshold:** the smaller rank condition `K >= n(M-1)+c2+c1` and separate positive coefficient/error absorption margins give an exact integer threshold M1 valid for every later parameter. The implemented numerical routine checks the least rational-power boundaries; it does not infer a tail estimate from finitely many samples.
+- **Final constant:** independent successive-parameter slack, sharper integer cofactor bounds, and the ceiling on the whole product `M_star*b` improve the rational determinant bound. Both the growing-parameter and boundary cases are covered. There are no unexamined small heights.
 
 The qualitative proof of the slope–target-fiber estimate uses an auxiliary locally chosen minimal-rank module. Its existence is sufficient for that structural inequality: none of its bases or constants is passed into the numerical algorithm. This is not an ineffective constant hidden in the output.
 
@@ -70,6 +70,13 @@ certified approximation. The earlier source-chain check remains recorded
 in [the review resolution](review-resolution-2026-12-02.md); its
 implementation boundary is superseded by the explicit extraction.
 The theorem does not add a supplied-multiplicity-constant hypothesis.
+
+The [threshold routine](../quantitative/README.md) implements the numerical
+stage from already certified fixed-module bounds. Its four checked packets
+are conditional numerical experiments, not computations of upstream Bessel
+or polyexponential constants. The separate
+[selected-exponential optimization](selected-exponential-optimization.md)
+does give a stronger concrete all-height constant, by a direct construction.
 
 ## What must not be claimed
 

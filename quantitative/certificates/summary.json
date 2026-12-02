@@ -1,0 +1,54 @@
+{
+  "conditional_numerical_experiments_only": true,
+  "number_of_packets": 4,
+  "packets": [
+    {
+      "J_eta": "7",
+      "M1_bit_length": 7,
+      "baseline_M1_bit_length": 104,
+      "cofactor_bound": "1",
+      "conditional": true,
+      "delta": "2/5",
+      "eta": "2/7",
+      "name": "conditional_n1_direct_factorials",
+      "same_delta_baseline_endgame_valid": true,
+      "selected_Q": 10
+    },
+    {
+      "J_eta": "52",
+      "M1_bit_length": 3065,
+      "baseline_M1_bit_length": 20881,
+      "cofactor_bound": "2",
+      "conditional": true,
+      "delta": "1/24",
+      "eta": "1/40",
+      "name": "conditional_n2_delta_1_24",
+      "same_delta_baseline_endgame_valid": true,
+      "selected_Q": 55
+    },
+    {
+      "J_eta": "201",
+      "M1_bit_length": 2136,
+      "baseline_M1_bit_length": 14841,
+      "cofactor_bound": "2",
+      "conditional": true,
+      "delta": "1/20",
+      "eta": "1/168",
+      "name": "conditional_n2_delta_1_20",
+      "same_delta_baseline_endgame_valid": false,
+      "selected_Q": 46
+    },
+    {
+      "J_eta": "12",
+      "M1_bit_length": 519,
+      "baseline_M1_bit_length": 6672,
+      "cofactor_bound": "4",
+      "conditional": true,
+      "delta": "1/100",
+      "eta": "27/202",
+      "name": "conditional_n3_cofactor",
+      "same_delta_baseline_endgame_valid": true,
+      "selected_Q": 600
+    }
+  ]
+}

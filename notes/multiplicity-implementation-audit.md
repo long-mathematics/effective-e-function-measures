@@ -1,5 +1,11 @@
 # Multiplicity routine: implementation audit
 
+This records the baseline checkpoint at
+`bb8de63d3bab925bfe5eb65592100690ebf30c64`. Its implementation, certificates,
+and historical check counts are retained unchanged. The subsequent
+[optimization audit](multiplicity-optimization-audit.md) records the improved
+routine and its separate certificates.
+
 December 2, 2026. This extraction follows the selected Bessel example
 at commit `856557262245eefd5b759a510e76049579a95c8d`.
 

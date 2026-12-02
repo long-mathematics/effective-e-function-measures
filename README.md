@@ -7,8 +7,10 @@ exact exponential, polyexponential, and Bessel examples.
 **Status:** complete proof draft, internally audited with AI assistance. The
 new arguments have not received external peer review or formal verification.
 The full selected-value algorithm is proved to terminate but is not
-implemented here. Its rational-matrix multiplicity subroutine is now
-specified, implemented, and checked separately.
+implemented here. Its rational-matrix multiplicity subroutine and the
+numerical threshold/endgame stage are implemented and checked separately.
+The latter starts from certified fixed-module bounds. Constant optimization
+also gives a stronger all-height proof for the selected exponential example.
 
 ## Start here
 
@@ -26,7 +28,11 @@ specified, implemented, and checked separately.
 | [Bessel example audit](notes/bessel-example-audit.md) | A rank-five Bessel input, its three selected values, and the finite certificate |
 | [Multiplicity proof audit](notes/multiplicity-proof-audit.md) | Explicit constant, zero-remainder spaces, local bounds, and termination |
 | [Multiplicity guide](multiplicity/README.md) | Input format, commands, intermediate bounds, and exact compressed integers |
-| [Multiplicity routine](multiplicity/constant.py) | Exact rational input, intermediate certificates, and verification |
+| [Optimized multiplicity routine](multiplicity/optimized.py) | Exact rational input, local spectra, intermediate certificates, and verification |
+| [Multiplicity optimization audit](notes/multiplicity-optimization-audit.md) | Retained denominator orders, exterior minors, integer budgets, and special cases |
+| [Threshold guide](quantitative/README.md) | Exact optimization from certified numerical module bounds |
+| [Threshold optimization audit](notes/constant-threshold-optimization.md) | Smaller rank condition, separate absorption margins, and determinant endgame |
+| [Selected exponential optimization](notes/selected-exponential-optimization.md) | Stronger all-height constant and its exact arithmetic certificate |
 | [Examples guide](examples/README.md) | Executable certificates, commands, and their precise scope |
 
 ## The theorem
@@ -106,36 +112,74 @@ common denominator, so the chart bound requires no additional factor of
 the rank. The review record distinguishes these clarifications from alleged
 typos that were already correct in the committed source.
 
-## Implemented multiplicity constant
+## Implemented multiplicity optimization
 
-For every exact rational differential matrix `A` of size `q`, the routine
-returns a permissible integer
+For every exact rational differential matrix `A` of size `q`, the optimized
+routine returns a permissible integer no larger than the retained baseline.
+Let `D` be the minimal monic common denominator, `v=ord_0(D)`,
+`c_tr=res_0(tr A)`, and `h=q(q-1)/2`. Given certified local order and
+slope bounds `R,kappa`, one improved candidate is
 
 $$
-c_{\mathrm{mult}}(A)
-=\max\left(2,\;1+qR+C+(d+\kappa+1)\binom q2\right).
+c_{\rm ret}
+=\max\left(2,\;1+dh,\;
+1+\left\lfloor(q-1)R+c_{\rm tr}+(d+\kappa+1-v)h\right\rfloor\right).
 $$
 
-Here `d` controls polynomial degree growth, `C` is the nonnegative
-ceiling of the trace residue at zero, and `R,kappa` are certified local
-order and slope bounds. Ordinary and simple-pole inputs use direct
-local data. A scalar cyclic equation and its indicial polynomial handle
-connections regular singular at zero but displayed with higher-order poles.
-The remaining
-case uses the explicit Bertrand–Chirskii–Yebbou bound, with its precise
-height convention and scalar-to-system correction.
+For a genuine simple pole, a sharper candidate uses the residue eigenvalues:
 
-The proof retains the full zero-remainder space and gives rank
-`q-rho`. In the one-point setting it needs no upper restriction on
-`tau`. The certificate records all intermediate rational data and a
-verifier checks their identities and bounds. Enormous fallback integers
-are represented by exact arithmetic expressions, with no floating-point
-approximation.
+$$
+c_{\rm sp}=\max\left(2,\;1+dh+
+\left\lfloor\overline{\sum_i\max(0,\Re\lambda_i)}\right\rfloor\right).
+$$
 
-This implements one general subroutine, not the canonical-module
-selection or the full computation of the final E-value constant.
-The [proof audit](notes/multiplicity-proof-audit.md) gives the complete
-argument and the external local-theory inputs.
+The bar denotes a certified rational upper bound, obtained by exact root
+isolation. The proof rounds the **integer order budget**; it does not round
+an arbitrary real sum of orders down. Higher-order presentations of regular
+singular systems use an improved weighted inverse gauge. Explicit diagonal
+irregular systems bypass the universal local bound. The general irregular
+fallback retains the explicit Bertrand–Chirskii–Yebbou expression.
+
+| Exact input system | Baseline | Optimized |
+| --- | ---: | ---: |
+| `diag(0,1,2)` | 4 | 4 |
+| Scalar `1000000/z` | 2,000,001 | 1,000,001 |
+| Scalar `-1000000/z` | 1,000,001 | 2 |
+| Rank-five Bessel system | 26 | 11 |
+| Rank-seven polyexponential system, `T=1,64` | 57 | 22 |
+| `[[0,-1/z^2],[0,0]]` | 9 | 2 |
+| `[[0,-2/z^3],[0,0]]` | 12 | 3 |
+| Scalar `1/z^2` | `2^(6^(6^8))+16` | 2 |
+
+These are multiplicity constants for the specified systems, not their final
+Diophantine constants. The full zero-remainder space is retained, and the
+rank conclusion remains `q-rho` without an upper restriction on `tau`.
+The verifier checks rational identities, exact root enclosures, and every
+candidate bound. The baseline implementation and its 13 fixtures are
+unchanged; the optimized suite has 21 systems.
+
+## Implemented numerical threshold and endgame
+
+The quantitative rank argument now needs only
+
+$$
+K\ge n(M-1)+c_2+c_1.
+$$
+
+This removes the ambient-rank factor from the numerical rank threshold.
+The coefficient and error bounds have separate positive absorption margins;
+the routine finds their least integer cutoffs by exact integer-root
+calculations. An independent successive-parameter margin, sharper cofactor
+bounds, and rounding only the final exponent improve the determinant
+endgame as well.
+
+The [numerical routine](quantitative/threshold.py) returns an exact rational
+constant expression from a certified fixed-module packet. Its four test
+packets are **conditional numerical examples**: they test this stage without
+claiming that the input bounds have been obtained for a particular E-function
+tuple. For one packet, the sufficient parameter shrinks from a 20,881-bit
+integer to a 3,065-bit integer. The canonical-module computation and the
+upstream analytic certificates remain to be implemented.
 
 ## Parameter dependence and gamma–zeta tests
 
@@ -186,12 +230,16 @@ and
 
 $$
 |h_0+h_1(e+e^2)+h_2e^3|
-\ge 2^{-2^{10000025}}H^{-5/2}.
+\ge 2^{-(2+354596\,2^{173179})}H^{-5/2}
+>2^{-2^{173198}}H^{-5/2}.
 $$
 
 The second tuple has three selected coordinates inside a differential
-closure of rank four. The very small displayed constant is an effectivity
-certificate; optimizing it is deferred.
+closure of rank four. The optimized all-height proof replaces the earlier
+constant `2^(-2^10000025)`, while retaining the exponent `5/2`. It uses
+15 simultaneous remainders, a smaller pigeonhole box, and more precise
+Wronskian and factorial-tail estimates. Its exact arithmetic checker is
+separate from the finite scan. The new constant is still very small.
 
 An exact finite scan separately proves
 
@@ -234,6 +282,9 @@ coefficient comparison and invokes Beukers at the ordinary point one.
 Thus the main theorem applies with selected exponent `2+epsilon`.
 Its all-height numerical constant has not been computed for this input;
 the displayed rational constant is certified only through height 1000.
+The optimized multiplicity constant of the displayed base system is
+`11`, improved from `26`. This does not compute the constant for the
+larger canonical auxiliary system needed by the general algorithm.
 Zudilin's 1996 theorem already covers near-optimal measures for these
 particular Bessel values, so this is a classical benchmark for the framework.
 
@@ -256,8 +307,16 @@ The multiplicity routine additionally requires SymPy (tested with version
 make multiplicity-check
 ```
 
-The [multiplicity guide](multiplicity/README.md) also gives commands to
-compute and verify a certificate for an individual rational matrix.
+That target preserves the baseline checks. Run the optimized multiplicity
+suite, numerical threshold suite, and new all-height arithmetic checker with
+
+```sh
+make optimization-check
+```
+
+The [multiplicity guide](multiplicity/README.md) and
+[threshold guide](quantitative/README.md) give individual compute/verify
+commands and describe the scope of each certificate.
 The [implementation audit](notes/multiplicity-implementation-audit.md)
 records the checked inputs and exact reproduction results.
 

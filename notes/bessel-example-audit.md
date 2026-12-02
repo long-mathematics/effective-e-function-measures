@@ -18,8 +18,10 @@ the measure to the whole five-value system gives `4+epsilon`.
 The manuscript proves that all hypotheses of its effectiveness theorem
 hold. The finite computation separately returns exact rational enclosures
 and a certified constant over its specified height box. The subsequent
-[multiplicity extraction](multiplicity-proof-audit.md) computes
+[multiplicity extraction](multiplicity-proof-audit.md) computed
 `c_mult=26` for the rank-five base system displayed below. The
+[optimized routine](multiplicity-optimization-audit.md) improves this to
+`c_mult=11` by its simple-pole spectral bound. The
 canonical-module computation, the multiplicity constant for its resulting
 system, and the final all-height Diophantine constant remain uncomputed
 for this Bessel input.
@@ -136,7 +138,8 @@ general effectivity algorithm was computed.
 
 The following checks describe commit `8565572`, before the multiplicity
 extraction. Current multiplicity and document checks are recorded in
-[the implementation audit](multiplicity-implementation-audit.md).
+[the baseline implementation audit](multiplicity-implementation-audit.md)
+and [optimization audit](multiplicity-optimization-audit.md).
 
 The complete `make examples` target passed under Python 3.12.16. Fresh
 outputs for all four programs matched the four recorded JSON certificates

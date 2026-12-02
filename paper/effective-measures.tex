@@ -57,9 +57,14 @@ relation algorithms, and Galois descent compute this module. A separate
 slope--fiber inequality allows nonzero obstruction rank in the multiplicity
 estimate. A direct one-point minors argument gives a specified,
 implemented multiplicity constant, with independently checkable
-intermediate data and an explicit universal local bound.
+intermediate data and an explicit universal local bound. Retaining
+denominator orders and local spectra improves this constant; a smaller
+target-rank condition and separate absorption margins improve the
+implemented numerical endgame.
 Every subsequent threshold is effective, including the initial
-height range. The full selected-value algorithm is not implemented
+height range. A direct selected-exponential construction gives the
+all-height constant $2^{-2^{173198}}$ at exponent $5/2$.
+The full selected-value algorithm is not implemented
 and no complexity bound is claimed. Worked exponential and polyexponential families, and a certified
 finite test of selected Bessel values, are included.
 Parameter accounting distinguishes a uniform algorithm from a quantitative
@@ -256,13 +261,14 @@ algorithmically below. Thus
 \label{sec:completion}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-The case $n=0$ has $c=1$. Assume $n\ge1$. Choose a positive rational
-$\delta<\min(1/2,1/(n+1))$ so small that
+The case $n=0$ has $c=1$. Assume $n\ge1$. Choose
 \[
- \frac{n(1+\delta)^2}{1-(n+1)\delta}\le n+\varepsilon.
+ \delta=\frac{\varepsilon}{2\bigl(n+(n+1)(n+\varepsilon)\bigr)}.
 \]
-A search through positive reciprocal integers terminates, since the
-left side tends to $n$ as $\delta\to0$.
+Then $0<\delta<\min(1/2,1/(n+1))$ and
+$n(1+\delta)/(1-(n+1)\delta)<n+\varepsilon$.
+The independent step margin in
+Proposition~\ref{prop:effective-endgame} preserves the desired exponent.
 
 Construct the desingularized system and its certified arithmetic bounds.
 For $D=2,3,\ldots$, compute the two orbit modules and their ranks by the

@@ -452,6 +452,30 @@ The first follows by testing (A2)(i) with $\tau=-c_1-1$.
 The system is regular at $0$ by the complete-pairing and Nilsson
 properties of the concrete datum, as in \cite[Lemma 3.7]{CFR}.
 
+For the quantitative construction, choose $c_1\geq2$ satisfying the
+rank interface of Lemma~\ref{lem:effective-multiplicity-input} and the
+integer-budget property \eqref{eq:optimized-integer-budget}.  The
+baseline constant of that lemma and the optimized constants of
+Propositions~\ref{prop:optimized-multiplicity-basic}
+and~\ref{prop:optimized-multiplicity-spectral} have these properties.
+They give the sharper functional estimate, for integer $\kappa$,
+\begin{equation}
+ e'\kappa\leq(M-1)(r-\rho)+c_1-1,
+ \label{eq:structural-improved-order-bound}
+\end{equation}
+by \eqref{eq:mult-budget} or \eqref{eq:optimized-integer-budget}.
+The rank conclusion also holds for every
+$\tau\geq0$, without the upper restriction in
+\eqref{eq:structural-A2-second}.  The qualitative equality-of-slopes
+argument below remains valid with its stated stronger hypotheses.  The
+quantitative forms package at the end of this section will use the
+sharper estimate directly.
+Here $e'\kappa$ is an integer in the applications below.  If a refined
+multiplicity calculation uses a real budget $B$ and returns
+$c_1\geq\lfloor B\rfloor+1$, the same conclusion follows from
+$e'\kappa\leq S\leq(M-1)(r-\rho)+B$ by taking the integer part.
+No rounded upper bound for an arbitrary real sum $S$ is asserted.
+
 \begin{proposition}[Rank inside the cyclic module]
 \label{prop:maximal-slope-rank}
 Let $N$ be a rational admissible module which has maximal slope among
@@ -701,14 +725,15 @@ nonzero admissible submodules, and suppose
 Use the fixed basis, constants and notation of
 Lemma \ref{lem:module-pade-package} and
 Proposition \ref{prop:maximal-slope-rank}, with $r=r(N)$ and $e=e(N)$.
+Take $c_1$ satisfying the explicit rank and integer-budget interfaces
+specified above; the optimized constants are allowed without enlarging
+them to the baseline value.
 For every triple of positive integers $M,K,Q$ satisfying
 \eqref{eq:structural-siegel-condition} and
-\begin{align}
- Mrs+(c_1+1)es+esc_2&\leq esK+M,
- \label{eq:effective-forms-threshold-one}\\
- Mr+ec_2+c_1+1&\leq eK+M,
- \label{eq:effective-forms-threshold-two}
-\end{align}
+\begin{equation}
+ K\geq n(M-1)+c_2+c_1,
+ \label{eq:effective-forms-threshold-one}
+\end{equation}
 put
 \[
  \tau=Mr-eK+ec_2,\qquad k_0=\tau+c_1-1,\qquad
@@ -728,18 +753,46 @@ Moreover $k_0+eK\leq Mr+ec_2+c_1$.
 All constants here belong to the one fixed ambient module $N$.
 The assertion holds for \emph{every} $M,K,Q$ satisfying the displayed
 conditions, even if $N_P$ is proper and $\rho(p)>0$.
+Neither equality of the slopes of $N_P$ and $N$ nor a bound involving
+the auxiliary rank $s$ is needed for this quantitative assertion.
 \end{proposition}
 
 \begin{proof}
 Use Lemma \ref{lem:module-pade-package} and put $\kappa=K-c_2$.
-The first threshold is
-\eqref{eq:structural-slope-gap-condition}; the second is
-$\tau\leq M-1-c_1$.  The Siegel condition gives $\tau\geq0$.
-Proposition \ref{prop:maximal-slope-rank} therefore gives
+Define $N_P$ as in Proposition~\ref{prop:maximal-slope-rank}, and write
+$r'=r(N_P)$ and $e'=e(N_P)$.  The first part of its proof, which does
+not use the slope-gap condition, shows that $N_P$ is rational and
+admissible, $N_P\subseteq N$, $r'=r-\rho(p)$, and $e'$ independent
+restrictions of pairings give independent remainders on $P$.
+In particular $1\leq e'\leq e$ and
 \[
- \frac{r(N_P)}{e(N_P)}=\frac re>n
+ e'\kappa\leq(M-1)r'+c_1-1
 \]
-and shows that the derivative rows span $(N_P)_1$.
+by \eqref{eq:structural-improved-order-bound}.
+If $r'/e'\leq n$, the new threshold would give
+\[
+ n e'(M-1)+e'c_1
+ \leq e'\kappa
+ \leq n e'(M-1)+c_1-1,
+\]
+which is impossible.  Therefore
+\[
+ \frac{r'}{e'}>n.
+\]
+The Siegel condition gives $\tau=Mr-e\kappa\geq0$.
+Maximality of the slope of $N$ among its own submodules gives
+$r'/e'\leq r/e$, so
+\[
+ Mr'-e'\kappa
+ \leq\frac{e'}e(Mr-e\kappa)
+ =\frac{e'}e\tau\leq\tau.
+\]
+The unrestricted ordinary-point rank statement of
+Lemma~\ref{lem:effective-multiplicity-input}, applied to the same fixed
+ambient system, therefore gives rank $r'$ through the derivative indices
+$0\leq k<\tau+c_1-1$.  As in the final paragraph of the proof of
+Proposition~\ref{prop:maximal-slope-rank}, the derivative rows lie in
+$(N_P)_1$, whose dimension is $r'$.  Thus they span that fibre.
 By Proposition \ref{prop:slope-fibre},
 \[
  \dim_{\mathbb Q}V(N_P)\geq\frac{r(N_P)}{e(N_P)}>n.
@@ -758,9 +811,12 @@ with $\varepsilon_0<1/n$ gives
 $r(N_+)/e(N_+)\geq1+n(1-\varepsilon_0)>n$.
 The original proof of \cite[Proposition 3.8]{CFR} uses minimal rank after
 proving equality of slopes in order to conclude $\rho=0$.
-Here equality of slopes is retained, (A2) is applied to the fixed ambient
-system with $\rho$ unchanged, and Proposition \ref{prop:slope-fibre}
-supplies full target rank.  In particular, the qualitative cutoff coming
+The qualitative argument above retains equality of slopes.  The sharper
+quantitative package only needs to exclude cyclic modules of slope at
+most $n$: the explicit multiplicity bound is applied to the fixed
+ambient system with $\rho$ unchanged, and Proposition
+\ref{prop:slope-fibre} supplies full target rank.
+In particular, the qualitative cutoff coming
 from \cite[Lemma 7.2]{CFR} is not used.  The numerical estimates from
 \cite[Proposition 6.4]{CFR} and the subsequent determinant endgame retain
 the same fixed-module constants.

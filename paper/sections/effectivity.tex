@@ -166,6 +166,7 @@ convenient when an explicit period construction already supplies the
 system.
 
 \input{sections/multiplicity}
+\input{sections/multiplicity-optimization}
 
 \subsection{Effective constants for a computed module}
 
@@ -205,15 +206,18 @@ certified approximations of known nonzero $E$-values.
 We detail each possible source of ineffectivity.
 
 \paragraph{The multiplicity constant.}
-Set $c_1=c_{\mathrm{mult}}(z^{-i_0}B)$ using
-Lemma~\ref{lem:effective-multiplicity-input}.  This is computed once from
+Set $c_1=c_{\mathrm{mult}}^{\rm opt}(z^{-i_0}B)$ using
+Subsection~\ref{subsec:multiplicity-optimization}. This satisfies
+Lemma~\ref{lem:effective-multiplicity-input} and its stronger
+integer-budget interface. It is computed once from
 the fixed ambient module, before choosing $M$ or the auxiliary vector.
 Taking $m=M-1$ in that lemma and converting its derivative index $k$ to
 the zero-based index $k-1$ gives precisely the consequences
 \eqref{eq:structural-A2-first}--\eqref{eq:structural-A2-second}.
 The rank conclusion allows $\rho>0$ and is $r-\rho$. No system depending
 on the generated submodule $N_P$ enters this computation. Formula
-\eqref{eq:explicit-c-mult} and its local-data routine replace the earlier
+\eqref{eq:explicit-c-mult}, its certified refinements, and the local-data
+routine replace the earlier
 invocation of an unspecified implementation of
 \cite[Theorem A and Remark 1]{FRapprox}.
 
@@ -381,49 +385,53 @@ constants and operations used by the forms interface.
 
 \subsection{An a priori parameter threshold}
 
-The following version of the numerical argument records a permissible
-integer threshold, rather than leaving a phrase such as ``for $M$
-sufficiently large'' to determine it.
+The sharper forms interface removes the auxiliary rank $s$ from this
+calculation. We also retain the actual slope $r/e$, separate the height
+and error constants, and use their available exponent margins exactly.
 
 \begin{proposition}[Explicit numerical threshold]
 \label{prop:explicit-parameter-threshold}
-Let $n,r,e,s\geq 1$ and let the constants in
-Proposition~\ref{prop:effective-analytic-constants} be fixed.  Suppose
-$0<\delta\leq 1/2$ is rational and
-\[
- \frac re\geq n+1-\delta.
-\]
-Define the following integers, except for the indicated rational
-quantities:
+Let $n,r,e\geq1$ and let the constants in
+Proposition~\ref{prop:effective-analytic-constants} be fixed. Suppose
+$0<\delta\leq1/2$ is rational and $r/e\geq n+1-\delta$.
+Put $\lambda=r/e$ and $c=ec_2+c_1$. Choose a positive integer $Q$
+for which both rational margins below are positive:
 \begin{align*}
- Q&=2es+\left\lceil\frac{2(e+1)}{\delta}\right\rceil,
- &c&=ec_2+c_1,\\
- R&=\left\lceil\frac{d_B}{r_0}\right\rceil,
- &J&=\left\lceil\frac8\delta\right\rceil,\\
- G&=\max\{d_\beta A_1RC_0^Q,
-        2d_\beta A_2RC_0^Q(3C_1)^r,1\}.
+ \alpha&=\lambda-\frac1Q,&
+ t&=\frac eQ+\frac\delta8,&
+ \nu&=\alpha-\frac\delta8,\\
+ \sigma_H&=\delta-t,&
+ \sigma_E&=\nu-1-t-n+2\delta.
 \end{align*}
-Choose
-\begin{equation}
-\label{eq:explicit-M-one}
- M_1=\max\left\{
- 2,\ 2es(c_1+c_2+2),\ 2(e+ec_2+c_1+1),\
- \left\lceil\frac{8(e+c)}\delta\right\rceil,\
- J,\ G^J\right\}.
+The choice $Q=\lceil2(e+1)/\delta\rceil$ always works, but other
+admissible integers may give smaller thresholds. Let $v$ be the
+positive denominator of $\alpha$ in lowest terms and put $f=1-1/v$.
+Define $R_B=d_B/r_0$ and
+\begin{align*}
+ G_H&=d_\beta A_1R_BC_0^Q,&
+ G_E&=d_\beta A_2R_BC_0^Q(3C_1)^r.
+\end{align*}
+Put
+\[
+ M_{\mathrm{lin}}=\max\left\{
+ 2,\ \left\lceil\frac{c_1+c_2-n}{\alpha-n}\right\rceil,\
+ \left\lceil\frac{8(c-1+ef)}\delta\right\rceil\right\}.
+\]
+The denominator $\alpha-n$ is positive. Set
+\begin{equation}\label{eq:explicit-M-one}
+ M_1=\min\{M\in\mathbb Z:\ M\geq M_{\mathrm{lin}},\quad
+                  M^{\sigma_H}\geq G_H,\quad
+                  M^{\sigma_E}\geq G_E\}.
 \end{equation}
+This integer is computable by monotone doubling and bisection with
+exact rational comparisons.
 For every integer $M\geq M_1$, set
 \[
- K=\left\lfloor\left(\frac re-\frac1Q\right)M\right\rfloor.
+ K=\lfloor\alpha M\rfloor,\qquad k_0=Mr-eK+c-1.
 \]
-Then $K\geq 1$, \eqref{eq:effective-siegel-condition} holds, and so do
-\begin{align}
- Mrs+(c_1+1)es+esc_2&\leq esK+M,
- \label{eq:effective-rank-condition-one}\\
- Mr+ec_2+c_1+1&\leq eK+M.
- \label{eq:effective-rank-condition-two}
-\end{align}
-For every integer $k_0\geq 0$ satisfying
-$k_0+eK\leq Mr+ec_2+c_1$, the quantities
+Then $K\geq1$, \eqref{eq:effective-siegel-condition} holds, and
+$K\geq n(M-1)+c_2+c_1$, as required by
+Proposition~\ref{prop:effective-forms-interface}. The quantities
 \begin{align*}
  \mathcal H&=(M-1)!d_B^{k_0}d_\beta k_0!
              A_1C_0^{MQ}r_0^{-k_0},\\
@@ -431,59 +439,68 @@ $k_0+eK\leq Mr+ec_2+c_1$, the quantities
              A_2MC_0^{MQ}\frac{C_1^K}{K!}r_0^{-k_0}
 \end{align*}
 satisfy
-\begin{equation}
-\label{eq:normalized-effective-forms}
- \mathcal H\leq (M^M)^{1+\delta},\qquad
- \mathcal E\leq (M^M)^{-(n-2\delta)}.
+\begin{equation}\label{eq:normalized-effective-forms}
+ \mathcal H\leq(M^M)^{1+\delta},\qquad
+ \mathcal E\leq(M^M)^{-(n-2\delta)}.
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-The definition of $K$ gives
-\[
- 0\leq rM-eK<\frac{eM}{Q}+e.
-\]
-Since $Q\geq 2es$ and $Q\geq 2e$, the second and third bounds in
-\eqref{eq:explicit-M-one} imply
-\eqref{eq:effective-rank-condition-one} and
-\eqref{eq:effective-rank-condition-two}.  Put
-\[
- t=\frac eQ+\frac\delta8,
- \qquad \nu=n+1-\delta-\frac1Q-\frac\delta8.
-\]
-The fourth and fifth bounds in \eqref{eq:explicit-M-one} imply
-\[
- k_0\leq tM<M,
- \qquad \nu M\leq K\leq rM.
-\]
-Here $e/Q\leq\delta/2$, $(e+1)/Q\leq\delta/2$, and
-$1/Q\leq\delta/4$.  In particular $t\leq5\delta/8<1$ and
-$\nu\geq 1$; this also proves $K\geq 1$.
+Positivity of the margins implies $0<t<\delta\leq1/2$ and
+$\nu=n+1+t-2\delta+\sigma_E>n\geq1$, hence $\alpha>n$.
+For the asserted canonical choice of $Q$, direct substitution gives
+$\sigma_H\geq3\delta/8$ and $\sigma_E\geq\delta/4$.
 
-Using $(M-1)!\leq M^M$ and $k_0!\leq M^{k_0}$, we obtain
+For every integer $M$, the fractional part $f_M=\{\alpha M\}$ satisfies
+$0\leq f_M\leq f$. Consequently,
 \[
- \mathcal H\leq (M^M)^{1+t}G^M.
+ K=\alpha M-f_M,\qquad k_0=\frac eQ M+ef_M+c-1.
 \]
-For the error use $K!\geq(K/\exp(1))^K$, $K\geq\nu M\geq M$,
-$K\leq rM$, and $M\leq2^M$.  They give
+The last term defining $M_{\mathrm{lin}}$ yields
 \[
- \mathcal E\leq (M^M)^{1+t-\nu}G^M.
+ k_0\leq tM<M,\qquad K\geq\nu M\geq M,
 \]
-Because $M\geq G^J$ and $J\geq8/\delta$,
-$G^M\leq(M^M)^{\delta/8}$.  Finally,
+because $c-1+ef\geq f$. Also $K\leq rM$, and its defining upper
+bound gives the Siegel condition exactly. For the rank condition use
 \[
- 1+t+\frac\delta8\leq1+\delta,
- \qquad
- 1+t+\frac\delta8-\nu
- =-n+\frac{e+1}{Q}+\frac{11\delta}{8}
- \leq-n+2\delta.
+ K-n(M-1)=\lfloor(\alpha-n)M\rfloor+n.
 \]
-These prove \eqref{eq:normalized-effective-forms}.
+Since $c_1+c_2-n$ is an integer, the middle term defining
+$M_{\mathrm{lin}}$ ensures $K\geq n(M-1)+c_1+c_2$.
+
+Using $(M-1)!\leq M^M$, $k_0!\leq M^{k_0}$, $k_0<M$,
+and the definition of $G_H$, we obtain
+\[
+ \mathcal H\leq(M^M)^{1+t}G_H^M.
+\]
+For the error use $M(M-1)!=M!\leq M^M$,
+$K!\geq(K/\exp(1))^K$, $\exp(1)<3$,
+$K\geq\nu M\geq M$, and $K\leq rM$.
+They give
+\[
+ \mathcal E\leq(M^M)^{1+t-\nu}G_E^M.
+\]
+The comparisons defining $M_1$ remain true for every later $M$ and imply
+\[
+ G_H^M\leq(M^M)^{\sigma_H},\qquad
+ G_E^M\leq(M^M)^{\sigma_E}.
+\]
+The identities $1+t+\sigma_H=1+\delta$ and
+$1+t-\nu+\sigma_E=-n+2\delta$ prove
+\eqref{eq:normalized-effective-forms}.
+
+For effectiveness, if $\sigma=u/v>0$ and $G=a/b>0$ are in lowest
+terms, $M^\sigma\geq G$ is equivalent to the integer comparison
+$M^u b^v\geq a^v$. Both predicates are increasing in $M$ and
+eventually true, proving termination of doubling and bisection.
 \end{proof}
 
-The integers in this proposition need not be numerically practical.
-Their purpose is to give a finite, specified calculation from the input
-data, with a proof that the estimates hold for every $M\geq M_1$.
+The earlier bound used $Q=2es+\lceil2(e+1)/\delta\rceil$ and a common
+factor $G^{\lceil8/\delta\rceil}$. Formula~\eqref{eq:explicit-M-one}
+removes the $s$-dependent restriction and spends each available exponent
+margin separately. A finite list of admissible $Q$ can be checked and
+the smallest certified threshold retained. This is optimization within
+the proved inequalities, not a claim of a globally optimal constant.
 
 \subsection{A rational constant valid at every height}
 
@@ -491,30 +508,39 @@ data, with a proof that the estimates hold for every $M\geq M_1$.
 \label{prop:effective-endgame}
 Let $d=n+1\geq2$, let $\theta=(1,\theta_1,\ldots,\theta_n)$, and let
 $\delta,\varepsilon>0$ be rational with
-\begin{equation}
-\label{eq:effective-delta-conditions}
- d\delta<1,\qquad
- (1+\delta)^2n\leq(n+\varepsilon)(1-d\delta).
+\begin{equation}\label{eq:effective-delta-conditions}
+ 0<\delta<\frac{\varepsilon}{n+d(n+\varepsilon)}.
 \end{equation}
 Suppose that for every integer $M\geq M_1$ there are integer vectors
 spanning $\Q^d$, with coordinate magnitudes at most
 $(M^M)^{1+\delta}$ and their scalar products with $\theta$ of magnitude
 at most $(M^M)^{-(n-2\delta)}$.
 
-Put
-\begin{align*}
- M_*&=\max\left\{M_1,3,1+\left\lceil\frac4\delta\right\rceil\right\},\\
- a&=1-d\delta,
- &b&=(1+\delta)n,
- &\gamma&=\frac{(1+\delta)^2n}{1-d\delta},
-\end{align*}
-and define the positive rational number
-\begin{equation}
-\label{eq:explicit-global-constant}
+Put $a=1-d\delta>0$ and $b=(1+\delta)n$.
+Choose a rational $\eta>0$ with
+$\gamma=(1+\eta)b/a\leq n+\varepsilon$; such a choice exists by
+\eqref{eq:effective-delta-conditions}, for example
+$\eta=((n+\varepsilon)a/b-1)/2$.
+Let $J_\eta$ be the least integer $J\geq3$ such that
+\[
+ J^J\leq\bigl((J-1)^{J-1}\bigr)^{1+\eta}.
+\]
+Define the integer cofactor bound
+\[
+ J_n=\min\left\{n!,\quad
+  2^{n-1}\left\lfloor\frac{\sqrt{n^n}}{2^{n-1}}\right\rfloor
+       \right\},
+\]
+which is positive for $n\geq1$, and put
+\[
+ M_*=\max\{M_1,2,J_\eta-1\},\qquad D_0=J_n,\qquad D_1=nJ_n.
+\]
+Define the positive rational number
+\begin{equation}\label{eq:explicit-global-constant}
  c_{\mathrm{eff}}=
  \min\left\{
- \frac{1}{2d!\,M_*^{M_*\lceil b\rceil}},\quad
- (2d!)^{-\lceil\gamma\rceil-1}
+ \frac{1}{2D_0\,M_*^{\lceil M_*b\rceil}},\quad
+ \frac{1}{2D_0(2D_1)^{\lceil\gamma\rceil}}
  \right\}.
 \end{equation}
 Then for every nonzero $h\in\Z^d$, with
@@ -525,99 +551,110 @@ $H=\max_i|h_i|\geq1$,
 \end{proposition}
 
 \begin{proof}
-First observe that for every integer $M\geq M_*$,
-\begin{equation}
-\label{eq:effective-step-growth}
- M^M\leq\big((M-1)^{M-1}\big)^{1+\delta}.
+The function
+$g(x)=x\log x/((x-1)\log(x-1))$ is strictly decreasing for $x>2$
+and tends to $1$. Indeed, the logarithmic derivative of $x\log x$ is
+$\psi(x)=1/x+1/(x\log x)$, which is strictly decreasing for $x>1$,
+so $(\log g)'(x)=\psi(x)-\psi(x-1)<0$.
+Thus $J_\eta$ exists, its defining predicate is increasing in $J$, and
+it can be found by doubling and bisection. For $\eta=u/v$ the predicate
+is the exact integer comparison
+$J^{vJ}\leq(J-1)^{(u+v)(J-1)}$.
+Consequently, for every integer $M>M_*$,
+\begin{equation}\label{eq:effective-step-growth}
+ M^M\leq\big((M-1)^{M-1}\big)^{1+\eta}.
 \end{equation}
-Indeed, for $M\geq3$,
-\[
- M\log M-(M-1)\log(M-1)
- \leq\log M+1\leq4\log(M-1),
-\]
-and $\delta(M-1)\geq4$ by the definition of $M_*$.  For instance, the
-second inequality follows from
-$\log M\leq\log(M-1)+\log(3/2)$ and
-$1+\log(3/2)\leq3\log2$.
 
-Fix $h\ne0$ and put $\Lambda=h\cdot\theta$.  Choose the least integer
+Fix $h\ne0$ and put $\Lambda=h\cdot\theta$. Choose the least integer
 $M\geq M_*$ with
-\begin{equation}
-\label{eq:effective-least-parameter}
- d!H(M^M)^{-a}\leq\frac12.
+\begin{equation}\label{eq:effective-least-parameter}
+ D_1H(M^M)^{-a}\leq\frac12.
 \end{equation}
-Such an integer exists because $a>0$.  Write $L=M^M$.  Since the
-available integer form vectors span $\Q^d$, choose $d-1$ of them so
+Such an integer exists because $a>0$. Write $L=M^M$. Since the
+available integer form vectors span $\Q^d$, choose $n$ of them so
 that, together with $h$, they form an integer matrix of nonzero
-determinant.  Its determinant has magnitude at least $1$.  Cramer's
-rule for the zeroth coordinate $\theta_0=1$ and expansion of the
-resulting determinant yield
+determinant. Its determinant has magnitude at least $1$.
+Replace its zeroth column by the scalar products of its rows with
+$\theta$; this preserves the determinant because $\theta_0=1$.
+For a real $n\times n$ matrix with entries in $[-1,1]$, the maximum
+absolute determinant is attained at a matrix with entries in
+$\{-1,1\}$, by maximizing one affine coordinate at a time. Such a
+vertex determinant is divisible by $2^{n-1}$: subtract its first row
+from the other rows and factor out $2$ from each. Hadamard's bound and
+the elementary permutation bound therefore bound every normalized
+minor by $J_n$. Expansion in the replaced column has one term
+involving $\Lambda$, whose cofactor is bounded by $J_nL^b$. Each
+of the other $n$ terms has magnitude at most $J_nH L^{-a}$. Hence
 \[
- 1\leq d!\bigl(|\Lambda|L^b+HL^{-a}\bigr).
+ 1\leq D_0|\Lambda|L^b+D_1HL^{-a}.
 \]
 By \eqref{eq:effective-least-parameter},
-\begin{equation}
-\label{eq:effective-determinant-lower}
- |\Lambda|\geq\frac{1}{2d!L^b}.
+\begin{equation}\label{eq:effective-determinant-lower}
+ |\Lambda|\geq\frac{1}{2D_0L^b}.
 \end{equation}
 
-If $M=M_*$, \eqref{eq:effective-determinant-lower} is at least the
-first quantity in \eqref{eq:explicit-global-constant}.  Since
-$H^{-(n+\varepsilon)}\leq1$, this proves the required estimate in
-this case, without any examination of the finitely many heights for
-which this case occurs.
+If $M=M_*$, this lower bound is at least the first quantity in
+\eqref{eq:explicit-global-constant}, because
+$L^b=M_*^{M_*b}\leq M_*^{\lceil M_*b\rceil}$.
+Since $H^{-(n+\varepsilon)}\leq1$, this proves the required estimate
+in this case without examining individual small heights.
 
 If $M>M_*$, minimality in \eqref{eq:effective-least-parameter} gives
 \[
- \big((M-1)^{M-1}\big)^a<2d!H.
+ \big((M-1)^{M-1}\big)^a<2D_1H.
 \]
-Using \eqref{eq:effective-step-growth} we obtain
+Using \eqref{eq:effective-step-growth}, we obtain
+$L^b<(2D_1H)^\gamma$. Consequently,
 \[
- L^b<(2d!H)^\gamma.
+ |\Lambda|\geq\frac{H^{-\gamma}}{2D_0(2D_1)^\gamma}
+ \geq\frac{H^{-(n+\varepsilon)}}{2D_0(2D_1)^{\lceil\gamma\rceil}},
 \]
-Consequently
-\[
- |\Lambda|\geq(2d!)^{-\gamma-1}H^{-\gamma}
- \geq(2d!)^{-\lceil\gamma\rceil-1}H^{-(n+\varepsilon)},
-\]
-where the last step uses \eqref{eq:effective-delta-conditions}.  This
-proves the result at every height.
+where the last step uses the choice of $\eta$. This proves the result
+at every height.
 \end{proof}
+
+The two slack parameters have different roles: $\delta$ normalizes the
+auxiliary forms, while $\eta$ controls the spacing of $M^M$. Keeping
+them separate replaces the former condition
+$n(1+\delta)^2\leq(n+\varepsilon)(1-d\delta)$ by the larger open range
+\eqref{eq:effective-delta-conditions}. The ceiling in
+\eqref{eq:explicit-global-constant} is applied to $M_*b$ as a whole;
+rounding $b$ first would unnecessarily enlarge the exponent by an
+amount proportional to $M_*$. The constants $D_0,D_1$ also retain the
+separate cofactor counts and the determinant bound on the real cube.
 
 \subsection{Assembly of the quantitative conclusion}
 
-For $n\geq1$, a convenient rational choice, as in \cite[\S8]{CFR}, is
+For $n\geq1$, a convenient rational interior choice is
 \[
- \delta=
- \frac{\varepsilon}{3n+(n+1)n+(n+1)\varepsilon+1}.
+ \delta=\frac{\varepsilon}{2\bigl(n+(n+1)(n+\varepsilon)\bigr)}.
 \]
 It satisfies $0<\delta\leq1/2$ and
-\eqref{eq:effective-delta-conditions}.  Select the degree with the
+\eqref{eq:effective-delta-conditions}. Select the degree with the
 slow-growth tolerance $\delta/n$ and compute the rational maximal-slope
-module by the preceding structural and algebraic results.  Its slope
+module by the preceding structural and algebraic results. Its slope
 satisfies
 \[
  \frac re\geq n+1-\delta>n.
 \]
 Proposition~\ref{prop:effective-forms-interface} therefore supplies
-full target rank.  Proposition~\ref{prop:effective-analytic-constants}
+full target rank. Proposition~\ref{prop:effective-analytic-constants}
 computes all its constants;
 Proposition~\ref{prop:explicit-parameter-threshold} supplies $M_1$; and
 Proposition~\ref{prop:effective-endgame} returns the rational number
 $c_{\mathrm{eff}}$.
 
 All searches appearing in this calculation have a stated termination
-reason.  The search in the homogeneous degree terminates by the
+reason. The search in the homogeneous degree terminates by the
 slow-growth lemma; the bounded constructible-set computations terminate
 by effective algebraic elimination; the first nonzero Taylor coefficient
 of $\delta_0$ and a positive numerical lower bound for $|\delta_0(1)|$
-are found because this chosen minor is known to be nonzero.  The remaining
-steps are finite rational or integer calculations.  In particular, there
-is no ineffective appeal to a minimum over unknown exceptional heights.
-For $n=0$, one simply returns $c_{\mathrm{eff}}=1$.
+are found because this chosen minor is known to be nonzero. The remaining
+searches are monotone rational-power comparisons with positive margins.
+In particular, there is no ineffective appeal to a minimum over unknown
+exceptional heights. For $n=0$, one simply returns $c_{\mathrm{eff}}=1$.
 
 This is a proof of effectivity in the specified input model, not a
-complexity bound or an assertion that every external algorithm has a
-practical implementation.  The new structural arguments and the
-algorithmic refinements in this manuscript are also separate from the
-formal verification described in \cite{CFR}.
+complexity bound or an assertion that every algorithm is practical.
+The structural arguments and algorithmic refinements in this manuscript
+are separate from the formal verification described in \cite{CFR}.

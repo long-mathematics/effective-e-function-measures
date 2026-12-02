@@ -16,17 +16,29 @@ The structural claims are proved. They are distinct from the algorithmic claim t
 - `lem:module-pade-package`: CFR's E-coordinate reduction, Siegel construction, analytic bounds, and denominator clearing work for any fixed rational admissible module. Their proofs use no global maximality. The lemma deliberately makes no derivative-rank assertion.
 - `prop:maximal-slope-rank`: the original high-order slope argument forces the cyclic module `N_P` to have the same slope as the fixed module. The A2 rank argument then works with nonzero `rho`, using the same ambient system and its same multiplicity constant.
 - `prop:slope-fibre`: for every rational admissible `A`, `r(A)/e(A) <= dim_Q V(A)`. This is proved using a local maximal-slope/minimal-rank submodule inside A, the auxiliary package, and the elementary determinant estimate. It does not use CFR's final linear-independence theorem.
-- `prop:effective-forms-interface` (alias `cor:maximal-slope-forms`): if the fixed module is semistable in the stated slope sense and has slope greater than n, then every parameter triple satisfying CFR's original three numerical inequalities produces integer rows of full target rank, with the original fixed-module height and error bounds.
+- `prop:effective-forms-interface` (alias `cor:maximal-slope-forms`): if the fixed module is semistable in the stated slope sense and has slope greater than n, then the Siegel condition together with `K >= n(M-1)+c2+c1` produces integer rows of full target rank, with the original fixed-module height and error bounds. Here `c1` satisfies the unrestricted rank and integer-budget interfaces; the smaller optimized multiplicity constants are allowed. The quantitative proof does not require equality of cyclic and ambient slopes.
 
-## Exact changes to the old proof
+## Current quantitative rank transfer and retained qualitative argument
+
+The earlier replacement retained CFR's high-order equality-of-slopes argument
+and its original three numerical inequalities. That argument remains valid
+and is retained for the qualitative slope-fibre proof. The sharper quantitative
+interface now uses the following weaker requirements; the original route is
+a historical sufficient baseline, not a requirement of the current algorithm.
 
 1. Replace maximal slope followed by **minimal** rank with maximal slope followed by **maximal** rank for the module that the algorithm constructs.
-2. Keep the original high-order argument proving equality of the slopes of `N_P` and the fixed module.
-3. Do not infer `rho = 0` from this equality. That inference used the old tie-break and is generally false for the new one; the `(1,e,e^2)` example exhibits the distinction.
-4. Apply A2(ii) to the **same fixed ambient differential system**. If `a = r(N_P)/r(N) = e(N_P)/e(N)`, then `0 < a <= 1`, and the ambient defect budget implies the smaller one because `a tau <= tau` for `tau >= 0`.
+2. Put `kappa=K-c2`, `r'=r(N_P)`, and `e'=e(N_P)`. The integer-budget estimate `e' kappa <= (M-1)r'+c1-1`, combined with `K >= n(M-1)+c2+c1`, excludes `r'/e' <= n`. Equality with the ambient slope is unnecessary.
+3. Retain `rho = r-r'`; do not infer `rho = 0`. The original inference used the minimal-rank tie-break and is generally false for the new one; the `(1,e,e^2)` example exhibits the distinction.
+4. Apply the unrestricted ordinary-point rank estimate to the **same fixed ambient differential system**. For `tau=Mr-e kappa >= 0`, maximality of the ambient slope and `e' <= e` give `Mr'-e' kappa <= (e'/e) tau <= tau`. No upper restriction on `tau` is needed.
 5. Prove that the derivative rows span the entire `N_P` fibre. Membership follows from the derivative recursion and differential stability; the matching rank follows from A2. Saturation ensures specialization injects this fibre into the ambient one.
 6. Apply the slope-fibre inequality to `N_P`. A slope strictly greater than n forces `V(N_P) = Q^(n+1)`.
-7. The target rows consequently have full rank for **every** parameter triple satisfying the explicit inequalities. No appeal to the qualitative proper-target-subspace cutoff in CFR Lemma 7.2 is needed.
+7. The target rows consequently have full rank for **every** parameter triple satisfying the Siegel condition and the new rank threshold. No bound involving the auxiliary ambient rank `s`, and no appeal to the qualitative proper-target-subspace cutoff in CFR Lemma 7.2, is needed.
+
+The order budget in step 2 concerns the integer lower bound `e' kappa`.
+If an optimized constant uses the floor of a real order budget, this does not
+assert the same rounded upper bound for an arbitrary real sum of orders.
+The detailed threshold derivation is in
+[the constant-threshold optimization audit](constant-threshold-optimization.md).
 
 ## Quantitative check in the slope-fibre proof
 

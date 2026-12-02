@@ -1,0 +1,179 @@
+\subsection{A stronger all-height selected-exponential certificate}
+\label{subsec:optimized-selected-example}
+
+The previous selected tuple also permits a direct improvement of its
+all-height constant. This computation uses a larger explicit packet
+and keeps its height, error, and determinant budgets separate. It does
+not require running the general canonical-module algorithm.
+
+\begin{proposition}\label{prop:optimized-partial-example}
+Let $\Lambda(h)=h_0+h_1(\euler+\euler^2)+h_2\euler^3$ and
+$H=\max_i|h_i|$. For every nonzero $h\in\Z^3$,
+\begin{equation}\label{eq:optimized-partial-constant}
+ |\Lambda(h)|\geq c_{15}H^{-5/2},\qquad
+ c_{15}=2^{-(2+354596\cdot2^{173179})}
+       >2^{-2^{173198}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $A_j,C_j$ for $1\leq j\leq15$ and $B_j$ for $1\leq j\leq14$,
+all of degree less than $M$, with $B_0=B_{15}=0$. There are $44M$
+unknown coefficients in factorial normalization. Set
+\[
+ R_j=A_j+\euler^zB_j+\euler^{2z}B_{j-1}+\euler^{3z}C_j,\qquad
+ K=\left\lfloor\frac{703M}{240}\right\rfloor,\qquad M\geq2^{36}.
+\]
+The $15K$ vanishing equations have nonnegative integer coefficients.
+In the equation of derivative order $\ell<K$, their sum is at most
+$1+2^\ell+3^\ell+4^\ell\leq4^{\ell+1}\leq4^K$.
+This follows by summing the binomial coefficients of each factorially
+normalized polynomial times its exponential; truncating the polynomial
+can only decrease that sum. There is a nonzero integer solution with
+\[
+ |\pi_\nu|\leq\mathcal B_M
+   =2^{\lceil8237M/2\rceil}.
+\]
+Indeed, put $U=44M$ and $N=15K$. Then
+\[
+ U-N\geq M/16,\qquad N\leq703M/16,
+ \qquad \frac{N}{U-N}\leq703.
+\]
+The integer box $\{0,\ldots,\mathcal B_M\}^{U}$ has more than
+$\mathcal B_M^U$ elements, and its image has at most
+$(\mathcal B_M4^K+1)^N\leq(2\mathcal B_M4^K)^N$ elements.
+Pigeonholing therefore suffices because
+\[
+ \log_2\mathcal B_M\geq\frac{8237}{2}M
+ >703\left(\frac{703}{120}M+1\right)
+ \geq\frac{N}{U-N}(2K+1).
+\]
+The strict middle inequality has margin $11M/120-703>0$ already
+for $M\geq2^{20}$. Subtracting two equal images gives the claimed
+nonzero solution with coefficient magnitudes at most $\mathcal B_M$.
+
+Let $q$ be the dimension of the component-function span and $s$ the
+dimension of the normalized remainder span. The pivot argument
+of Proposition~\ref{prop:partial-example} applies verbatim with
+fifteen output coordinates, giving $q\leq3s-1$ and $s\leq15$.
+If $q<44$, then $q/s\leq41/14$: for $s\leq14$ use
+$3-1/s\leq41/14$, and for $s=15$ use $q\leq43$.
+The coarse Wronskian bound would then give
+\[
+ K\leq\frac{41}{14}(M-1)+42,
+\]
+contradicting
+$K>703M/240-1$ for $M\geq2^{20}$.
+Thus $q=44$ and $s=15$.
+
+The Wronskian is a nonzero exponential times a polynomial
+$\mathcal D$ of degree at most $44(M-1)$. Choose its first fifteen
+rows to be independent normalized remainders of order at least $K$.
+The largest possible sum of their derivative indices is
+$29+\cdots+43=540$, and all other entries are holomorphic at zero.
+Therefore
+\[
+ \ord_0\mathcal D\geq15K-540.
+\]
+The exterior-derivative argument consequently spans all component
+coordinates at one through order
+\[
+ T=44M-15K+539\leq M/16+554.
+\]
+
+Define $\beta_0,\beta_1,\beta_2$ as in the preceding example, with
+the ranges extended to fifteen, fourteen, and fifteen terms.
+Then $\beta_0+(\euler+\euler^2)\beta_1+\euler^3\beta_2
+=\sum_{j=1}^{15}\euler^{j(1-z)}R_j$.
+The integer rows
+\[
+ b_k=(M-1)!(\beta_0^{(k)}(1),\beta_1^{(k)}(1),\beta_2^{(k)}(1)),
+ \qquad 0\leq k\leq T,
+\]
+span $\Q^3$. This follows by projecting the full component jet span;
+the three coordinate groups are disjoint and nonempty.
+Their coefficient and remainder bounds are
+\[
+ \|b_k\|_\infty\leq45\mathcal B_M(M-1)!\,16^T,\qquad
+ |b_k\cdot(1,\euler+\euler^2,\euler^3)|
+ \leq2^{28}\mathcal B_M16^K\frac{(M-1)!}{(K-T)!}.
+\]
+For the second inequality, each normalized Taylor coefficient is
+bounded by $4\mathcal B_M16^\ell$, the first $K$ vanish,
+and the factorial tail is at most twice its first term when
+$K-T\geq31$. Also
+$8\sum_{j=1}^{15}\euler^j<4\cdot3^{16}<2^{28}$.
+
+Since
+\[
+ K-T\geq\frac{43}{15}M-555
+ \geq\left(\frac{43}{15}-\frac1{10^8}\right)M>\euler M,
+\]
+where $555/2^{36}<10^{-8}$ and $\euler<11/4$, the elementary
+inequality $L!\geq(L/\euler)^L$ gives, with $X_M=M^M$,
+\begin{equation}\label{eq:optimized-partial-form-bounds}
+ \mathcal A_M\leq2^{4119M}M^M,\qquad
+ \mathcal E_M\leq2^{4131M}
+ M^{-(28/15-10^{-8})M}.
+\end{equation}
+For completeness, the height exponent uses
+\[
+ 6+\lceil8237M/2\rceil+4T
+ \leq\frac{16475}{4}M+2223\leq4119M,
+\]
+and the error exponent uses
+\[
+ 28+\lceil8237M/2\rceil+4K
+ \leq\frac{247813}{60}M+29\leq4131M.
+\]
+These two absorptions hold already for $M\geq2^{20}$.
+
+Put
+\[
+ L_0=173179,\quad M_0=2^{L_0},\quad
+ u=1+\frac{4119}{L_0},\quad
+ w=\frac{28}{15}-\frac1{10^8}-\frac{4131}{L_0},\quad
+ \omega=w-u,\quad \eta=\frac1{10^8}.
+\]
+Then \eqref{eq:optimized-partial-form-bounds} gives
+$\mathcal A_M\leq X_M^u$ and $\mathcal E_M\leq X_M^{-w}$
+for every $M\geq M_0$. Exact rational arithmetic yields
+\[
+ \omega=\frac{42551539480463}{51953700000000}>0,\qquad
+ \Gamma=\frac{(1+\eta)2u}{\omega}
+ =\frac{106378801063788}{42551539480463}<\frac52.
+\]
+The exact gap is
+$5/2-\Gamma=95274739/85103078960926>0$.
+The elementary successive-parameter estimate gives
+$X_M\leq X_{M-1}^{1+\eta}$ for $M\geq1+4/\eta$;
+this is smaller than $M_0$.
+
+Choose the least $M\geq M_0$ with $X_M^\omega\geq8H$.
+Two of the spanning rows complete $h$ to a nonzero integer
+determinant. Its $2$ by $2$ cofactors give
+\[
+ 1\leq2\mathcal A_M^2|\Lambda(h)|
+          +4H\mathcal A_M\mathcal E_M,
+ \qquad
+ |\Lambda(h)|\geq\frac1{4X_M^{2u}}.
+\]
+If $M=M_0$, the last bound is $c_{15}$, since
+$2uL_0=354596$. If $M>M_0$, minimality and the step estimate give
+\[
+ |\Lambda(h)|>
+ \frac1{4(8H)^\Gamma}
+ \geq\frac1{4\cdot8^{5/2}}H^{-5/2}
+ >2^{-10}H^{-5/2}>c_{15}H^{-5/2}.
+\]
+Finally $354596+2<2^{19}$ implies
+$2+354596\cdot2^{173179}<2^{173198}$, proving the displayed
+dyadic weakening.
+\end{proof}
+
+The program \path{examples/partial_e_triple_optimized.py} verifies the
+finite rational inequalities, all floor residues, and the exponent
+comparison in this proof. It stores the all-height constant as an
+exact expression. It does not construct the auxiliary polynomials
+at the enormous starting parameter, and the finite-height scan is
+not used to infer this all-height bound.

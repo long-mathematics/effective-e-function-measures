@@ -1,0 +1,430 @@
+{
+  "all_checks_passed": true,
+  "baseline_fixture_count": 13,
+  "case_count": 21,
+  "cases": {
+    "bessel_rank5": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "26",
+      "branch": "simple_pole_optimized",
+      "certificate_file": "bessel_rank5.certificate.json",
+      "constant_integer": "11",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 5,
+      "input_file": "bessel_rank5.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "verified": true
+    },
+    "constant_rank3": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": false
+      },
+      "baseline_constant_integer": "4",
+      "branch": "ordinary_unchanged",
+      "certificate_file": "constant_rank3.certificate.json",
+      "constant_integer": "4",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 3,
+      "input_file": "constant_rank3.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "ordinary_unchanged",
+      "verified": true
+    },
+    "diagonal_irregular_no_Nilsson_sector": {
+      "baseline_comparison": {
+        "bit_budget": 2,
+        "method": "baseline_exceeds_finite_candidate_bit_budget",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": null,
+      "branch": "diagonal_irregular_exact",
+      "certificate_file": "diagonal_irregular_no_Nilsson_sector.certificate.json",
+      "constant_integer": "3",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "diagonal_irregular_no_Nilsson_sector.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "diagonal_irregular_exterior",
+      "verified": true
+    },
+    "euler_negative_large": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "1000001",
+      "branch": "simple_pole_optimized",
+      "certificate_file": "euler_negative_large.certificate.json",
+      "constant_integer": "2",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 1,
+      "input_file": "euler_negative_large.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "verified": true
+    },
+    "euler_positive_large": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "2000001",
+      "branch": "simple_pole_optimized",
+      "certificate_file": "euler_positive_large.certificate.json",
+      "constant_integer": "1000001",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 1,
+      "input_file": "euler_positive_large.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "verified": true
+    },
+    "irregular_diagonal_rank2": {
+      "baseline_comparison": {
+        "bit_budget": 2,
+        "method": "baseline_exceeds_finite_candidate_bit_budget",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": null,
+      "branch": "diagonal_irregular_exact",
+      "certificate_file": "irregular_diagonal_rank2.certificate.json",
+      "constant_integer": "2",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "irregular_diagonal_rank2.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "diagonal_irregular_exterior",
+      "verified": true
+    },
+    "irregular_nondiagonal": {
+      "baseline_comparison": {
+        "method": "termwise_bound_from_q_minus_one_and_smaller_nonnegative_offset",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": null
+      },
+      "baseline_constant_integer": null,
+      "branch": "bcy_irregular_optimized",
+      "certificate_file": "irregular_nondiagonal.certificate.json",
+      "constant_integer": null,
+      "constant_is_exact_compressed_expression": true,
+      "dimension": 2,
+      "input_file": "irregular_nondiagonal.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "retained_BCY_nonnegative_expression",
+      "verified": true
+    },
+    "irregular_nondiagonal_negative_trace": {
+      "baseline_comparison": {
+        "method": "termwise_bound_from_q_minus_one_and_smaller_nonnegative_offset",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": null
+      },
+      "baseline_constant_integer": null,
+      "branch": "bcy_irregular_optimized",
+      "certificate_file": "irregular_nondiagonal_negative_trace.certificate.json",
+      "constant_integer": null,
+      "constant_is_exact_compressed_expression": true,
+      "dimension": 2,
+      "input_file": "irregular_nondiagonal_negative_trace.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "retained_BCY_nonnegative_expression",
+      "verified": true
+    },
+    "irregular_rational_height": {
+      "baseline_comparison": {
+        "bit_budget": 2,
+        "method": "baseline_exceeds_finite_candidate_bit_budget",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": null,
+      "branch": "diagonal_irregular_exact",
+      "certificate_file": "irregular_rational_height.certificate.json",
+      "constant_integer": "2",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 1,
+      "input_file": "irregular_rational_height.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "diagonal_irregular_exterior",
+      "verified": true
+    },
+    "irregular_scalar": {
+      "baseline_comparison": {
+        "bit_budget": 2,
+        "method": "baseline_exceeds_finite_candidate_bit_budget",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": null,
+      "branch": "diagonal_irregular_exact",
+      "certificate_file": "irregular_scalar.certificate.json",
+      "constant_integer": "2",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 1,
+      "input_file": "irregular_scalar.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "diagonal_irregular_exterior",
+      "verified": true
+    },
+    "polyexponential_rank7_T1": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "57",
+      "branch": "simple_pole_optimized",
+      "certificate_file": "polyexponential_rank7_T1.certificate.json",
+      "constant_integer": "22",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 7,
+      "input_file": "polyexponential_rank7_T1.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "verified": true
+    },
+    "polyexponential_rank7_T64": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "57",
+      "branch": "simple_pole_optimized",
+      "certificate_file": "polyexponential_rank7_T64.certificate.json",
+      "constant_integer": "22",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 7,
+      "input_file": "polyexponential_rank7_T64.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "verified": true
+    },
+    "regular_higher_pole2": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "9",
+      "branch": "cyclic_fuchs_optimized",
+      "certificate_file": "regular_higher_pole2.certificate.json",
+      "constant_integer": "2",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "regular_higher_pole2.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "Euler_gauge_retained_denominator",
+      "verified": true
+    },
+    "regular_higher_pole3": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "12",
+      "branch": "cyclic_fuchs_optimized",
+      "certificate_file": "regular_higher_pole3.certificate.json",
+      "constant_integer": "3",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "regular_higher_pole3.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "Euler_gauge_retained_denominator",
+      "verified": true
+    },
+    "regular_inverse_gauge_pole": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "22",
+      "branch": "cyclic_fuchs_optimized",
+      "certificate_file": "regular_inverse_gauge_pole.certificate.json",
+      "constant_integer": "9",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "regular_inverse_gauge_pole.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "Euler_gauge_retained_denominator",
+      "verified": true
+    },
+    "scalar_fractional_positive": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "9",
+      "branch": "simple_pole_optimized",
+      "certificate_file": "scalar_fractional_positive.certificate.json",
+      "constant_integer": "4",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 1,
+      "input_file": "scalar_fractional_positive.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "verified": true
+    },
+    "spectral_fractional_floor": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "10",
+      "branch": "simple_pole_optimized",
+      "certificate_file": "spectral_fractional_floor.certificate.json",
+      "constant_integer": "3",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 3,
+      "input_file": "spectral_fractional_floor.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "verified": true
+    },
+    "spectral_mixed_complex": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "13",
+      "branch": "simple_pole_optimized",
+      "certificate_file": "spectral_mixed_complex.certificate.json",
+      "constant_integer": "2",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 3,
+      "input_file": "spectral_mixed_complex.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "verified": true
+    },
+    "spectral_negative_complex": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "8",
+      "branch": "simple_pole_optimized",
+      "certificate_file": "spectral_negative_complex.certificate.json",
+      "constant_integer": "2",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "spectral_negative_complex.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "verified": true
+    },
+    "spectral_nonrational_real": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": true
+      },
+      "baseline_constant_integer": "6",
+      "branch": "simple_pole_optimized",
+      "certificate_file": "spectral_nonrational_real.certificate.json",
+      "constant_integer": "2",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "spectral_nonrational_real.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "verified": true
+    },
+    "zero_rank2": {
+      "baseline_comparison": {
+        "method": "exact_integer_comparison",
+        "not_larger_than_baseline": true,
+        "strictly_smaller_than_baseline": false
+      },
+      "baseline_constant_integer": "2",
+      "branch": "ordinary_unchanged",
+      "certificate_file": "zero_rank2.certificate.json",
+      "constant_integer": "2",
+      "constant_is_exact_compressed_expression": false,
+      "dimension": 2,
+      "input_file": "zero_rank2.input.json",
+      "not_larger_than_baseline": true,
+      "selected_candidate": "ordinary_unchanged",
+      "verified": true
+    }
+  },
+  "proof_ingredient_checks": {
+    "Euler_inverse_gauge_loss": {
+      "indicial_polynomial": "X^2-X-1",
+      "inverse_Euler_gauge": "diag(1,z^-4)",
+      "inverse_scalar_gauge": "diag(1,z^-3)",
+      "minimum_entry_order": -4,
+      "scalar_operator": "partial^2-z^-2"
+    },
+    "all_checks_passed": true,
+    "fractional_spectral_integer_budget": {
+      "S": "21/10",
+      "e": 3,
+      "floor_of_sum": 2,
+      "integer_floor_S_equals_m_mu_plus_c_minus_1": true,
+      "m": 0,
+      "mu": 3,
+      "rank_with_c2": 2,
+      "rank_with_c3": 3,
+      "real_S_exceeds_m_mu_plus_c_minus_1": true,
+      "residues": [
+        "3/5",
+        "7/10",
+        "4/5"
+      ],
+      "sum_of_individual_floors": 0,
+      "tau": 1
+    },
+    "ordinary_origin_cannot_use_singular_formula": {
+      "A": "diag(0,1,2)",
+      "S": 3,
+      "constant_at_least": 4,
+      "e": 3,
+      "m": 0,
+      "mu": 3,
+      "p": "(1,1,1)^t",
+      "rank_of_first_column": 1,
+      "rank_of_first_three_columns": 3,
+      "selected_remainder_orders": [
+        0,
+        1,
+        2
+      ],
+      "tau": 0
+    },
+    "scalar_strict_index": {
+      "A": "(7/2)/z",
+      "S": "7/2",
+      "constant": 4,
+      "jets_at_one_indices_0_through_2": [
+        0,
+        0,
+        2
+      ],
+      "m": 2,
+      "mu": 1,
+      "p": "(z-1)^2",
+      "tau": 0
+    }
+  },
+  "schema": "multiplicity-optimization-checks-v2",
+  "scope": "Optimized multiplicity constants and finite symbolic proof ingredients only",
+  "tested_sympy_version": "1.14.0"
+}

@@ -1,0 +1,44 @@
+{
+  "matrix": [
+    [
+      {
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "numerator": [
+          "-1"
+        ]
+      },
+      {
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "numerator": [
+          "-2"
+        ]
+      }
+    ],
+    [
+      {
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "numerator": [
+          "2"
+        ]
+      },
+      {
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "numerator": [
+          "-1"
+        ]
+      }
+    ]
+  ]
+}

@@ -120,22 +120,22 @@ selected functions, degree-at-most-$L$ products lie in its $L$th symmetric
 power, of rank at most $\binom{k+L-1}{L}$.
 
 There is a coarse uniform bound for the auxiliary degree search itself.
-Let $v=nk$ be the number of adjoint variables and $0<\eta<1$ the Hilbert
-ratio tolerance; in the final proof $\eta=\delta/n$.  Put
+Let $v=nk$ be the number of adjoint variables and $0<\eta_H<1$ the Hilbert
+ratio tolerance; in the final proof $\eta_H=\delta/n$.  Put
 \begin{equation}
 \label{eq:parameter-degree-cap}
- D_{\max}=\left\lceil\frac{8(v+1)^2}{\eta^2}\right\rceil.
+ D_{\max}=\left\lceil\frac{8(v+1)^2}{\eta_H^2}\right\rceil.
 \end{equation}
 Some $2\leq D\leq D_{\max}$ satisfies
-$\mathsf h(D-1)\geq(1-\eta)\mathsf h(D)$.  Otherwise, with $N=D_{\max}$,
-$\mathsf h(N)>(1-\eta)^{-(N-1)}$, whereas $1\leq \mathsf h(j)\leq(j+1)^v$.
+$\mathsf h(D-1)\geq(1-\eta_H)\mathsf h(D)$.  Otherwise, with $N=D_{\max}$,
+$\mathsf h(N)>(1-\eta_H)^{-(N-1)}$, whereas $1\leq \mathsf h(j)\leq(j+1)^v$.
 This is impossible because
 \[
- \eta(N-1)\geq\eta N/2
+ \eta_H(N-1)\geq\eta_H N/2
  \geq\sqrt{2}(v+1)\sqrt N
  >v\sqrt{2N}\geq v\log(N+1).
 \]
-Here $-\log(1-\eta)\geq\eta$ and $\log x\leq\sqrt x$ suffice.
+Here $-\log(1-\eta_H)\geq\eta_H$ and $\log x\leq\sqrt x$ suffice.
 Thus fixed $n,k,\varepsilon$ give a rescaling-independent upper bound on
 the searched degree and on the corresponding auxiliary ranks.  This does
 not bound the heights of the quotient bases or the small nonzero minors.
@@ -147,24 +147,26 @@ All the remaining dependence is passed through the integer $M_1$ in
 \eqref{eq:explicit-M-one} and the $M_*$ of
 Proposition~\ref{prop:effective-endgame}.  Use its notation
 \[
- d=n+1,\qquad b=(1+\delta)n,\qquad
- \gamma=\frac{(1+\delta)^2n}{1-d\delta},\qquad U=2d!.
+ d=n+1,\qquad a=1-d\delta,\qquad b=(1+\delta)n,\qquad
+ \gamma=\frac{(1+\eta)b}{a},
+ \qquad U_0=2J_n,\quad U_1=2nJ_n.
 \]
-For an integer $a\geq1$, define
-$\lambda_2(a)=\min\{j\geq0:2^j\geq a\}$; it is exactly the binary
-bit length of $a-1$, with bit length zero for zero.  The integer
+Here $\eta$ is the independent step margin in the endgame, and $J_n$
+is its integer cofactor bound.  For an integer $u\geq1$, define
+$\lambda_2(u)=\min\{j\geq0:2^j\geq u\}$; it is exactly the binary
+bit length of $u-1$, with bit length zero for zero.  The integer
 \begin{equation}
 \label{eq:parameter-output-bits}
  \mathcal B(\mathcal I,\varepsilon)=
  \max\left\{
- \lambda_2(U)+M_*\lceil b\rceil\lambda_2(M_*),\quad
- (\lceil\gamma\rceil+1)\lambda_2(U)
+ \lambda_2(U_0)+\lceil M_*b\rceil\lambda_2(M_*),\quad
+ \lambda_2(U_0)+\lceil\gamma\rceil\lambda_2(U_1)
  \right\}
 \end{equation}
 is a computable upper encoding of the inverse constant, where
 $\mathcal I$ denotes the full certified input.  In fact
-$2^{\mathcal B}\geq U M_*^{M_*\lceil b\rceil}$ and
-$2^{\mathcal B}\geq U^{\lceil\gamma\rceil+1}$, so
+$2^{\mathcal B}\geq U_0 M_*^{\lceil M_*b\rceil}$ and
+$2^{\mathcal B}\geq U_0 U_1^{\lceil\gamma\rceil}$, so
 $2^{-\mathcal B}\leq c_{\mathrm{eff}}$.  Consequently the theorem holds
 with $c=2^{-\mathcal B}$.  Formula~\eqref{eq:parameter-output-bits} uses
 only exact integer operations and rational ceilings; no floating-point
@@ -191,8 +193,11 @@ approximation search terminates for each input, but no uniform separation
 rate in $T$ is supplied.  Adjacent norm bounds, the multiplicity constant,
 and the order loss also depend on the computed system and bases.
 \item Finally $\varepsilon$ enters $\delta$, the degree tolerance, $Q$,
-and the exponent $\lceil8/\delta\rceil$ in the threshold.  Thus its effect
-is substantially more than the explicit $H^{-\varepsilon}$ in the result.
+the positive absorption margins $\sigma_H,\sigma_E$, and the independent
+step margin $\eta$.  The threshold compares
+$M^{\sigma_H}$ with $G_H$ and $M^{\sigma_E}$ with $G_E$ by exact rational
+power inequalities.  Thus its effect is substantially more than the
+explicit $H^{-\varepsilon}$ in the result.
 \end{enumerate}
 
 An explicit, uniformly certified rational family therefore gives a single

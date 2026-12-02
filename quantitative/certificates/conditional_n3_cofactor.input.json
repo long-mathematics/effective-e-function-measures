@@ -1,0 +1,28 @@
+{
+  "Q_candidates": [
+    100,
+    200,
+    300,
+    400,
+    600
+  ],
+  "description": "Synthetic packet exercising the cofactor bound J_3=4; no E-function input is certified",
+  "label": "Conditional n=3 numerical forms packet",
+  "parameters": {
+    "A1": 1,
+    "A2": 1,
+    "C0": 1,
+    "C1": 1,
+    "c1": 2,
+    "c2": 0,
+    "d_B": 1,
+    "d_beta": 1,
+    "delta": "1/100",
+    "e": 1,
+    "epsilon": 1,
+    "n": 3,
+    "r": 4,
+    "r0": "1/2",
+    "s": 4
+  }
+}

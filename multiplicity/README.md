@@ -6,10 +6,11 @@ $$
 A\in M_q(\mathbb Q(z))\longmapsto c_{\mathrm{mult}}(A)\in\mathbb Z_{\ge2}.
 $$
 
-The [manuscript](../output/pdf/effective-measures.pdf), subsection
-"An explicit multiplicity routine", and the
-[proof audit](../notes/multiplicity-proof-audit.md) prove its uniform
-multiplicity and derivative-rank properties. The proof retains the
+The [manuscript](../output/pdf/effective-measures.pdf), subsections
+"An explicit multiplicity routine" and "Sharper multiplicity constants",
+and the [baseline proof audit](../notes/multiplicity-proof-audit.md) and
+[optimization audit](../notes/multiplicity-optimization-audit.md) prove its
+uniform multiplicity and derivative-rank properties. The proof retains the
 **full** zero-remainder space, including positive dimension.
 
 This is one implemented subroutine of the E-function measure algorithm.
@@ -24,31 +25,35 @@ From the repository root:
 ```sh
 mkdir -p tmp
 
-python3 -m multiplicity.constant compute \
-  multiplicity/certificates/bessel_rank5.input.json \
+python3 -m multiplicity.optimized compute \
+  multiplicity/optimized_certificates/bessel_rank5.input.json \
   --output tmp/bessel-multiplicity.json
 
-python3 -m multiplicity.constant verify \
+python3 -m multiplicity.optimized verify \
   tmp/bessel-multiplicity.json \
-  --input multiplicity/certificates/bessel_rank5.input.json
+  --input multiplicity/optimized_certificates/bessel_rank5.input.json
 
-python3 -m multiplicity.constant materialize \
+python3 -m multiplicity.optimized materialize \
   tmp/bessel-multiplicity.json --max-bits 4096
 ```
 
-The last command returns `26`. The optional `--input` argument pins
+The last command returns `11`. The optional `--input` argument pins
 verification to a separately supplied system, rather than only to the
 input embedded in the certificate.
 
 Run the branch, symbolic-identity, and altered-certificate checks with
 
 ```sh
-make multiplicity-check
+python3 -m multiplicity.optimization_tests \
+  --write-certificates tmp/checks/optimized-multiplicity
 ```
 
 This regenerates input/certificate pairs and a summary under
-`tmp/checks/multiplicity/`. Committed counterparts are in
-[certificates](certificates).
+`tmp/checks/optimized-multiplicity/`. Committed counterparts are in
+[optimized_certificates](optimized_certificates): 21 systems, with 43 JSON
+files including the summary. The original commands remain available through
+`multiplicity.constant`, and `make multiplicity-check` reproduces the
+unchanged baseline suite.
 
 ## Exact input
 
@@ -71,7 +76,53 @@ rational functions exactly and rejects zero denominators and nonsquare
 matrices. No function values, initial conditions, numerical tolerances,
 or supplied multiplicity constants are required.
 
-## Returned data
+## Optimized returned data
+
+Every optimized certificate embeds and verifies the original baseline
+certificate. It records all applicable candidates and selects the smallest
+materialized integer, or a proved smaller compressed fallback expression.
+The selected result is never larger than the baseline.
+
+For `v=ord_0(D)`, `c_tr=res_0(tr A)`, and `h=q(q-1)/2`, the retained-data
+candidate is
+
+$$
+\max\left(2,1+dh,\,
+1+\left\lfloor(q-1)R+c_{\rm tr}+(d+\kappa+1-v)h\right\rfloor\right).
+$$
+
+At a genuinely singular simple pole, exact rational root enclosures for the
+residue eigenvalues give a rational upper bound `V_bar` for
+`sum(max(0,Re(lambda_i)))`. The spectral candidate is
+
+$$
+\max(2,1+dh+\lfloor\overline V\rfloor).
+$$
+
+Root isolation uses square-free decomposition and rational rectangles.
+Positive real-part upper bounds are summed before rounding. Neither floating
+eigenvalues nor a search for the exact floor of an algebraic sum is used.
+The floor is justified for an **integer lower bound on the order sum** and
+for the integer derivative-rank cutoff. It does not give the same rounded
+bound for an arbitrary real order sum.
+
+For higher-pole presentations of regular singular systems, the inverse
+gauge is weighted by `diag(1,z^-1,...,z^(-(q-1)))` before its valuation
+is taken. Exact indicial root enclosures sharpen the scalar lower bound.
+Both the original and weighted local bounds are retained as candidates.
+
+For explicitly diagonal matrices, scalar formal solutions give the needed
+exterior orders directly. The number of nonzero Nilsson remainders is
+bounded by the number of diagonal entries having no irregular principal
+part. In particular a genuinely irregular scalar equation returns `2`.
+The nondiagonal irregular fallback remains available for every rational
+matrix and is represented exactly without expanding its enormous integer.
+
+The verifier checks the embedded baseline identities, root enclosures,
+Euler-scaled inverse-gauge identity, candidate arithmetic, and comparison.
+It does not repeat the cyclic-vector construction.
+
+## Retained baseline data and local routine
 
 Let `D` be the monic least common denominator of the reduced entries
 of `A` and put `P=D*A`. The certificate records
@@ -83,7 +134,7 @@ $$
 
 and verified local bounds `R,kappa`: every formal solution coordinate
 has generalized order at least `-R` and exponential slope at most
-`kappa`. Its output is
+`kappa`. The original baseline output is
 
 $$
 \boxed{c_{\mathrm{mult}}(A)
@@ -126,13 +177,14 @@ integer leaves and `add`, `mul`, `pow`, and `max` nodes.
 This tree denotes an exact integer. It is not a decimal approximation.
 For small branches, `constant_integer` also supplies its full value.
 
-For the scalar input `A=1/z^2` the exact returned value simplifies to
+For the scalar input `A=1/z^2` the retained baseline value simplifies to
 
 $$
 c_{\mathrm{mult}}=2^{\,6^{\,6^8}}+16.
 $$
 
-The verifier checks this expression without expanding its digits.
+The optimized output for this input is `2`. The baseline verifier checks
+the displayed expression without expanding its digits.
 The optional materializer refuses values exceeding the specified bit
 budget; refusal never changes the certificate to an approximation.
 Unrestricted evaluation is finite in the mathematical sense but
@@ -143,26 +195,32 @@ is not claimed to be practical.
 The values below use the exact input bases in the corresponding JSON
 fixtures. A rational change of basis can change the returned bound.
 
-| System | Branch | Returned constant |
-| --- | --- | ---: |
-| Zero system of size 2 | Ordinary | 2 |
-| `diag(0,1,2)` | Ordinary | 4 |
-| Scalar `1000000/z` | Simple pole | 2,000,001 |
-| Scalar `-1000000/z` | Simple pole | 1,000,001 |
-| Bessel system `(1,u,u',v,v')` | Simple pole | 26 |
-| Polyexponential system, `T=1` and `T=64` | Simple pole | 57 |
-| `[[0,-1/z^2],[0,0]]` | Cyclic Fuchs | 9 |
-| `[[0,-2/z^3],[0,0]]` | Cyclic Fuchs | 12 |
-| `[[0,z^3],[z^-5,-3/z]]` | Cyclic Fuchs | 22 |
-| Scalar `1/z^2` | BCY irregular | Exact expression above |
-| `diag(0,1/z^2)` | BCY irregular | Exact expression in certificate |
-| Scalar `1/(6z^2)+1/(10z)` | BCY irregular | Exact expression; joint coefficient denominator 30 |
+| System | Baseline | Optimized |
+| --- | ---: | ---: |
+| Zero system of size 2 | 2 | 2 |
+| `diag(0,1,2)` | 4 | 4 |
+| Scalar `1000000/z` | 2,000,001 | 1,000,001 |
+| Scalar `-1000000/z` | 1,000,001 | 2 |
+| Bessel system `(1,u,u',v,v')` | 26 | 11 |
+| Polyexponential system, `T=1` and `T=64` | 57 | 22 |
+| `[[0,-1/z^2],[0,0]]` | 9 | 2 |
+| `[[0,-2/z^3],[0,0]]` | 12 | 3 |
+| `[[0,z^3],[z^-5,-3/z]]` | 22 | 9 |
+| Scalar `1/z^2` | Exact expression above | 2 |
+| `diag(0,1/z^2)` | Exact expression in certificate | 2 |
+| Scalar `1/(6z^2)+1/(10z)` | Exact expression in certificate | 2 |
 
 The symbolic tests separately check a Padé example with `rho=1`,
 the derivative-index boundary, a necessary complementary-minor loss,
 a necessary inverse-gauge pole loss, and an irregular derivative loss.
 They also check that altered constants, gauges, scalar operators,
 local bounds, and height data are rejected.
+
+Eight additional optimized fixtures cover nonintegral residues, irrational
+and complex spectra, repeated roots, a nontrivial nondiagonal BCY fallback,
+and a diagonal system with no Nilsson sector. Thirteen test methods include
+modified-certificate rejection and the ordinary-point counterexample that
+prevents using the singular spectral formula at an ordinary origin.
 
 The verifier does not re-prove BCY's local-order theorem or the general
 minors argument. Those are mathematical dependencies recorded in the

@@ -1,0 +1,24 @@
+{
+  "Q_candidates": [
+    10
+  ],
+  "description": "Synthetic packet allowing independent direct factorial checks of the original height/error expressions",
+  "label": "Conditional n=1 numerical forms packet with a small threshold",
+  "parameters": {
+    "A1": 1,
+    "A2": 1,
+    "C0": 1,
+    "C1": 1,
+    "c1": 2,
+    "c2": 0,
+    "d_B": 1,
+    "d_beta": 1,
+    "delta": "2/5",
+    "e": 1,
+    "epsilon": 10,
+    "n": 1,
+    "r": 2,
+    "r0": "99/100",
+    "s": 2
+  }
+}

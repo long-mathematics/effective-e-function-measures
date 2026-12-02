@@ -47,17 +47,17 @@ are not interchangeable, especially after nonlinear normalization.
 ## A further explicit degree bound
 
 Let `k` be the containing system rank, `n+1` the number of selected
-independent values, `v=nk`, and `eta=delta/n`. The first auxiliary degree
+independent values, `v=nk`, and `eta_H=delta/n`. The first auxiliary degree
 with
 
 $$
-H(D-1)\ge(1-\eta)H(D)
+H(D-1)\ge(1-\eta_H)H(D)
 $$
 
 occurs by
 
 $$
-D_{\max}=\left\lceil\frac{8(v+1)^2}{\eta^2}\right\rceil.
+D_{\max}=\left\lceil\frac{8(v+1)^2}{\eta_H^2}\right\rceil.
 $$
 
 The proof uses `1 <= H(j) <= (j+1)^v`: if every preceding ratio failed,
@@ -66,8 +66,12 @@ All inequalities in the displayed cap were independently rederived.
 
 For the proposed family, `n=2,k=7`, so
 `D <= ceil(7200/delta^2)`, independently of `T`. At epsilon `1/2`, the
-manuscript's choice `delta=1/29` gives the coarse cap `6,055,200`.
-This is a finite bound, not an efficient recommended degree.
+manuscript's current default `delta=1/38` gives the coarse cap
+`10,396,800`. The earlier admissible choice `delta=1/29` gave
+`6,055,200`; it is retained here as a historical comparison, not the
+current default. These are finite bounds, not efficient recommended degrees.
+The Hilbert tolerance `eta_H` is distinct from the independent endgame
+step margin `eta`.
 
 Thus the degree search need not be listed as an uncontrolled source of
 parameter growth. The heights of quotient bases, module coordinates,
@@ -180,12 +184,18 @@ those relations. This is additional arithmetic work, not merely a
 consequence of writing the finite E-value theorem effectively.
 
 The current generic threshold also explains why a crude envelope may be
-insufficient: it contains `G^ceil(8/delta)`, followed by a loss of size
-roughly `M_* log M_*` in the logarithm of the reciprocal constant. Even
-bounding `log G(T)` by a linear function of `T` would not by itself give
-the rate needed to dominate an `exp(-T)` tail through these coarse formulas.
-This concerns the guaranteed output of this construction, not an upper
-limit on the best possible constant.
+insufficient. It uses the separate exact comparisons
+`M^sigma_H >= G_H` and `M^sigma_E >= G_E`, together with the linear cutoff,
+followed by a loss of size roughly `M_* log M_*` in the logarithm of the
+reciprocal constant. Even with fixed positive margins, linear upper bounds
+for `log G_H(T)` and `log G_E(T)` would allow an exponential threshold in
+`T`; they would not by themselves give the rate needed to dominate an
+`exp(-T)` tail. The earlier common bound `G^ceil(8/delta)` is retained only
+as a baseline comparison in the threshold audit and executable certificates.
+These observations concern the guaranteed output of this construction,
+not an upper limit on the best possible constant. See
+[the threshold optimization audit](constant-threshold-optimization.md)
+for the current formulas and their exact verification.
 
 ## Computations and independent checks
 
