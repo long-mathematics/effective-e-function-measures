@@ -1,0 +1,48 @@
+\section*{Reproducibility and scope of the computations}
+\addcontentsline{toc}{section}{Reproducibility and scope of the computations}
+
+The mathematical effectivity statement is an algorithm on valid
+certified inputs. The accompanying exact-arithmetic software implements
+two of its stages: the map from a rational differential matrix to a
+permissible multiplicity constant, and the numerical threshold and
+determinant endgame from supplied certified fixed-module bounds.
+The canonical-module selection and all upstream analytic-certificate
+computations are not implemented as a complete pipeline.
+
+The software includes separate verifiers and deterministic certificates.
+The baseline multiplicity examples comprise thirteen systems; the
+optimized suite comprises twenty-one. Four numerical threshold examples
+are explicitly conditional on their supplied bounds. The exponential
+examples have written all-height proofs and finite arithmetic checkers.
+The Bessel and moving-family scans certify only their stated finite
+height ranges. None of the scans is used to infer an all-height
+nonvanishing statement.
+
+The source, executable checks, and detailed dependency records are
+maintained in the project repository
+\href{https://github.com/long-mathematics/effective-e-function-measures}
+{\texttt{long-mathematics/effective-e-function-measures}}.
+A separate reproducibility archive contains the code and recorded
+certificates. The \TeX{} submission archive contains the complete
+manuscript source and does not require those programs to compile.
+The mathematical proofs do not depend on access to a private service.
+
+\section*{AI assistance and verification status}
+\addcontentsline{toc}{section}{AI assistance and verification status}
+
+This work was developed with substantial assistance from OpenAI ChatGPT
+and Codex. That assistance included mathematical argument development,
+primary-source checking, exact-arithmetic implementation, adversarial
+review, and preparation of the manuscript. Additional AI-generated review
+comments from Anthropic Claude and Google Gemini were supplied during
+development and checked against the source material.
+The human author directed the research and its scope. No independent
+human specialist review of every proof is asserted.
+
+The release audit consists of separate AI-assisted reviews of the
+structural and algebraic arguments, the local multiplicity estimates,
+and the quantitative construction, together with exact program checks
+and a review of the cited interfaces. These checks do not constitute
+external peer review or proof-assistant verification. In particular, the
+Lean formalization reported in \cite{CFR} does not verify the additional
+selection, descent, or effectivity arguments proved here.

@@ -1,0 +1,46 @@
+{
+  "status": "Prepared release candidate; not deposited on Hexagon",
+  "prepared_date": "2026-12-02",
+  "title": "Effective sharp linear independence measures for selected values of rational E-functions",
+  "contributors": [
+    {
+      "name": "Christopher D. Long",
+      "orcid": null,
+      "affiliation": null
+    }
+  ],
+  "abstract_latex": "We make the constant in the sharp selected-value linear independence measure of Chudnovsky--Fischler--Rivoal effective for certified strict rational $E$-data. Given differential equations, sufficient initial coefficients, geometric coefficient and common-denominator bounds, and rational $\\varepsilon>0$, we compute a rational $c>0$ such that $|h_0+\\sum_{i=1}^n h_i g_i(1)|\\geq cH^{-n-\\varepsilon}$, where $H=\\max_i|h_i|$, whenever the selected values together with $1$ are rationally independent and $h\\ne0$ is integral. The selected functions need not form a differential system. The proof computes the unique largest maximal-slope differential module using bounded algebraic charts, value-relation algorithms, and Galois descent. A slope--fibre inequality supplies the required target rank while allowing nonzero obstruction rank. We specify a one-point multiplicity constant, sharpen it using denominator orders and local spectra, and give exact numerical thresholds covering every height. The multiplicity and numerical endgame routines are implemented with checkable certificates; the full module-selection algorithm is not. Worked exponential examples include an explicit all-height bound for $(1,e+e^2,e^3)$. An appendix tracks parameter dependence and distinguishes pointwise effectivity from the additional uniform estimate needed for gamma--zeta limits. No complexity bound is asserted.",
+  "suggested_subject_area": "Number theory",
+  "msc_2020": {
+    "primary": [
+      "11J82"
+    ],
+    "secondary": [
+      "11J91",
+      "34M15"
+    ]
+  },
+  "keywords": [
+    "E-functions",
+    "effective linear independence measures",
+    "differential modules",
+    "multiplicity estimates",
+    "exact certificates"
+  ],
+  "source_archive": "effective-measures-source.zip",
+  "latex_entry_point": "effective-measures.tex",
+  "separate_reproducibility_archive": "effective-measures-reproducibility.zip",
+  "repository_url": "https://github.com/long-mathematics/effective-e-function-measures",
+  "repository_visibility_when_checked": "private",
+  "license": null,
+  "ai_assistance": "Developed with substantial assistance from OpenAI ChatGPT and Codex in mathematical argument development, primary-source checking, exact-arithmetic implementation, adversarial review, and exposition. Additional AI-generated review comments from Anthropic Claude and Google Gemini were supplied during development and checked against the source material. The human author directed the research and its scope.",
+  "verification_status": "Three fresh AI-assisted adversarial reviews, source-interface checks, 39 unit tests, five example programs, 84 regenerated JSON comparisons, and manuscript/source-package checks. No external peer review or proof-assistant verification of the new arguments is claimed. No independent human specialist review of every proof is asserted.",
+  "implementation_scope": "The multiplicity and numerical endgame stages are implemented. The general module-selection and upstream analytic-certificate pipeline is not fully implemented. Four stored numerical packets are conditional on supplied fixed-module bounds; Bessel and moving-family scans certify only their stated finite ranges.",
+  "author_fields_to_complete": [
+    "Contributor ORCID/account details",
+    "Distribution license",
+    "Any personal-understanding or responsibility declaration required at deposition"
+  ],
+  "platform_guidance_checked": "https://hexagonmath.org/about",
+  "platform_guidance_check_date": "2026-12-02"
+}

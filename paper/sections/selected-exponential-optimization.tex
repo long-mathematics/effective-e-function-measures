@@ -90,8 +90,11 @@ The integer rows
  b_k=(M-1)!(\beta_0^{(k)}(1),\beta_1^{(k)}(1),\beta_2^{(k)}(1)),
  \qquad 0\leq k\leq T,
 \]
-span $\Q^3$. This follows by projecting the full component jet span;
-the three coordinate groups are disjoint and nonempty.
+span $\Q^3$. Projecting the full complex component jet span gives complex
+rank three: the three coordinate groups are disjoint and nonempty, and
+the fixed exponential factors in this projection are nonzero.
+The displayed rows have rational entries, so their rational rank equals
+their complex rank.
 Their coefficient and remainder bounds are
 \[
  \|b_k\|_\infty\leq45\mathcal B_M(M-1)!\,16^T,\qquad
@@ -145,7 +148,13 @@ for every $M\geq M_0$. Exact rational arithmetic yields
 \]
 The exact gap is
 $5/2-\Gamma=95274739/85103078960926>0$.
-The elementary successive-parameter estimate gives
+For $M\geq3$,
+\[
+ \frac{M\log M-(M-1)\log(M-1)}{(M-1)\log(M-1)}
+ \leq\frac{4}{M-1}.
+\]
+Indeed, the numerator is at most $\log M+1$, which is at most
+$4\log(M-1)$ for $M\geq3$. Thus the successive-parameter estimate gives
 $X_M\leq X_{M-1}^{1+\eta}$ for $M\geq1+4/\eta$;
 this is smaller than $M_0$.
 

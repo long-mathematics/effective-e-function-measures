@@ -176,8 +176,9 @@ unspecified functional-relation algorithm.
 
 \begin{lemma}[Effective common annihilator]
 \label{lem:alg-annihilator}
-Let a rational connection be ordinary at $1$, and let finitely many solution
-pairings be specified by rational initial rows $b_1,\ldots,b_t$ at $1$.
+Let a rational connection be ordinary at $1$, and let finitely many germs
+of solution pairings at $1$ be specified by rational initial rows
+$b_1,\ldots,b_t$.
 There is an algorithm computing their largest common invariant annihilator
 over $\Q(z)$.  Its extension to $\Qbar(z)$ is the largest common invariant
 annihilator over $\Qbar(z)$.
@@ -191,8 +192,11 @@ In each chart of Lemma~\ref{lem:alg-bounded-charts}, impose
 These are polynomial equations over $\Q$, since $D(1)=1$.  For an invariant
 submodule, vanishing of a solution pairing on its fibre at an ordinary point
 is equivalent to vanishing on the submodule by
-Lemma~\ref{lem:fibre-pairings}: restrict the pairing to the induced
-connection and use uniqueness for the initial-value problem.
+the local argument of Lemma~\ref{lem:fibre-pairings}: restrict the pairing
+to the induced connection and use uniqueness for the initial-value
+problem on a neighbourhood of $1$. Identical vanishing then persists
+under analytic continuation; no hypothesis on other finite poles is
+needed for this lemma.
 
 By Lemma~\ref{lem:ordinary-fibre}, the sum of two invariant annihilators is
 again an invariant annihilator, with the expected fibre.  Hence a

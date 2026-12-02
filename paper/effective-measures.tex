@@ -8,8 +8,8 @@
 \usepackage{bookmark}
 \hypersetup{
   pdftitle={Effective sharp linear independence measures for selected values of rational E-functions},
-  pdfauthor={Working research note},
-  pdfsubject={Complete proof draft with internal mathematical audit},
+  pdfauthor={Christopher D. Long},
+  pdfsubject={Effective selected-value measures for strict rational E-functions},
   pdfkeywords={E-functions, linear independence measures, effectivity, differential modules}
 }
 \setlength{\emergencystretch}{2em}
@@ -40,51 +40,63 @@
 \newcommand{\ad}{\operatorname{adj}}
 \newcommand{\E}{\mathcal E}
 \title{Effective sharp linear independence measures\protect\\for selected values of rational $E$-functions}
-\author{Working research note}
+\author{Christopher D. Long}
 \date{December 2, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give an algorithmic refinement of the sharp selected-value measure of
-Chudnovsky--Fischler--Rivoal. The inputs are strict rational $E$-functions,
-specified by differential equations, initial coefficients, and certified
-geometric bounds for coefficients and common denominators. If
-$1,g_1(1),\ldots,g_n(1)$ are rationally independent, an algorithm returns
-a positive rational $c$ for the exponent $n+\varepsilon$.
-The proof replaces the minimal-rank maximal-slope module by the unique
-largest maximal-slope module. Bounded-degree charts, algebraic-value
-relation algorithms, and Galois descent compute this module. A separate
-slope--fiber inequality allows nonzero obstruction rank in the multiplicity
-estimate. A direct one-point minors argument gives a specified,
-implemented multiplicity constant, with independently checkable
-intermediate data and an explicit universal local bound. Retaining
-denominator orders and local spectra improves this constant; a smaller
-target-rank condition and separate absorption margins improve the
-implemented numerical endgame.
-Every subsequent threshold is effective, including the initial
-height range. A direct selected-exponential construction gives the
-all-height constant $2^{-2^{173198}}$ at exponent $5/2$.
-The full selected-value algorithm is not implemented
-and no complexity bound is claimed. Worked exponential and polyexponential families, and a certified
-finite test of selected Bessel values, are included.
-Parameter accounting distinguishes a uniform algorithm from a quantitative
-rate in a moving family, and explicit gamma--zeta tails record the
-additional estimate needed for a limiting application.
+We make the constant in the sharp selected-value linear independence
+measure of Chudnovsky--Fischler--Rivoal effective for certified strict
+rational $E$-data. Given differential equations, sufficient initial
+coefficients, geometric coefficient and common-denominator bounds, and
+rational $\varepsilon>0$, we compute a rational $c>0$ such that
+$|h_0+\sum_{i=1}^n h_i g_i(1)|\geq cH^{-n-\varepsilon}$, where
+$H=\max_i|h_i|$, whenever the selected values together with $1$ are
+rationally independent and $h\ne0$ is integral.
+The selected functions need not form a differential system.
+The proof computes the unique largest maximal-slope differential module
+using bounded algebraic charts, value-relation algorithms, and Galois
+descent. A slope--fibre inequality supplies the required target rank
+while allowing nonzero obstruction rank. We specify a one-point
+multiplicity constant, sharpen it using denominator orders and local
+spectra, and give exact numerical thresholds covering every height.
+The multiplicity and numerical endgame routines are implemented with
+checkable certificates; the full module-selection algorithm is not.
+Worked exponential examples include an explicit all-height bound for
+$(1,e+e^2,e^3)$. An appendix tracks parameter dependence and distinguishes
+pointwise effectivity from the additional uniform estimate needed for
+gamma--zeta limits. No complexity bound is asserted.
 \end{abstract}
 
-\paragraph{Status and audit scope.}
-This is a research proof draft with an internal adversarial audit of the
-mathematical interfaces and exact checks of its examples. It has not
-received external peer review or a Lean formalization. In particular,
-the formal verification reported in \cite{CFR} does not automatically
-cover the new selection, descent, or effectiveness arguments here.
-The accompanying audit notes distinguish source inputs, arguments
-proved in this note, and computations actually executed.
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 11J82; Secondary 11J91, 34M15.
+
+\smallskip
+\noindent\textbf{Keywords.}
+$E$-functions, effective linear independence measures, differential
+modules, multiplicity estimates, exact certificates.
 
 \tableofcontents
 
 \section{Statement, input model, and proof organization}
 \label{sec:statement}
+
+Chudnovsky, Fischler, and Rivoal \cite{CFR} establish the sharp
+linear independence exponent for an arbitrary selected tuple of rational
+$E$-values. Their result allows the selected functions to occupy a small
+part of a differential system of much larger rank and permits algebraic
+relations among the ambient functions. The case of one selected value
+is due to Fischler and Rivoal \cite{FRapprox}. The issue addressed here
+is computation of the positive constant when the input includes certified
+arithmetic bounds.
+
+The new step is to make the differential-module selection compatible
+with both exact computation and the rank argument. The smallest-rank
+maximal-slope module in \cite{CFR} is replaced by the unique largest
+maximal-slope module. Uniqueness permits descent to $\Q$, while a
+slope--fibre inequality removes the need to force the obstruction rank
+of each auxiliary polynomial to vanish. The final constant therefore
+depends on finitely computed data from one fixed rational module.
 
 \begin{definition}[Certified strict rational $E$-data]
 \label{def:certified-input}
@@ -125,7 +137,7 @@ Definition~\ref{def:certified-input}; the existence of a qualitative
 relation algorithm does not supply these bounds automatically.
 The same result holds at a nonzero rational argument by replacing
 $g_i(z)$ with $g_i(\alpha z)$, transforming the differential system,
-and updating $C,D$ as detailed in Section~\ref{sec:parameters}.
+and updating $C,D$ as detailed in Appendix~\ref{sec:parameters}.
 
 \paragraph{Source inputs.}
 The proof uses (i) effective desingularization of rational $E$-systems;
@@ -144,6 +156,31 @@ We prove the selection and rank arguments, and give an explicit
 one-point replacement for the multiplicity input
 \cite[Theorem A and Remark 1]{FRapprox} in
 Subsection~\ref{subsec:explicit-multiplicity}.
+
+\paragraph{Contributions and organization.}
+Section~\ref{sec:structural} proves ordinary-point fibre exactness,
+the canonical slope selection, the slope--fibre inequality, and the
+rank transfer with nonzero obstruction. Section~\ref{sec:algorithm}
+computes the required orbit modules and canonical submodule using
+bounded charts and rational constructible rank strata.
+Section~\ref{sec:effectivity} propagates the arithmetic input, specifies
+the multiplicity routine, and proves the numerical endgame.
+Section~\ref{sec:completion} assembles the terminating algorithm and
+deduces polynomial measures. Section~\ref{sec:examples} gives worked
+examples, including the explicit bound
+\[
+ |h_0+h_1(e+e^2)+h_2e^3|
+ \geq 2^{-(2+354596\cdot2^{173179})}H^{-5/2}
+ >2^{-2^{173198}}H^{-5/2}
+\]
+for every nonzero integer triple.
+Subsection~\ref{sec:bessel-example} gives a rank-five Bessel input and
+a separate finite-height certificate for three selected values.
+Appendix~\ref{sec:parameters} records parameter dependence,
+a polyexponential test family, and the precise additional estimate
+needed to transfer these measures to limiting gamma--zeta quantities.
+The implemented routines and the unimplemented upstream stages are
+distinguished in the reproducibility statement at the end of the paper.
 
 \paragraph{Notation.}
 The following symbols distinguish the main roles throughout the proof.
@@ -326,19 +363,24 @@ The theorem is effective for certified strict rational $E$-data. It
 does not assert an arithmetic membership test, a practical running time,
 an effective exponent-zero-slack bound, or the same exponent for
 arbitrary algebraic coefficient fields. It establishes a terminating
-algorithm in principle. The repository implements the rational-matrix
-multiplicity routine and the stated example certificates; it does
-not implement the full general algorithm.
+algorithm in principle. The accompanying software implements the
+rational-matrix multiplicity routine, the numerical threshold and
+determinant endgame from supplied certified module bounds, and the
+stated example certificates. It does not implement the full general
+algorithm.
 
-\input{sections/parameters}
 \input{sections/examples}
 \input{sections/bessel-example}
+
+\appendix
+\input{sections/parameters}
+\input{sections/reproducibility}
 
 \begin{thebibliography}{99}
 \bibitem{CFR}
 G. V. Chudnovsky, S. Fischler, and T. Rivoal,
 \emph{A sharp measure of linear independence for values of $E$-functions
-with rational coefficients}, November 29, 2026,
+with rational coefficients}, manuscript dated November 29, 2026,
 \href{https://hexagonmath.org/2612.00136v1}{hexagon:2612.00136v1}.
 
 \bibitem{FRapprox}

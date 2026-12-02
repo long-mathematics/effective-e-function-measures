@@ -4,7 +4,8 @@ A research manuscript on making the sharp selected-value linear independence
 measure of Chudnovsky–Fischler–Rivoal effective, with a dependency audit and
 exact exponential, polyexponential, and Bessel examples.
 
-**Status:** complete proof draft, internally audited with AI assistance. The
+**Status:** release candidate prepared for Hexagon on 2 December 2026,
+internally audited with AI assistance; not yet deposited. The
 new arguments have not received external peer review or formal verification.
 The full selected-value algorithm is proved to terminate but is not
 implemented here. Its rational-matrix multiplicity subroutine and the
@@ -18,6 +19,8 @@ also gives a stronger all-height proof for the selected exponential example.
 | --- | --- |
 | [Manuscript (PDF)](output/pdf/effective-measures.pdf) | Full statement, proof, effective thresholds, and examples |
 | [Manuscript source](paper/effective-measures.tex) | LaTeX entry point; sections are in `paper/sections/` |
+| [Release package and deposition guide](release/README.md) | TeX-only upload, separate reproducibility archive, metadata, and hashes |
+| [Fresh release audit](notes/release-audit-2026-12-02.md) | Three new adversarial reviews, resolved clarifications, full regression run, and PDF/source-package checks |
 | [Audit record](notes/audit-2026-12-02.md) | Review scope, verification performed, and remaining limitations |
 | [Dependency ledger](notes/dependencies.md) | Primary sources and the exact results used |
 | [Structural audit](notes/structural-audit.md) | Canonical module, descent, and the modified rank argument |

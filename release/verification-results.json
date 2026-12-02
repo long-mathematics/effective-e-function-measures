@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "baseline_commit": "dd5f092717e4e9b44c4246c8830791a1b01224fb",
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "platform": "Linux",
+  "commands": [
+    "make examples",
+    "make multiplicity-check",
+    "make optimization-check"
+  ],
+  "unit_tests": {
+    "baseline_multiplicity": 14,
+    "optimized_multiplicity": 13,
+    "quantitative": 12,
+    "total": 39
+  },
+  "comparisons": [
+    {
+      "stored": "multiplicity/certificates",
+      "regenerated": "tmp/checks/multiplicity",
+      "json_objects": 27,
+      "exact_match": true
+    },
+    {
+      "stored": "multiplicity/optimized_certificates",
+      "regenerated": "tmp/checks/optimized-multiplicity",
+      "json_objects": 43,
+      "exact_match": true
+    },
+    {
+      "stored": "quantitative/certificates",
+      "regenerated": "tmp/checks/quantitative",
+      "json_objects": 9,
+      "exact_match": true
+    },
+    {
+      "stored": "examples",
+      "regenerated": "tmp/checks",
+      "json_objects": 5,
+      "exact_match": true,
+      "ignored_fields": [
+        "top-level elapsed_seconds only"
+      ]
+    }
+  ],
+  "total_json_objects": 84,
+  "all_checks_passed": true,
+  "example_programs": 5,
+  "optimized_example": {
+    "proper_rank_pairs": 239,
+    "floor_residue_classes": 240,
+    "rank_pair_residue_checks": 57360
+  },
+  "scope": "Exact regeneration and comparison; proofs audited separately. Four numerical threshold packets remain conditional on supplied fixed-module bounds."
+}
