@@ -1,0 +1,12 @@
+{
+  "kind": "algebraic_argument",
+  "epsilon": "1",
+  "function": {
+    "modulus": [-2, 0, 0, 1],
+    "argument": [0, 1],
+    "operator": [[0, -5, 1], [0, 1, -112, 3], [0, 0, 7, -153, 1], [0, 0, 0, 6, -34], [0, 0, 0, 0, 1]],
+    "initial": [1],
+    "C": 34,
+    "D": 1
+  }
+}

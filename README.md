@@ -14,11 +14,25 @@ mathematical audit are entirely AI-generated. The contributor reports no
 human understanding of the mathematics.
 [Submission receipt](https://github.com/long-mathematics/effective-e-function-measures/blob/d40ec9305185a9af2a1bc2557f9922c4f42b91d0/hexagon-deposit-v2/receipt.json) · [Versioned Hexagon record, available after publication](https://hexagonmath.org/abs/2612.00250v2)
 
-The general algorithm has a written termination proof. The software implements
-the rational-matrix multiplicity calculation, numerical thresholds and
-determinant estimates from certified fixed-module bounds, and worked examples.
-A complete implementation of the general algorithm and formal verification of
-the new proofs remain open.
+The v2 deposit includes a termination proof, a rational-matrix multiplicity
+routine, numerical thresholds from certified fixed-module bounds, and worked
+examples. The working tree adds a general implementation and an Apéry example.
+
+## General implementation and cubic Apéry example
+
+The [general command](general/README.md) accepts certified scalar equations
+and computes bounds for linear forms, polynomials, real irrational roots,
+and evaluations in a number field. Its canonical mode computes the module
+and analytic inputs to the threshold calculation. The default uses a new
+[a priori majorant](general/majorant.md) to return an explicit all-height
+constant even when the direct calculation is too large. This extension
+awaits independent mathematical review.
+
+The [worked Apéry calculation](examples/apery_cubic.md) gives the rational
+system, cubic characteristic polynomial, and an all-denominator bound at
+the real cube root of two. A separate exact continued-fraction computation
+gives a much larger constant through denominator $10^{100}$. Run
+`make general-check` to reproduce the checks.
 
 ## Exact v2 submission
 
@@ -229,8 +243,8 @@ constant expression from a certified fixed-module packet. Its four test
 packets are **conditional numerical examples**: they test this stage without
 claiming that the input bounds have been obtained for a particular E-function
 tuple. For one packet, the sufficient parameter shrinks from a 20,881-bit
-integer to a 3,065-bit integer. The canonical-module computation and the
-upstream analytic certificates remain to be implemented.
+integer to a 3,065-bit integer. The working-tree canonical mode supplies the
+upstream module and analytic data starting from a certified function input.
 
 ## Parameter dependence and gamma–zeta tests
 
@@ -379,5 +393,5 @@ are not part of the mathematical source or required on a normal installation.
 The next mathematical review should concentrate on the slope–fiber argument,
 the explicit multiplicity proof and its certificate verifier, and the exact
 algebraic rank-stratum computation and descent.
-External review and an implementation of the general algorithm are separate
-future tasks. The revision already improves the explicit exponential constant.
+The working-tree implementation and its new analytic and size estimates
+also require independent review.

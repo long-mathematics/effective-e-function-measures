@@ -1,0 +1,33 @@
+{
+  "method": "a-priori-majorant-v1",
+  "kind": "algebraic_argument",
+  "epsilon": "1",
+  "scope": "every p/q, q >= 1, for a real irrational value at the selected embedding",
+  "rank_sensitive_exponent": "field_degree * coefficient_rank + epsilon",
+  "unconditional_rank_upper_exponent": "13",
+  "seed": 65536,
+  "constant": {
+    "numerator": 1,
+    "denominator_base": 2,
+    "exponent": {
+      "operation": "iterate",
+      "count": 256,
+      "start": 65536,
+      "map": "x -> iterate(y -> tower(2,y), x^100, x)",
+      "tower_convention": "tower(2,1)=2; tower(2,n+1)=2^tower(2,n)"
+    }
+  },
+  "input_summary": {
+    "field_degree": 3,
+    "rational_system_rank_before_relations": 12,
+    "symmetric_power_dimension_bound": 455,
+    "coefficient_growth_bound": 544,
+    "simultaneous_denominator_bound": 1,
+    "characteristic_coefficients": [
+      "1",
+      "-3*a0",
+      "3*a0**2 - 6*a1*a2",
+      "-a0**3 + 6*a0*a1*a2 - 2*a1**3 - 4*a2**3"
+    ]
+  }
+}

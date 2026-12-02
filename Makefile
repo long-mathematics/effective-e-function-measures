@@ -2,9 +2,9 @@ PYTHON ?= python3
 PDFLATEX ?= pdflatex
 PDFLATEX_FLAGS ?= -interaction=nonstopmode -halt-on-error -file-line-error
 
-.PHONY: all pdf examples multiplicity-check optimization-check clean
+.PHONY: all pdf examples multiplicity-check optimization-check general-check clean
 
-all: pdf examples multiplicity-check optimization-check
+all: pdf examples multiplicity-check optimization-check general-check
 
 pdf:
 	mkdir -p output/pdf
@@ -27,6 +27,10 @@ optimization-check:
 	$(PYTHON) -m multiplicity.optimization_tests --write-certificates tmp/checks/optimized-multiplicity
 	$(PYTHON) -m quantitative.tests --write-certificates tmp/checks/quantitative
 	$(PYTHON) examples/partial_e_triple_optimized.py --output tmp/checks/partial_e_triple_optimized_results.json
+
+general-check:
+	$(PYTHON) -m unittest general.tests
+	$(PYTHON) -m general.measure examples/apery_cubic.input.json --verify examples/apery_cubic_results.json
 
 clean:
 	rm -f output/pdf/*.aux output/pdf/*.log output/pdf/*.out output/pdf/*.toc output/pdf/*.fls output/pdf/*.fdb_latexmk
