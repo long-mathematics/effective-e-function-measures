@@ -2,7 +2,7 @@
 
 A research manuscript on making the sharp selected-value linear independence
 measure of Chudnovsky–Fischler–Rivoal effective, with a dependency audit and
-exact exponential examples.
+exact exponential, polyexponential, and Bessel examples.
 
 **Status:** complete proof draft, internally audited with AI assistance. The
 new arguments have not received external peer review or formal verification.
@@ -21,6 +21,7 @@ The general algorithm is proved to terminate but is not implemented here.
 | [Effectivity audit](notes/effectivity-audit.md) | Arithmetic input, analytic constants, and all-height estimates |
 | [Parameter and transfer audit](notes/parameter-transfer-audit.md) | Rescaling, a uniform auxiliary-degree bound, and the exact gamma–zeta comparison |
 | [Review resolution](notes/review-resolution-2026-12-02.md) | Source-checked responses to the supplied Claude and Gemini reports |
+| [Bessel example audit](notes/bessel-example-audit.md) | A rank-five Bessel input, its three selected values, and the finite certificate |
 | [Examples guide](examples/README.md) | Executable certificates, commands, and their precise scope |
 
 ## The theorem
@@ -165,6 +166,39 @@ $$
 That finite-range constant is not asserted beyond height 1000. The programs
 use exact integer and rational arithmetic and do not implement or formally
 verify the general theorem.
+
+### A non-elementary Bessel benchmark
+
+For
+
+$$
+\Lambda_{\rm Bes}(h)=h_0+h_1J_0(1)+h_2J_0(2),
+$$
+
+an exact scan certifies
+
+$$
+|\Lambda_{\rm Bes}(h)|>\frac{10911}{10^6}H^{-5/2}
+\qquad(1\le H\le1000).
+$$
+
+The scaled minimum in this box is exactly
+`1-J_0(1)-J_0(2)`, approximately `0.0109115343007977805`,
+uniquely attained up to sign by `(-1,1,1)`.
+The certificate covers all `8,012,006,000` nonzero triples through
+`2,002,000` exact nearest-integer decisions and the height-one checks.
+An independent full enumeration through height ten recovers both the
+absolute and scaled minima and their uniqueness.
+
+The containing system `(1,u,u',v,v')`, with `u(z)=J_0(z)` and
+`v(z)=J_0(2z)`, has exact rank five and simultaneous arithmetic
+certificates `C=D=2`. The manuscript proves functional independence by
+coefficient comparison and invokes Beukers at the ordinary point one.
+Thus the main theorem applies with selected exponent `2+epsilon`.
+Its all-height numerical constant has not been computed for this input;
+the displayed rational constant is certified only through height 1000.
+Zudilin's 1996 theorem already covers near-optimal measures for these
+particular Bessel values, so this is a classical benchmark for the framework.
 
 ## Reproduce
 

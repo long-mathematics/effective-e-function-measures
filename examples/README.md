@@ -1,34 +1,40 @@
-# Exact exponential examples
+# Exact E-function examples
 
-These programs reproduce exact arithmetic certificates for two different tuples:
+These programs reproduce exact arithmetic certificates for the following tuples and families:
 
 | Program | Tuple | What the computation checks |
 |---|---|---|
 | `effective_e_triple.py` | $(1,e,e^2)$ | Constants in an all-height Hermite integral proof, a finite structural rank example, and an independent finite height scan. |
 | `partial_e_triple_finite_scan.py` | $(1,e+e^2,e^3)$ | A finite height certificate, one exact Padé example, and arithmetic associated with separately proved analytic estimates. |
+| `polyexponential_family.py` | $(1,E_3(-T),E_5(-T))$ and the cumulant normalization | Finite height certificates at seven parameters and exact gamma–zeta tail comparisons. |
+| `bessel_selected_values.py` | $(1,J_0(1),J_0(2))$ | A finite height certificate with an independent direct-factorial, full-box verification. |
 
-The mathematical proofs are in [the manuscript's examples section](../paper/sections/examples.tex). The general effectivity theorem also uses the structural, algebraic, and quantitative arguments in the other manuscript sections. Neither program implements the general submodule-selection algorithm or provides a formal verification of that theorem.
+The mathematical proofs are in the manuscript, including its [exponential examples](../paper/sections/examples.tex) and [Bessel example](../paper/sections/bessel-example.tex). The general effectivity theorem also uses the structural, algebraic, and quantitative arguments in the other manuscript sections. These programs do not implement the general submodule-selection algorithm or provide a formal verification of that theorem.
 
 ## Requirements and commands
 
-Use Python 3.11 or later. Both programs use only the Python standard library; no third-party package, SymPy, numerical mathematics library, or network connection is required. The verification recorded below used Python 3.12.16.
+Use Python 3.11 or later. All programs use only the Python standard library; no third-party package, SymPy, numerical mathematics library, or network connection is required. The verification recorded below used Python 3.12.16.
 
 Run these commands from this `examples` directory to regenerate the recorded JSON files:
 
 ```bash
 python3 effective_e_triple.py --height 1000 --output effective_e_triple_results.json
 python3 partial_e_triple_finite_scan.py --prefixes 10 100 1000 --taylor-order 35 --output partial_e_triple_finite_scan_results.json
+python3 polyexponential_family.py --parameters 1 2 4 8 16 32 64 --height 100 --digits 70 --output polyexponential_family_results.json
+python3 bessel_selected_values.py --prefixes 10 100 1000 --digits 70 --check-height 10 --output bessel_selected_values_results.json
 ```
 
-For the first program, `--height 1000` automatically includes prefix summaries at 10, 100, and 1000. The second program takes those prefixes explicitly. Both print a compact summary and write the complete certificate to the requested JSON file.
+For the first program, `--height 1000` automatically includes prefix summaries at 10, 100, and 1000. The second and fourth programs take those prefixes explicitly. All print a compact summary and write the complete certificate to the requested JSON file.
 
-Run without Python's `-O` or `-OO` options: the certificates use assertions. A successful run exits with code zero. Insufficient precision or a failed certificate raises an exception; the code does not silently accept an unresolved sign or nearest-integer decision.
+Run the suite without Python's `-O` or `-OO` options because the earlier programs use assertions. The Bessel program uses explicit checks that remain active under optimization. A successful run exits with code zero. Insufficient precision or a failed certificate raises an exception; the code does not silently accept an unresolved sign or nearest-integer decision.
 
 To reproduce the checks without replacing the recorded JSON, use temporary output files:
 
 ```bash
 python3 effective_e_triple.py --height 1000 --output /tmp/effective_e_triple_recheck.json
 python3 partial_e_triple_finite_scan.py --prefixes 10 100 1000 --taylor-order 35 --output /tmp/partial_e_triple_finite_scan_recheck.json
+python3 polyexponential_family.py --output /tmp/polyexponential_family_recheck.json
+python3 bessel_selected_values.py --output /tmp/bessel_selected_values_recheck.json
 ```
 
 The only nondeterministic JSON field is the top-level `elapsed_seconds`. The following comparison ignores precisely that field and checks every other value, including all exact integer endpoints:
@@ -40,6 +46,8 @@ from pathlib import Path
 pairs = [
     ("effective_e_triple_results.json", "/tmp/effective_e_triple_recheck.json"),
     ("partial_e_triple_finite_scan_results.json", "/tmp/partial_e_triple_finite_scan_recheck.json"),
+    ("polyexponential_family_results.json", "/tmp/polyexponential_family_recheck.json"),
+    ("bessel_selected_values_results.json", "/tmp/bessel_selected_values_recheck.json"),
 ]
 for recorded_path, fresh_path in pairs:
     recorded = json.loads(Path(recorded_path).read_text())
@@ -342,3 +350,102 @@ the finite enumeration reduction. The program neither assumes independence
 of the normalized values nor proves it at unrestricted height. Its output
 explicitly records `all_height_constants_computed: false`: no general
 all-height $c(T)$ or asymptotic bound for that constant is computed here.
+
+## Selected Bessel values: $(1,J_0(1),J_0(2))$
+
+[bessel_selected_values.py](bessel_selected_values.py) and
+[bessel_selected_values_results.json](bessel_selected_values_results.json)
+give a finite certificate for
+
+$$
+\Lambda(h)=h_0+h_1J_0(1)+h_2J_0(2),\qquad
+H(h)=\max_i|h_i|.
+$$
+
+At the recorded settings the program proves
+
+$$
+|\Lambda(h)|H(h)^{5/2}>\frac{10911}{10^6}>\frac1{100}
+\qquad(1\le H(h)\le1000).
+$$
+
+In all three prefix boxes $B=10,100,1000$, the minimum of the scaled
+quantity is exactly
+
+$$
+1-J_0(1)-J_0(2)
+\approx0.0109115343007977804984550192473881533,
+$$
+
+uniquely attained up to sign by $(-1,1,1)$. The absolute minima differ:
+
+| Height bound $B$ | Absolute minimizer, up to sign | Its actual height | Minimum $\lvert\Lambda\rvert$, approximately |
+| ---: | --- | ---: | ---: |
+| 10 | $(5,-8,5)$ | 8 | $0.00212759675755407134$ |
+| 100 | $(-60,67,39)$ | 67 | $0.0000146141080499988477$ |
+| 1000 | $(366,-684,703)$ | 703 | $0.000000130639553448827913$ |
+
+### Enclosures and exhaustive coverage
+
+The program uses
+
+$$
+J_0(x)=\sum_{k\ge0}\frac{(-1)^k(x^2/4)^k}{(k!)^2},
+\qquad x=1,2.
+$$
+
+Consecutive partial sums are rational lower and upper bounds because
+the term ratio in absolute value is $x^2/[4(k+1)^2]$ and the terms
+decrease to zero. With `--digits 70 --guard-digits 20`, the last
+included indices are 31 for $J_0(1)$ and 38 for $J_0(2)$. The first
+omitted term is at most $10^{-90}$. Outward rounding to a common
+denominator $10^{70}$ turns subsequent comparisons into integer
+arithmetic. The exact series intervals and rounded intervals are both
+stored in the output.
+
+These enclosures certify that both values are positive and their sum
+is below one. For every sign-normalized pair $(h_1,h_2)$ the unique
+nearest integer to $-h_1J_0(1)-h_2J_0(2)$ therefore lies in the box of
+height $\max(|h_1|,|h_2|)$. A strict half-integer interval test verifies
+each nearest choice. Every other $h_0$ gives $|\Lambda|>1/2$. At height
+at least two its squared scaled value is greater than eight, while the
+recorded scaled minimum is below one. All thirteen height-one sign
+classes are checked separately.
+
+At $B=1000$ there are $2,002,000$ certified nearest-integer decisions,
+zero ambiguities, and $2,002,009$ distinct evaluated candidates. This
+reduction covers all $8,012,006,000$ nonzero triples in the full cube.
+The streaming minimum tracker compares the best upper endpoint with
+the two smallest lower endpoints, proving strict separation from every
+other candidate and uniqueness up to sign.
+
+The comparison objective is $|\Lambda|^2H^5$, so floating-point square
+roots never decide a result. Exact integer square roots also produce
+rational endpoints for the unsquared scaled value. Inside
+`scaled_minimum`, `minimum_interval` is explicitly marked
+`interval_is_squared_scaled_value: true`; the unsquared interval is
+`witness.scaled_value_interval`. Decimal strings are presentation
+approximations, while the rational fields carry the certificate.
+
+### Independent verification and theorem applicability
+
+The default independent check enumerates all $9,260$ nonzero triples
+through height ten, using direct factorial and power summation through
+index 80. It uses neither sign symmetry nor nearest-integer reduction.
+Its tighter enclosures recover both different minimizing sign classes,
+their values, and their uniqueness.
+
+The [written Bessel proof](../paper/sections/bessel-example.tex) supplies
+the rank-five system, simultaneous bounds $C=D=2$, functional
+independence by coefficient comparison, and Beukers specialization at
+one. Thus the main theorem applies with exponent $2+\varepsilon$.
+These mathematical prerequisites are independently established; the
+finite scan does not assume independence and certifies its finite box
+directly.
+
+The output records `all_height_constant_computed: false` and
+`general_effectivity_algorithm_implemented: false`. The rational
+constant above is certified only for $H\le1000$. Near-optimal measures
+for these particular Bessel values already fall under Zudilin's 1996
+Theorem III, as documented in the manuscript and the
+[Bessel audit](../notes/bessel-example-audit.md).

@@ -58,7 +58,8 @@ slope--fiber inequality allows nonzero obstruction rank in the multiplicity
 estimate. Every subsequent threshold is effective, including the initial
 height range. The argument uses the established inputs listed below; it
 does not implement their general-purpose algorithms or claim a complexity
-bound. Worked exponential and polyexponential families are included.
+bound. Worked exponential and polyexponential families, and a certified
+finite test of selected Bessel values, are included.
 Parameter accounting distinguishes a uniform algorithm from a quantitative
 rate in a moving family, and explicit gamma--zeta tails record the
 additional estimate needed for a limiting application.
@@ -314,12 +315,13 @@ does not assert an arithmetic membership test, a practical running time,
 an effective exponent-zero-slack bound, or the same exponent for
 arbitrary algebraic coefficient fields. It establishes a terminating
 algorithm in principle; the repository's numerical programs implement
-only the stated exponential examples, not the full general algorithm.
+only the stated example certificates, not the full general algorithm.
 
 \input{sections/parameters}
 \input{sections/examples}
+\input{sections/bessel-example}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{CFR}
 G. V. Chudnovsky, S. Fischler, and T. Rivoal,
 \emph{A sharp measure of linear independence for values of $E$-functions
@@ -359,5 +361,25 @@ National Institute of Standards and Technology,
 \emph{Digital Library of Mathematical Functions},
 \S5.7, Eq.~5.7.3,
 \href{https://dlmf.nist.gov/5.7.E3}{dlmf.nist.gov/5.7.E3}.
+
+\bibitem{Beukers}
+F. Beukers,
+\emph{A refined version of the Siegel--Shidlovskii theorem},
+Ann. of Math. \textbf{163} (2006), 369--379,
+\href{https://doi.org/10.4007/annals.2006.163.369}
+{doi:10.4007/annals.2006.163.369}.
+
+\bibitem{DLMFbessel}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions},
+\S10.2, Eqs.~10.2.1--2,
+\href{https://dlmf.nist.gov/10.2}{dlmf.nist.gov/10.2}.
+
+\bibitem{Zudilin1996}
+V. V. Zudilin,
+\emph{Lower bounds for polynomials in the values of certain entire functions},
+Sb. Math. \textbf{187} (1996), 1791--1818,
+\href{https://www.math.ru.nl/~wzudilin/PS/polynom\$.pdf}
+{Author's copy}.
 \end{thebibliography}
 \end{document}

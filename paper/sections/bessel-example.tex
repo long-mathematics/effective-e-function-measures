@@ -1,0 +1,182 @@
+\subsection{Selected Bessel values}
+\label{sec:bessel-example}
+
+Consider the non-elementary selected tuple
+\[
+ \theta_{\rm Bes}=(1,J_0(1),J_0(2)),
+ \qquad
+ \Lambda_{\rm Bes}(h)=h_0+h_1J_0(1)+h_2J_0(2).
+\]
+Its differential closure has rank five. We give certified arithmetic
+input, an elementary proof of functional linear independence, and a
+separate exact finite-height test.
+
+\begin{proposition}[Certified Bessel input and selected-value measure]
+\label{prop:bessel-input}
+Put $u(z)=J_0(z)$, $v(z)=J_0(2z)$, and
+$f=(1,u,u',v,v')^{\mathsf t}$. These five functions have simultaneous
+strict rational $E$-bounds $C=D=2$, are linearly independent over
+$\C(z)$, and satisfy
+\begin{equation}\label{eq:bessel-system}
+ zf'=
+ \begin{pmatrix}
+ 0&0&0&0&0\\
+ 0&0&z&0&0\\
+ 0&-z&-1&0&0\\
+ 0&0&0&0&z\\
+ 0&0&0&-4z&-1
+ \end{pmatrix}f.
+\end{equation}
+Consequently their values at $1$ are linearly independent over
+$\Qbar$, and the differential closure of $1,u,v$ has exact rank five.
+For every rational $\varepsilon>0$, Theorem~\ref{thm:main} supplies an
+algorithm returning a positive rational $c_{\rm Bes}(\varepsilon)$ with
+\[
+ |\Lambda_{\rm Bes}(h)|
+ \ge c_{\rm Bes}(\varepsilon)H^{-2-\varepsilon},
+ \qquad
+ H=\max_i|h_i|,\quad h\in\Z^3\setminus\{0\}.
+\]
+No numerical output of this all-height algorithm is computed in this
+subsection.
+\end{proposition}
+\begin{proof}
+The defining series and differential equation are
+\cite[\S10.2, Eqs.~10.2.1--2]{DLMFbessel}
+\[
+ J_0(z)=\sum_{m\ge0}\frac{(-1)^mz^{2m}}{4^m(m!)^2},
+ \qquad
+ J_0''(z)+z^{-1}J_0'(z)+J_0(z)=0.
+\]
+They prove \eqref{eq:bessel-system}. If
+$u(z)=\sum_{n\ge0}a_nz^n/n!$, then
+\[
+ a_{2m}=(-1)^m4^{-m}\binom{2m}{m},
+ \qquad a_{2m+1}=0.
+\]
+Thus $|a_n|\le1$ and the denominator of $a_n$ divides $2^n$.
+The divided-power coefficient sequences of $f$ are
+\[
+ \mathbf1_{\{n=0\}},\quad a_n,\quad a_{n+1},
+ \quad 2^na_n,\quad 2^{n+1}a_{n+1}.
+\]
+The last two sequences are integral. Through every index $N$, the
+single integer $2^{N+1}$ clears all five sequences simultaneously, and
+each coefficient of index $n$ has modulus at most $2^{n+1}$. This
+proves the claimed certificate. The series, or their coefficient
+recurrences with $u(0)=v(0)=1$ and $u'(0)=v'(0)=0$, specify the
+functions exactly.
+
+For functional independence it is convenient to use
+$\vartheta=z\,d/dz$. Write $f_a(z)=J_0(az)$ for $a=1,2$ and
+$(n)_{\underline{k}}=n(n-1)\cdots(n-k+1)$, with
+$(n)_{\underline0}=1$. For $n\ge k$, dividing the coefficient of
+$z^{2n}$ in $z^{2k}f_a$ by
+$(-1)^na^{2n}/(4^n(n!)^2)$ gives the polynomial
+\[
+ p_{a,k}(n)=(-4/a^2)^k(n)_{\underline{k}}^2.
+\]
+For $z^{2k}\vartheta f_a$, it gives
+$2(n-k)p_{a,k}(n)$. The respective degrees $2k$ and $2k+1$
+are all distinct, with nonzero leading coefficients.
+
+Suppose there is a rational-function relation among
+$1,f_1,\vartheta f_1,f_2,\vartheta f_2$, and clear its denominators.
+Split its polynomial coefficients into even and odd parts. In either
+parity, beyond the degree of the coefficient of $1$, coefficient
+comparison has the form
+\[
+ A(n)+4^nB(n)=0
+ \qquad\hbox{for all sufficiently large integers }n,
+\]
+where $A,B\in\C[n]$ arise from the scale-one and scale-two blocks.
+An exponential cannot equal a nonzero rational function of $n$ for
+all large $n$, so $A=B=0$. Within either block, the distinct degrees
+just displayed force all its polynomial coefficients to vanish.
+The same calculation for the odd part uses coefficients of
+$z^{2n+1}$ in $z^{2k+1}f_a$ and
+$z^{2k+1}\vartheta f_a$. Finally the coefficient of $1$ is zero.
+This proves independence. Replacing $\vartheta f_a$ by $f_a'$ is an
+invertible change over $\C(z)$.
+
+Writing \eqref{eq:bessel-system} as $f'=(S(z)/z)f$, the common
+denominator of $S(z)/z$ is $z$, so $1$ is an ordinary nonzero
+algebraic point. Beukers's linear specialization theorem
+\cite[Corollary~1.4]{Beukers} proves independence of the five values
+over $\Qbar$. The selected differential closure contains all five
+functions and is contained in their span, proving its exact rank.
+The last assertion is now Theorem~\ref{thm:main} applied to $u,v$.
+\end{proof}
+
+\begin{remark}[What this example tests]
+The selected tuple has three coordinates in a rank-five differential
+system. Applying the measure to all five values would give exponent
+$4+\varepsilon$; the selected-value theorem gives $2+\varepsilon$.
+This is a test of the selected dimension in a classical special-function
+system. Near-optimal measures for these particular Bessel values also
+follow from Zudilin's earlier theorem
+\cite[Theorem~III]{Zudilin1996}, with one order parameter $\lambda=0$,
+arguments $1,2$, and polynomial degree one. No new Bessel independence
+or first sharp-measure claim is intended.
+\end{remark}
+
+\paragraph{Exact finite-height certificate.}
+For a positive integer $B$, put
+\[
+ c_B=\min_{0<H(h)\le B}|\Lambda_{\rm Bes}(h)|H(h)^{5/2}.
+\]
+The program \texttt{bessel\_selected\_values.py} certifies
+\[
+ c_{10}=c_{100}=c_{1000}
+ =1-J_0(1)-J_0(2)
+ \approx0.0109115343007977804984550192474.
+\]
+In each box the scaled minimizer is uniquely $\pm(-1,1,1)$. In
+particular, the following rational bound is certified for the full
+stated range:
+\begin{equation}\label{eq:bessel-finite-bound}
+ |\Lambda_{\rm Bes}(h)|
+ >\frac{10911}{10^6}H^{-5/2}
+ \qquad(1\le H\le1000).
+\end{equation}
+The absolute minima, without the height factor, have different witnesses:
+\[
+\begin{array}{c|c|c}
+B&\text{minimizer up to sign}&\min|\Lambda_{\rm Bes}|\\ \hline
+10&(5,-8,5)&0.00212759675755407\ldots\\
+100&(-60,67,39)&0.0000146141080499988\ldots\\
+1000&(366,-684,703)&0.000000130639553448828\ldots
+\end{array}
+\]
+The displayed decimals summarize exact rational intervals in the JSON
+certificate.
+
+For $x=1,2$, consecutive partial sums of
+$\sum_{k\ge0}(-1)^k(x^2/4)^k/(k!)^2$ enclose $J_0(x)$:
+the consecutive term ratio in absolute value is
+$x^2/[4(k+1)^2]$, and the terms decrease to zero. The recorded run
+uses last included indices $31$ and $38$, respectively, and rounds
+outward to denominator $10^{70}$. These rational intervals certify
+$J_0(1),J_0(2)>0$ and $J_0(1)+J_0(2)<1$.
+
+Choose the sign so that $h_2>0$, or $h_2=0<h_1$, with pure integer
+forms handled separately. For each pair $(h_1,h_2)$ the code certifies
+the nearest integer $h_0$ by strict half-integer comparisons.
+Positivity and the bound on the sum ensure
+$|h_0|\le\max(|h_1|,|h_2|)$.
+Every omitted non-nearest integer gives $|\Lambda_{\rm Bes}|>1/2$;
+at height at least two its squared scaled value is greater than $8$.
+All thirteen height-one sign classes are checked separately.
+Thus $2002000$ nearest-integer decisions, with no ambiguities,
+and $2002009$ distinct evaluated candidates cover all
+$8012006000$ nonzero triples in the height-$1000$ box.
+
+All comparisons use integers or fractions, with squared objective
+$|\Lambda_{\rm Bes}|^2H^5$; exact integer square roots also supply
+rational enclosures of the unsquared scaled value. Strict interval
+separation proves the stated uniqueness. An independent check uses
+direct factorial summation and enumerates all $9260$ nonzero triples
+of height at most ten, recovering both different minimizing sign
+classes and their uniqueness. Neither this finite scan nor
+\eqref{eq:bessel-finite-bound} asserts the same numerical constant
+beyond height $1000$.

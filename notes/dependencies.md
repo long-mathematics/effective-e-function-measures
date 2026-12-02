@@ -107,3 +107,12 @@ The remaining algebraic operations are rational polynomial/module normal forms, 
 ## Gamma expansion used only in the application section
 
 NIST, *Digital Library of Mathematical Functions*, [Equation 5.7.3](https://dlmf.nist.gov/5.7.E3), supplies the Taylor expansion of log Gamma. The parameter section combines it with its own exact incomplete-gamma identity and elementary tail estimates. This application input is not needed for the general effectivity theorem. The section proves the rational polynomial normalizations and their error bounds; it does not infer limiting-value independence from the gamma expansion.
+
+## Bessel example and classical comparison
+
+These sources concern only the selected Bessel example; they add no new
+dependency to the general effectiveness theorem.
+
+- NIST, *Digital Library of Mathematical Functions*, [Section 10.2](https://dlmf.nist.gov/10.2), equations 10.2.1 and 10.2.2: the Bessel equation and defining power series. The simultaneous bounds `C=D=2` and the five-function independence proof are derived directly from these formulas in the manuscript.
+- F. Beukers, [*A refined version of the Siegel–Shidlovskii theorem*](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p08.pdf), Annals of Mathematics 163 (2006), 369–379: Corollary 1.4, printed page 371, transfers linear independence of a full E-function system to its values at a nonzero algebraic ordinary point. For the displayed Bessel system the common denominator is `z`, so evaluation at one is allowed.
+- V. V. Zudilin, [*Lower bounds for polynomials in the values of certain entire functions*](https://www.math.ru.nl/~wzudilin/PS/polynom$.pdf), Sbornik: Mathematics 187 (1996), 1791–1818: Theorem III, printed pages 1796–1797, already gives near-optimal measures for the pair `J_0(1),J_0(2)`. Specialize its Bessel order parameter to zero, use arguments one and two, and take polynomial degree one. The example is a classical benchmark, not a new Bessel independence or first sharp-measure result. We have not extracted numerical values of its constants `C,gamma`.
