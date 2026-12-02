@@ -52,7 +52,7 @@ The algebraic algorithms work over the algebraic numbers and use finite construc
 
 The effectivity section gives the following replacements for existential constants:
 
-- **Multiplicity constant c1:** the computed ambient system and FRapprox, Theorem A plus Remark 1. It is independent of the chosen auxiliary polynomial and its generated submodule.
+- **Multiplicity constant c1:** the computed ambient system and FRapprox, Theorem A plus Remark 1, now isolated as the numbered lemma `lem:effective-multiplicity-input`. Its computability is expressly part of the cited result. It is independent of the chosen auxiliary polynomial and its generated submodule. The repository invokes this external terminating routine; it does not implement it or give a separately extracted closed formula.
 - **Reduction minor:** exact E-value relations determine a nonzero minor at one; all its Taylor coefficients and arithmetic bounds are computable.
 - **Order loss c2:** a cyclic scalar regular-singular equation and its indicial polynomial bound all adjoint orders at zero. The order of the reduction minor is found by a terminating Taylor search.
 - **Nonvanishing radius:** certified approximation gives a positive rational lower bound at one; an explicit derivative majorant gives a rational disk on which the same minor stays away from zero.
@@ -63,6 +63,13 @@ The effectivity section gives the following replacements for existential constan
 - **Final constant:** a rational determinant bound covers both the growing-parameter case and the boundary case M = M*. There are no unexamined small heights.
 
 The qualitative proof of the slope–target-fiber estimate uses an auxiliary locally chosen minimal-rank module. Its existence is sufficient for that structural inequality: none of its bases or constants is passed into the numerical algorithm. This is not an ineffective constant hidden in the output.
+
+The computation list in the proposition on effective constants explicitly
+includes the cited multiplicity routine alongside finite algebra and
+certified approximation. A further source-chain check is recorded in
+[the review resolution](review-resolution-2026-12-02.md). The theorem
+does not add a supplied-multiplicity-constant hypothesis: that constant
+is computed from the rational differential matrix by the cited result.
 
 ## What must not be claimed
 

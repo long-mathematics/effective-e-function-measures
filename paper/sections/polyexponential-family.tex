@@ -4,7 +4,7 @@
 For integers $s\geq1$ define
 \[
  \mathcal E_s(z)=\sum_{n\geq1}\frac{z^n}{n!\,n^s},
- \qquad \mathcal E_0(z)=e^z-1.
+ \qquad \mathcal E_0(z)=\euler^z-1.
 \]
 These definitions fix the normalization; in particular $\mathcal E_s(0)=0$.
 Termwise differentiation of the absolutely convergent series gives
@@ -25,7 +25,7 @@ Write $T=a/b$ in lowest terms, with $b>0$, and set
 \]
 The seven functions
 \[
- 1,\ e^{-Tz},\ \mathcal E_1(-Tz),\ldots,\mathcal E_5(-Tz)
+ 1,\ \euler^{-Tz},\ \mathcal E_1(-Tz),\ldots,\mathcal E_5(-Tz)
 \]
 simultaneously have the certified coefficient bound $C_T$ and
 common-denominator bound $D_T$ of Definition~\ref{def:certified-input}.
@@ -60,7 +60,7 @@ Replacing $5$ by $s$ proves the last assertion.
 
 The exact rational system is especially small.  Put
 \[
-Y_T=(1,e^{-Tz},\mathcal E_1(-Tz),\ldots,\mathcal E_5(-Tz))^{\mathsf t}.
+Y_T=(1,\euler^{-Tz},\mathcal E_1(-Tz),\ldots,\mathcal E_5(-Tz))^{\mathsf t}.
 \]
 Then
 \begin{equation}\label{eq:polyexp-seven-system}
@@ -88,14 +88,14 @@ bound $1024$, and polynomial-matrix height $T$.
 For every $T\ne0$, the seven functions in
 \eqref{eq:polyexp-seven-system} are linearly independent over $\C(z)$.
 For every nonzero algebraic $T$, the seven values
-$1,e^{-T},\mathcal E_1(-T),\ldots,\mathcal E_5(-T)$ are linearly independent over $\Qbar$.
+$1,\euler^{-T},\mathcal E_1(-T),\ldots,\mathcal E_5(-T)$ are linearly independent over $\Qbar$.
 In particular, $\theta(T)$ is independent over both $\Q$ and $\Qbar$.
 \end{lemma}
 
 \begin{proof}
 It suffices first to consider the unscaled functions.  Suppose
 \[
- P_0(z)+P_e(z)e^z+\sum_{s=1}^5P_s(z)\mathcal E_s(z)=0,
+ P_0(z)+P_e(z)\euler^z+\sum_{s=1}^5P_s(z)\mathcal E_s(z)=0,
  \qquad P_0,P_e,P_s\in\C[z].
 \]
 Write $P_s=\sum_k p_{s,k}z^k$, and similarly for $P_e$.
@@ -134,7 +134,7 @@ $D\leq\lceil7200/\delta^2\rceil$, independently of $T$.
 
 The differential closure of the selected three functions has rank
 exactly $7$.  Indeed, repeated application of $z\partial_z$ to
-$\mathcal E_5(-Tz)$ produces $\mathcal E_4(-Tz),\ldots,\mathcal E_1(-Tz)$ and $e^{-Tz}-1$.
+$\mathcal E_5(-Tz)$ produces $\mathcal E_4(-Tz),\ldots,\mathcal E_1(-Tz)$ and $\euler^{-Tz}-1$.
 Together with $1$ these give every function in the independent packet.
 This makes the family a selected-value test with a larger differential
 closure, for every nonzero rational parameter.

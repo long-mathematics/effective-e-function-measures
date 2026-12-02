@@ -6,9 +6,9 @@ Their finite searches verify exactly the stated finite ranges. They are
 not implementations of the general algebraic selection algorithm.
 
 \subsection{A closed three-function system}
-For $(1,e,e^2)$ an elementary Hermite integral construction gives
+For $(1,\euler,\euler^2)$ an elementary Hermite integral construction gives
 \begin{equation}\label{eq:closed-example}
- |h_0+h_1e+h_2e^2|
+ |h_0+h_1\euler+h_2\euler^2|
  \ge\frac{1}{16019107872768}H^{-3}
  \quad(h\in\Z^3\setminus\{0\}).
 \end{equation}
@@ -18,18 +18,18 @@ $p_{m,j}(t)=t^j\Omega(t)^m/m!$, $j=0,1,2$. The integers
 $Q_{m,j}(a)=\sum_{r\ge0}p_{m,j}^{(r)}(a)$, $a=0,1,2$, form a nonsingular
 matrix. Indeed,
 \[
- e^{-a}Q_{m,j}(a)=\int_a^\infty e^{-t}p_{m,j}(t)\,dt.
+ \euler^{-a}Q_{m,j}(a)=\int_a^\infty \euler^{-t}p_{m,j}(t)\,dt.
 \]
 Consecutive column differences reduce its determinant to a triple
 integral on $(0,1)\times(1,2)\times(2,\infty)$ whose integrand is a
 nonzero constant-sign factor times the Vandermonde determinant. Also
 \[
- |e^aQ_{m,j}(0)-Q_{m,j}(a)|\le\frac{64}{2^m m!},\quad a=1,2,
+ |\euler^aQ_{m,j}(0)-Q_{m,j}(a)|\le\frac{64}{2^m m!},\quad a=1,2,
  \qquad |Q_{m,j}(0)|\le\frac{8(3m+2)!}{m!}.
 \]
 Choose the least $m\ge1$ with $2^m m!\ge256H$; then $m\ge4$. A nonzero
 integer row pairing gives
-$|h_0+h_1e+h_2e^2|\ge m!/[16(3m+2)!]$.
+$|h_0+h_1\euler+h_2\euler^2|\ge m!/[16(3m+2)!]$.
 The resulting coefficient of $H^{-3}$ is bounded below by the minimum,
 over $m\ge4$, of
 \[
@@ -43,8 +43,8 @@ checks its exact arithmetic. This example is a closed differential system;
 it alone does not test the selected-value improvement.
 
 \subsection{A genuine selected tuple}
-Let $a=e+e^2$, $b=e^3$, and
-$\Lambda(h)=h_0+h_1a+h_2b$. The functions $1,e^z+e^{2z},e^{3z}$ have
+Let $a=\euler+\euler^2$, $b=\euler^3$, and
+$\Lambda(h)=h_0+h_1a+h_2b$. The functions $1,\euler^z+\euler^{2z},\euler^{3z}$ have
 differential closure of rank $4$, whereas their three values are rationally
 independent. The following bound is therefore below the full-system
 dimension-minus-one exponent.
@@ -61,7 +61,7 @@ Use seventeen polynomials $A_j,C_j$ ($1\le j\le6$) and $B_j$
 ($1\le j\le5$), of degree less than $M$, in the factorial normalization
 $p(z)=\sum_{\nu<M}\pi_\nu z^\nu/\nu!$. Set $B_0=B_6=0$ and
 \[
- R_j=A_j+e^zB_j+e^{2z}B_{j-1}+e^{3z}C_j.
+ R_j=A_j+\euler^zB_j+\euler^{2z}B_{j-1}+\euler^{3z}C_j.
 \]
 Take $K=\lfloor8497M/3000\rfloor$. The $6K$ equations
 $R_j^{(\ell)}(0)=0$ for $\ell<K$ have integer coefficients bounded by
@@ -72,8 +72,8 @@ $2(17M)2^{6M}+1\le2^{12M}$; pigeonholing the box
 $\{0,\ldots,B\}^{17M}$ gives two equal images.
 
 Let $q$ be the dimension of the span of
-$A_je^{-jz}, B_je^{-(j-1)z}, C_je^{-(j-3)z}$, and $s$ that of
-$e^{-jz}R_j$. At weight $w$, the output directions are the available
+$A_j\euler^{-jz}, B_j\euler^{-(j-1)z}, C_j\euler^{-(j-3)z}$, and $s$ that of
+$\euler^{-jz}R_j$. At weight $w$, the output directions are the available
 members of $\{u_w,u_{w+1}+u_{w+2},u_{w+3}\}$. Distinct exponential
 weights are independent over $\C(z)$, and the displayed directions at
 each weight are independent. Therefore $q$ is the sum of the dimensions
@@ -85,7 +85,7 @@ $\alpha u_{j-2}+u_{j-1}+u_j$, contradicting minimality after subtraction.
 A missing boundary column already prevents equality. Hence $q\le3s-1$.
 If $q<17$ and $s\le6$, this implies $q/s\le14/5$.
 
-The Wronskian of $q$ independent component functions is $e^{cz}D(z)$,
+The Wronskian of $q$ independent component functions is $\euler^{cz}D(z)$,
 where $D\ne0$ and $\deg D\le q(M-1)$. Replacing a basis by one whose
 first $s$ members are independent normalized remainders gives
 $\ord_0D\ge s(K-q+1)$. For $M\ge222000$ the resulting inequality
@@ -100,11 +100,11 @@ order
 
 Define
 \[
- \beta_0=\sum_{j=1}^6A_je^{j(1-z)},\quad
- \beta_1=\sum_{j=1}^5B_je^{(j-1)(1-z)},\quad
- \beta_2=\sum_{j=1}^6C_je^{(j-3)(1-z)}.
+ \beta_0=\sum_{j=1}^6A_j\euler^{j(1-z)},\quad
+ \beta_1=\sum_{j=1}^5B_j\euler^{(j-1)(1-z)},\quad
+ \beta_2=\sum_{j=1}^6C_j\euler^{(j-3)(1-z)}.
 \]
-Then $F=\sum_j e^{j(1-z)}R_j=\beta_0+a\beta_1+b\beta_2$.
+Then $F=\sum_j \euler^{j(1-z)}R_j=\beta_0+a\beta_1+b\beta_2$.
 With $d_M=(M-1)!$, the rows
 $b_k=d_M(\beta_0^{(k)}(1),\beta_1^{(k)}(1),\beta_2^{(k)}(1))$
 are integral and span $\Q^3$ for $0\le k\le T$.
@@ -113,13 +113,13 @@ $|w|\le6$. Consequently
 \[
  \|b_k\|_\infty\le18Bd_M7^k.
 \]
-The normalized Taylor coefficients of $e^{-jz}R_j$ are bounded by
+The normalized Taylor coefficients of $\euler^{-jz}R_j$ are bounded by
 $4B7^\ell$ and vanish for $\ell<K$. If $L=K-k\ge13$, the factorial
-tail is bounded by $8B7^K/L!$. Since $8\sum_{j=1}^6 e^j<2^{16}$,
+tail is bounded by $8B7^K/L!$. Since $8\sum_{j=1}^6 \euler^j<2^{16}$,
 \[
  |b_k\cdot(1,a,b)|\le2^{16}B7^K\frac{d_M}{(K-k)!}.
 \]
-For $M\ge222000$, $K-T\ge113M/40>eM$. Thus
+For $M\ge222000$, $K-T\ge113M/40>\euler M$. Thus
 \[
  \|b_k\|_\infty\le2^{40008M}M^M,\qquad
  |b_k\cdot(1,a,b)|\le2^{40025M}M^{-73M/40}.
@@ -163,7 +163,7 @@ $|\Lambda(h)|H^{5/2}>73/100$ for $1\le H\le1000$. Its unique scaled
 minimizer up to sign is $(0,-2,1)$, with value approximately
 $0.7305201139495450804$. It uses the rational enclosure
 \[
- \sum_{k=0}^{35}\frac1{k!}<e<
+ \sum_{k=0}^{35}\frac1{k!}<\euler<
  \sum_{k=0}^{35}\frac1{k!}+\frac1{35\cdot35!},
 \]
 and integer comparisons of $|\Lambda|^2H^5$.

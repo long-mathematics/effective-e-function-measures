@@ -7,17 +7,20 @@ module of maximal slope.  Its existence alone does not assert that it can be
 computed; the bounded parameterization and the algorithm are separate
 questions.  The purpose of the arguments below is to show that this canonical
 choice supports the same quantitative construction, even when an auxiliary
-vector has a nontrivial space of zero remainders.
+vector has a nontrivial space of zero remainders.  The largest-rank
+tie-break is used for uniqueness, descent, and computation; the rank
+argument itself requires only maximal slope among a module's own
+nonzero submodules.
 
 Fix $n\geq1$ and the concrete datum of degree $D$ of \cite[\S4]{CFR}.  Thus
 $\mathcal W$ is a finite free $\mathbb Q[z]$-module, $\mathcal T$ is its
-saturated orbit-annihilator submodule, and $\delta$ satisfies
+saturated orbit-annihilator submodule, and $\deltaop$ satisfies
 \[
- \delta(pa)=z^{i_0}p'a+p\delta(a),\qquad i_0\in\mathbb Z_{\geq0}.
+ \deltaop(pa)=z^{i_0}p'a+p\deltaop(a),\qquad i_0\in\mathbb Z_{\geq0}.
 \]
-Both $\mathcal W$ and $\mathcal T$ are $\delta$-stable.  Put
+Both $\mathcal W$ and $\mathcal T$ are $\deltaop$-stable.  Put
 $\mathcal M=\mathcal W/\mathcal T$.  The induced connection is ordinary at
-$z=1$.  A module $N$ in this section is a saturated $\delta$-stable
+$z=1$.  A module $N$ in this section is a saturated $\deltaop$-stable
 $\mathbb Q[z]$-submodule with
 $\mathcal T\subseteq N\subseteq\mathcal W$; the zero object is
 $N=\mathcal T$.  When a field extension is specified, the same convention is
@@ -103,7 +106,7 @@ the appropriate ambient fibres.  This proves the assertions about sums
 and intersections.
 
 Apply this to the localization of $\mathcal M$ at $1$, with
-$\nabla=z^{-i_0}\delta$.  Global saturation can change a polynomial sum,
+$\nabla=z^{-i_0}\deltaop$.  Global saturation can change a polynomial sum,
 but the preceding argument shows that it does not change its localization
 at $1$.  Formula \eqref{eq:rank-modular} is the dimension formula over
 $K(z)$.  If $L$ denotes the fixed map to $\mathcal F_1^*$, then
@@ -115,6 +118,79 @@ The ordinary dimension formula for the two image spaces proves
 \eqref{eq:remainder-rank-submodular}.
 \end{proof}
 
+\begin{lemma}[Pairings and the ordinary fibre]
+\label{lem:fibre-pairings}
+Let $K=\mathbb Q$ or $\overline{\mathbb Q}$, and put
+$\mathcal W_K=\mathcal W\otimes_{\mathbb Q}K$,
+$\mathcal T_K=\mathcal T\otimes_{\mathbb Q}K$, and
+$\mathcal M_K=\mathcal W_K/\mathcal T_K$.  Let $\mathcal R$ be
+the complex span, restricted to $\mathcal W_K$, of the basic pairings
+\[
+ R_{\kappa,\rho}(a)(z)=a_\kappa(z;\rho\phi(z)).
+\]
+Here $0\leq\kappa\leq n$ and $\rho$ ranges over all complex initial
+rows in the graded construction.  They take values in the holomorphic functions on
+$\mathbb D=\{z:|z-1|<1\}$ and satisfy
+\begin{equation}
+ Y(pa)=pY(a),\qquad
+ Y(\deltaop a)=z^{i_0}\bigl(Y(a)\bigr)'
+ \quad(p\in K[z],\ a\in\mathcal W_K).
+ \label{eq:pairing-differential-compatibility}
+\end{equation}
+Their initial-value map is an isomorphism
+\[
+ \operatorname{ev}_1:\mathcal R
+ \xrightarrow{\ \sim\ }
+       (\mathcal W_{K,1}\otimes_K\mathbb C)^*.
+\]
+For a $\deltaop$-stable submodule $L\subseteq\mathcal W_K$, let
+$\operatorname{fib}_1(L)$ be its image in $\mathcal W_{K,1}$, and set
+\[
+ \mathcal R(L)=\{Y\in\mathcal R:Y(a)\equiv0\text{ for every }a\in L\}.
+\]
+Then a pairing vanishes identically on $L$ if and only if its initial
+functional vanishes on $\operatorname{fib}_1(L)$, and
+\begin{equation}
+ \operatorname{ev}_1\mathcal R(L)
+       =\bigl(\operatorname{fib}_1(L)\otimes_K\mathbb C\bigr)^\perp.
+ \label{eq:pairing-annihilator-fibre}
+\end{equation}
+In particular, initial values identify $\mathcal R(\mathcal T_K)$ with
+$(\mathcal M_{K,1}\otimes_K\mathbb C)^*$.  Under this identification,
+for $\mathcal T_K\subseteq N\subseteq\mathcal W_K$ stable and saturated,
+the subspace $\mathcal R(N)$ is exactly $N_1^\perp$.
+\end{lemma}
+
+\begin{proof}
+The chain rule and $\phi'=-\phi z^{-i_0}S_0$ give
+\eqref{eq:pairing-differential-compatibility} for each basic pairing,
+and hence for its complex linear span.  At $1$, these pairings are
+ordinary polynomial evaluations, since $\phi(1)=I$.  Such evaluations
+separate every homogeneous polynomial in every component: a polynomial
+vanishing at all complex points is zero.  Their initial functionals
+therefore span the full finite-dimensional fibre dual.
+
+Every submodule $L$ is finite free over $K[z]$.  Choose a basis
+$a_1,\ldots,a_q$ and write
+$\deltaop a_i=\sum_j D_{ij}(z)a_j$ with $D_{ij}\in K[z]$.
+For $Y\in\mathcal R$, the column $y=(Y(a_i))_i$ satisfies
+\[
+ y'=z^{-i_0}D(z)y.
+\]
+This system is ordinary at $1$ and holomorphic on $\mathbb D$.
+If the initial functional of $Y$ vanishes on
+$\operatorname{fib}_1(L)$, then $y(1)=0$, so uniqueness gives
+$y\equiv0$ on $\mathbb D$.  The converse is immediate.
+Applying this also with $L=\mathcal W_K$ proves injectivity of the
+initial-value map, whose surjectivity was just established.  For any
+functional annihilating $\operatorname{fib}_1(L)$, its unique pairing
+thus lies in $\mathcal R(L)$, proving
+\eqref{eq:pairing-annihilator-fibre}.  The quotient assertions follow
+by taking $L=\mathcal T_K$ and then restricting the full quotient dual
+to $N_1$.  Saturation ensures the indicated fibres embed in their
+ambient fibres.
+\end{proof}
+
 \begin{lemma}[The admissible class]
 \label{lem:admissible-stable}
 In the concrete CFR datum, the nonzero saturated differential submodules
@@ -124,19 +200,11 @@ the coefficient field to $\overline{\mathbb Q}$.
 \end{lemma}
 
 \begin{proof}
-The basic polynomial-evaluation pairings span the full dual of the fibre
-$\mathcal W_1\otimes\mathbb C$: a polynomial in the initial coordinates
-which vanishes at every complex point has all its coefficients zero.
-This is the monomial-separation argument of
-\cite[Lemma 4.2(a)]{CFR}.  Every functional on $\mathcal M_1$ can therefore
-be represented by a pairing whose initial functional annihilates
-$\mathcal T_1$.  The fibre lemma, proved by uniqueness for the induced
-linear differential system with zero initial value, shows that this
-pairing annihilates $\mathcal T$ identically.
-
-Let $N$ be saturated and differential.  Take all these pairings whose
-initial functionals annihilate $N_1$.  The same fibre lemma shows that
-they annihilate $N$ identically.  Their common annihilator $N'$ in
+Let $N$ be saturated and differential.
+By Lemma~\ref{lem:fibre-pairings}, every functional on
+$\mathcal M_1\otimes\mathbb C$ is represented by a pairing in
+$\mathcal R(\mathcal T)$, and the pairings in $\mathcal R(N)$ have
+initial functionals exactly $N_1^\perp$.  Their common annihilator $N'$ in
 $\mathcal W$ is saturated and differential, contains $N$, and has fibre
 contained in $N_1$, because all functionals in the annihilator of $N_1$
 have been used.  Saturation makes the fibres of $N/\mathcal T$ and
@@ -146,7 +214,10 @@ equal, and saturation gives $N'=N$.
 
 Conversely, a common annihilator of pairings is stable by differentiation
 and saturated: a nonzero polynomial cannot annihilate a nonzero analytic
-remainder.  This is the argument of \cite[Lemma 3.3]{CFR}.  The proof uses
+remainder.  Stability uses
+\eqref{eq:pairing-differential-compatibility}.  This is the argument of
+\cite[Lemma 3.3]{CFR}, with the complete-fibre property of
+\cite[Lemma 4.2(a)]{CFR}.  The proof uses
 only characteristic zero and the complete complex fibre dual, so it also
 works over $\overline{\mathbb Q}$.
 \end{proof}
@@ -181,6 +252,20 @@ larger rank.  Saturation then makes that sum equal to $N_+$.  Thus $N_+$
 contains every maximal-slope module, proving both assertions.
 \end{proof}
 
+\begin{remark}[The role of the canonical choice]
+\label{rem:canonical-choice-role}
+The largest-rank tie-break supplies a unique module, which is what the
+descent proof and bounded-chart computation use.  Propositions
+\ref{prop:maximal-slope-rank} and \ref{prop:effective-forms-interface}
+need only a rational module $N$ satisfying
+$r(A)/e(A)\leq r(N)/e(N)$ for its own nonzero admissible submodules
+$A\subseteq N$.  They do not require that $N$ have largest rank, or
+even that it maximize slope among modules not contained in $N$.
+The sum argument resembles the maximal-slope step in a
+Harder--Narasimhan construction; no full filtration or corresponding
+filtration theorem is asserted here.
+\end{remark}
+
 \begin{corollary}[Descent of the canonical module]
 \label{cor:canonical-descent}
 For the rational CFR datum, maximal slope may first be optimized over
@@ -201,16 +286,19 @@ disjoint from $\overline{\mathbb Q}$ over $\mathbb Q$.
 
 First the good-datum condition persists after this extension of scalars.
 Indeed, suppose $Y_c(a)\equiv0$ for an algebraic-coefficient polynomial
-vector $a$.  Then $Y_c(\delta^j a)\equiv0$ for all $j\geq0$.  At $1$,
-the numbers $\beta_\kappa(\delta^j a)(1)$ are algebraic, so the
+vector $a$.  By \eqref{eq:pairing-differential-compatibility},
+$Y_c(\deltaop^j a)\equiv0$ for all $j\geq0$.  At $1$,
+the numbers $\beta_\kappa(\deltaop^j a)(1)$ are algebraic, so the
 $\overline{\mathbb Q}$-linear independence of $\theta$ gives
 \[
- \beta_\kappa(\delta^j a)(1)=0
+ \beta_\kappa(\deltaop^j a)(1)=0
  \quad(0\leq\kappa\leq n,\ j\geq0).
 \]
-The finitely generated differential module generated by these iterates
-has zero initial value under each $\beta_\kappa$.  The fibre lemma gives
-$\beta_\kappa(a)\equiv0$ for every $\kappa$.
+Their $\overline{\mathbb Q}[z]$-span is finitely generated because
+$\mathcal W_{\overline{\mathbb Q}}$ is Noetherian, and it is
+$\deltaop$-stable by the Leibniz rule.  Each $\beta_\kappa$ has zero
+initial functional on this module.  Lemma~\ref{lem:fibre-pairings}
+therefore gives $\beta_\kappa(a)\equiv0$ for every $\kappa$.
 The Taylor coefficients at $1$ of the normalized orbit pairings are
 rational.  Expanding the finitely many coefficients of $a$ in a
 $\mathbb Q$-basis of a number field consequently shows that their common
@@ -251,9 +339,9 @@ $N/\mathcal T$.
 \begin{lemma}[Auxiliary polynomials before the rank argument]
 \label{lem:module-pade-package}
 Let $N\ne\mathcal T$ be rational and admissible, let
-$C_1,\ldots,C_r$ be a polynomial basis modulo $\mathcal T$, and write
+$\mathcal C_1,\ldots,\mathcal C_r$ be a polynomial basis modulo $\mathcal T$, and write
 \[
- \delta C_i\equiv\sum_j B_{ij}C_j\pmod{\mathcal T},
+ \deltaop \mathcal C_i\equiv\sum_j B_{ij}\mathcal C_j\pmod{\mathcal T},
  \qquad B\in M_r(\mathbb Q[z]),\qquad e=e(N).
 \]
 There are fixed constants
@@ -274,7 +362,7 @@ there is a nonzero vector
  \qquad \pi_{i,\nu}\in\mathbb Z,
  \qquad |\pi_{i,\nu}|\leq C_0^{MQ},
 \]
-such that, for $P=\sum_i p_iC_i$, every $Y(P)$ with $Y\in\mathcal F$
+such that, for $P=\sum_i p_i\mathcal C_i$, every $Y(P)$ with $Y\in\mathcal F$
 has Nilsson order at least $K-c_2$ at $0$.
 
 For every integer $L\geq1$ put
@@ -300,9 +388,10 @@ No assertion about the rank of the $b_k$ is made in this lemma.
 We give the dependency argument, since applying a result stated for
 $N^*$ without checking it would conceal the point needed below.
 The polynomial quotient basis of $N_0/\mathcal T$ in
-\cite[Lemma 5.1]{CFR} gives rational E-functions $\chi_b(C_i)$ for every
-$C_i\in N$.  The restrictions of $\mathcal F$ to $N$ have dimension
-$e$.  Taking a basis of these restrictions and applying the fibre lemma
+\cite[Lemma 5.1]{CFR} gives rational E-functions $\chi_b(\mathcal C_i)$ for every
+$\mathcal C_i\in N$.  The restrictions of $\mathcal F$ to $N$ have dimension
+$e$.  Taking a basis of these restrictions and applying
+Lemma~\ref{lem:fibre-pairings}
 is exactly the argument of \cite[Lemma 5.3]{CFR}; it does not use a slope
 condition.  The rank reduction of \cite[Lemma 5.2 and Proposition 5.4]{CFR}
 therefore supplies $e$ columns $E_{i,j}$ of this matrix of E-functions,
@@ -310,7 +399,7 @@ a determinant $\delta_0$ with $\delta_0(1)\ne0$, and an identity
 \[
  \delta_0(z)Y(P)(z)
  =\sum_{j=1}^{e}\left(\sum_i p_i(z)E_{i,j}(z)\right)
-       \sum_{s=1}^{e}\alpha_{j,s}(z)Y(C_{I(s)})(z).
+       \sum_{s=1}^{e}\alpha_{j,s}(z)Y(\mathcal C_{I(s)})(z).
 \]
 Here the $\alpha_{j,s}$ are entire cofactors.  This identity is first
 obtained where the chosen minor is invertible near $1$, and then extends
@@ -334,7 +423,7 @@ $O(C_0^{MQ})$ on that disc, because its finitely many basis pairings are
 fixed.  Cauchy's inequalities give the two displayed estimates.
 
 Finally, choose $d_B$ so that $d_BB$ is integral and $d_\beta$ so that
-all $\beta_\kappa(C_i)(1)$ have denominator dividing $d_\beta$.
+all $\beta_\kappa(\mathcal C_i)(1)$ have denominator dividing $d_\beta$.
 The derivative recursion of \cite[\S2.3 and Lemma 6.2]{CFR} shows that
 $(M-1)!d_B^k$ clears its polynomial coefficients at stage $k$.
 Multiplication by $d_L$ therefore makes every $b_k$ integral.  None of
@@ -371,7 +460,7 @@ fix its basis and the constant $c_1$ above.  Let $s$ be any fixed integer
 bounding $e(A)$ for all admissible $A\subseteq N$; the number of
 monomial generators of $\mathcal W$ is one such choice.
 
-Let $p\ne0$ have degree at most $M-1$, put $P=\sum_i p_iC_i$, and
+Let $p\in\Q[z]^r\setminus\{0\}$ have degree at most $M-1$, put $P=\sum_i p_i\mathcal C_i$, and
 suppose that every $Y(P)$, $Y\in\mathcal F$, has order at least
 $\kappa$ at $0$.  Assume
 \begin{equation}
@@ -384,8 +473,8 @@ Define
  \{R\in\mathcal R(\mathcal T):R(P)\equiv0\},
  \qquad r'=r(N_P),\quad e'=e(N_P),
 \]
-where $\mathcal R(\mathcal T)$ is the space of basic pairings vanishing
-on $\mathcal T$.  Then
+where $\mathcal R(\mathcal T)$ is the pairing space of
+Lemma~\ref{lem:fibre-pairings}.  Then $N_P$ is rational and
 \begin{equation}
  N_P\subseteq N,\qquad r'=r-\rho(p),\qquad
  \frac{r'}{e'}=\frac re.
@@ -402,13 +491,31 @@ There is no assertion that $\rho(p)=0$.
 \end{proposition}
 
 \begin{proof}
-The definition of $N_P$ shows that it is saturated and differential and
-contains $P\notin\mathcal T$, hence is admissible.  Any pairing
-annihilating $N$ annihilates $P$, which proves $N_P\subseteq N$.
-Moreover, a pairing kills $P$ identically if and only if it annihilates
-$N_P$.  The complete solution pairing identifies the quotient of these
-pairing spaces with the solution space of the fixed system on $N$.
-Consequently $r'=r-\rho(p)$, as in
+To make rationality explicit, let $C_P$ be the saturation in
+$\mathcal W$ of the rational module
+\[
+ \mathcal T+\sum_{j\geq0}\mathbb Q[z]\deltaop^jP.
+\]
+This span is finitely generated by Noetherianity and stable by the
+Leibniz rule.  Its saturation is stable as well, since it is the
+intersection of its invariant rational-function span with $\mathcal W$.
+It contains $P\notin\mathcal T$ and is contained in $N$.
+By \eqref{eq:pairing-differential-compatibility}, a pairing in
+$\mathcal R(\mathcal T)$ kills $P$ identically if and only if it
+annihilates $C_P$: it then kills every iterate, and saturation does not
+change this because $Y(fa)=fY(a)$ for nonzero $f\in\mathbb Q[z]$.
+The double-annihilator conclusion of Lemma~\ref{lem:admissible-stable}
+gives $N_P=C_P$.  In particular $N_P$ is rational, saturated,
+differential, admissible, and contained in $N$; this description is not
+used to compute a new zero-estimate constant.
+
+Restriction identifies $\mathcal R(\mathcal T)/\mathcal R(N)$ with
+the full solution space of $y'=z^{-i_0}By$: arbitrary initial vectors
+are available by Lemma~\ref{lem:fibre-pairings}, and uniqueness
+identifies the corresponding solutions.  The subspace with zero
+remainder is $\mathcal R(N_P)/\mathcal R(N)$.  By
+\eqref{eq:pairing-annihilator-fibre}, its dimension is
+$r(N)-r(N_P)$, proving $r'=r-\rho(p)$ as in
 \cite[Lemma 3.7(c)]{CFR}.  Choose $e'$ pairings in $\mathcal F$ whose restrictions to
 $N_P$ are independent.  Their remainders on $P$ are independent: a
 linear combination killing $P$ belongs to the annihilator of $N_P$.
@@ -419,7 +526,8 @@ We may therefore apply \eqref{eq:structural-A2-first} to obtain
 
 If $r'e<re'$, integrality gives $r'e\leq re'-1$, so
 \[
- ee'\kappa<M(re'-1)+e(c_1+1).
+ ee'\kappa<Mer'+e(c_1+1)
+       \leq M(re'-1)+e(c_1+1).
 \]
 On the other hand, \eqref{eq:structural-slope-gap-condition}, multiplied
 by $e'/s$, gives
@@ -443,11 +551,18 @@ $r'$; no basis or zero-estimate constant for $N_P$ is introduced.
 
 For completeness, define $Q_0=P$ and
 \[
- Q_{k+1}=\delta Q_k-k i_0z^{i_0-1}Q_k,
+ Q_{k+1}=\deltaop Q_k-k i_0z^{i_0-1}Q_k,
 \]
 where the second term is zero when $i_0=0$.  These elements all lie in
 $N_P$, and their coordinate vectors modulo $\mathcal T$ are
-$p^{[k]}$.  Thus the displayed rows lie in $(N_P)_1$.
+$p^{[k]}$.  Induction using
+\eqref{eq:pairing-differential-compatibility} also gives
+\[
+ Y(Q_k)=z^{ki_0}\bigl(Y(P)\bigr)^{(k)},\qquad
+ \beta_\kappa(Q_k)(1)=\beta_\kappa(P)^{(k)}(1).
+\]
+Thus the displayed rows lie in $(N_P)_1$, and their $b$-projections
+are the derivative vectors used in the auxiliary-polynomial package.
 The quotient $N/N_P$ is torsion-free, since $N_P$ is saturated in
 $\mathcal W$.  Specialization therefore embeds $(N_P)_1$ in $N_1$
 with dimension $r'$.  The lower rank bound proves equality with this
@@ -470,17 +585,21 @@ by the later algorithm.
 \end{proposition}
 
 \begin{proof}
-Among the nonzero admissible submodules of $A$, choose $B$ of maximal
+Among the nonzero admissible submodules of $A$, choose $N_{\min}$ of maximal
 slope and then of minimal rank.  Such a choice exists because only
 finitely many pairs $(r,e)$ occur.  Fix it for this proof, and write
 \[
- r=r(B),\qquad e=e(B),\qquad\lambda=r/e,\qquad
- \ell=\dim_{\mathbb Q}V(B).
+ r=r(N_{\min}),\qquad e=e(N_{\min}),\qquad\lambda=r/e,\qquad
+ \ell=\dim_{\mathbb Q}V(N_{\min}).
 \]
 Here $\ell\geq1$.  Otherwise all $\beta_\kappa$ would vanish at $1$ on
-$B$, and the fibre lemma would imply $B\subseteq\mathcal T$.
+$N_{\min}$, and Lemma~\ref{lem:fibre-pairings} would make them vanish
+identically on $N_{\min}$, implying $N_{\min}\subseteq\mathcal T$ by the definition
+of the orbit-annihilator module.
 
-Choose an integer $Q>es$, to be increased below, and put
+Fix $s=\operatorname{rank}\mathcal M$, which bounds the remainder rank
+of every admissible submodule.  Choose an integer $Q>es$, to be
+increased below, and put
 \[
  K_M=\left\lfloor\left(\lambda-\frac1Q\right)M\right\rfloor.
 \]
@@ -496,7 +615,7 @@ Indeed, substituting the lower bound
 $K_M\geq(\lambda-1/Q)M-1$ leaves positive coefficients
 $1-es/Q$ and $1-e/Q$ multiplying $M$.
 
-Apply Lemma \ref{lem:module-pade-package} in $B$, set
+Apply Lemma \ref{lem:module-pade-package} in $N_{\min}$, set
 $\kappa=K_M-c_2$, and put
 \[
  \tau_M=Mr-eK_M+ec_2,\qquad L_M=\tau_M+c_1-1.
@@ -506,12 +625,12 @@ Equations \eqref{eq:structural-package-first} and
 Proposition \ref{prop:maximal-slope-rank}; the first gives
 \eqref{eq:structural-slope-gap-condition}, and the second gives the
 upper bound on $\tau_M$.  That proposition says that $N_P$ has the
-same slope as $B$.  Since $N_P\subseteq B\subseteq A$, the minimal-rank
-choice of $B$ gives $r(B)\leq r(N_P)$.  The reverse inequality is
-automatic.  Saturation gives $N_P=B$, so the integer vectors in the
-auxiliary package span the fixed space $V(B)$.
+same slope as $N_{\min}$.  Since $N_P\subseteq N_{\min}\subseteq A$, the minimal-rank
+choice of $N_{\min}$ gives $r(N_{\min})\leq r(N_P)$.  The reverse inequality is
+automatic.  Saturation gives $N_P=N_{\min}$, so the integer vectors in the
+auxiliary package span the fixed space $V(N_{\min})$.
 
-All constants attached to $B$ are now fixed.  For this fixed $Q$,
+All constants attached to $N_{\min}$ are now fixed.  For this fixed $Q$,
 \[
  K_M=\left(\lambda-\frac1Q\right)M+O(1),\qquad
  L_M=\frac eQ M+O(1).
@@ -529,9 +648,9 @@ letting $M$ grow.  The other fixed exponential factors have the same
 property.
 
 Choose $\ell$ coordinate positions for which coordinate projection
-$\pi\colon V(B)\longrightarrow\mathbb Q^\ell$ is an isomorphism.
+$\pi\colon V(N_{\min})\longrightarrow\mathbb Q^\ell$ is an isomorphism.
 Projection preserves integrality and does not increase coordinate
-height.  The functional $v\mapsto\theta\cdot v$ on $V(B)$ becomes a
+height.  The functional $v\mapsto\theta\cdot v$ on $V(N_{\min})$ becomes a
 fixed functional $x\mapsto\theta'\cdot x$ on $\mathbb Q^\ell$.
 It is nonzero: the inverse image of a nonzero rational coordinate vector
 is a nonzero rational vector, and the entries of $\theta$ are
@@ -555,13 +674,13 @@ The two logarithmic bounds show that the right side tends to zero,
 a contradiction.  Hence $\lambda\leq\ell$.
 
 Finally, maximality inside $A$ gives
-$r(A)/e(A)\leq\lambda$, and $B\subseteq A$ gives
-$V(B)\subseteq V(A)$.  These two inequalities prove
+$r(A)/e(A)\leq\lambda$, and $N_{\min}\subseteq A$ gives
+$V(N_{\min})\subseteq V(A)$.  These two inequalities prove
 \eqref{eq:slope-fibre-inequality}.
 \end{proof}
 
 \begin{remark}[Why the qualitative choice is harmless]
-The module $B$, the constant $c$, and the auxiliary constants used in the
+The module $N_{\min}$, the constant $c$, and the auxiliary constants used in the
 preceding contradiction are not computed and are not passed to the
 effective construction.  The conclusion used later is the finite
 dimensional inequality \eqref{eq:slope-fibre-inequality}, valid for every

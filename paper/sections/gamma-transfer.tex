@@ -3,7 +3,7 @@
 
 Use the normalization of $\mathcal E_r$ in
 Subsection~\ref{subsec:polyexponential-family}, also with
-$\mathcal E_0(z)=e^z-1$.
+$\mathcal E_0(z)=\euler^z-1$.
 Write $\gamma_E$ for Euler's constant.  All logarithms of positive real
 numbers in this section are real logarithms.
 
@@ -14,8 +14,8 @@ For every $T>0$ and integer $r\geq0$,
  \mathcal E_r(-T)&=-[u^r]\bigl(T^u\Gamma(1-u)\bigr)+R_r(T),
  \label{eq:gamma-exact}\\
  R_r(T)&=\frac{(-1)^r}{r!}
-       \int_T^\infty e^{-t}\log(t/T)^r\,dt,
- &|R_r(T)|&\leq e^{-T}T^{-r}.
+       \int_T^\infty \euler^{-t}\log(t/T)^r\,dt,
+ &|R_r(T)|&\leq \euler^{-T}T^{-r}.
  \label{eq:gamma-tail}
 \end{align}
 In particular, $(-1)^rR_r(T)>0$.
@@ -26,15 +26,15 @@ For $|u|<1$, absolute convergence permits summation and integration:
 \begin{align*}
  \sum_{r\geq0}\mathcal E_r(-T)u^r
  &=\sum_{n\geq1}\frac{(-T)^n}{n!}\frac{n}{n-u}
- =-T^u\int_0^T e^{-t}t^{-u}\,dt\\
+ =-T^u\int_0^T \euler^{-t}t^{-u}\,dt\\
  &=-T^u\Gamma(1-u)
-       +\int_T^\infty e^{-t}(t/T)^{-u}\,dt.
+       +\int_T^\infty \euler^{-t}(t/T)^{-u}\,dt.
 \end{align*}
 Extracting coefficients proves the identity.  With $t=T+s$, the inequality
 $\log(1+s/T)\leq s/T$ gives
 \[
- |R_r(T)|\leq\frac{e^{-T}}{r!T^r}
-       \int_0^\infty e^{-s}s^r\,ds=e^{-T}T^{-r}.
+ |R_r(T)|\leq\frac{\euler^{-T}}{r!T^r}
+       \int_0^\infty \euler^{-s}s^r\,ds=\euler^{-T}T^{-r}.
 \]
 Positivity follows directly from the integral, including when $r=0$.
 \end{proof}
@@ -81,7 +81,7 @@ The exact identity implies
  &\geq c(T)H^{-\kappa}-H\Delta_{\rm raw}(T),
  \label{eq:gamma-transfer-raw}\\
  \Delta_{\rm raw}(T)&=|R_3(T)|+|R_5(T)|
-       \leq e^{-T}(T^{-3}+T^{-5}).\notag
+       \leq \euler^{-T}(T^{-3}+T^{-5}).\notag
 \end{align}
 The factor $H$ cannot be discarded: the maximum of
 $|h_1R_3+h_2R_5|$ over $|h_1|,|h_2|\leq H$ is exactly
@@ -94,7 +94,7 @@ positive exactly when
 A directly checkable sufficient condition preserving half the lower bound
 is
 \begin{equation}
- 2H^{3+\varepsilon}e^{-T}(T^{-3}+T^{-5})\leq c(T).
+ 2H^{3+\varepsilon}\euler^{-T}(T^{-3}+T^{-5})\leq c(T).
  \label{eq:gamma-half-comparison}
 \end{equation}
 These are comparisons for the displayed triangle-inequality estimate,
@@ -157,12 +157,12 @@ terms while retaining $\zeta(r)$.
 For $T\geq1$, put $B_T=\log T+5$.  For every integer $r\geq2$,
 \[
  |\mathcal Z_r(-T)-\zeta(r)|
-       \leq r^2(2B_T)^{r-1}\frac{e^{-T}}{T}.
+       \leq r^2(2B_T)^{r-1}\frac{\euler^{-T}}{T}.
 \]
 In particular the sum of the errors for $r=3,5$ is at most
 \begin{equation}
  \Delta_{\rm norm}(T)=
-       (36B_T^2+400B_T^4)\frac{e^{-T}}{T}.
+       (36B_T^2+400B_T^4)\frac{\euler^{-T}}{T}.
  \label{eq:gamma-normalized-tail}
 \end{equation}
 \end{proposition}
@@ -189,8 +189,8 @@ the degree-zero coefficient is $1$.
 The polynomial mean-value identity and \eqref{eq:gamma-tail} now give
 \[
  |\mathcal Z_r(-T)-\zeta(r)|
- \leq r\sum_{j=1}^r e^{-T}T^{-j}(2B_T)^{r-j}
- \leq r^2(2B_T)^{r-1}e^{-T}/T.
+ \leq r\sum_{j=1}^r \euler^{-T}T^{-j}(2B_T)^{r-j}
+ \leq r^2(2B_T)^{r-1}\euler^{-T}/T.
 \]
 \end{proof}
 
@@ -214,13 +214,13 @@ if and only if $c(T)/\Delta(T)$ is unbounded along the admissible parameters.
 This statement concerns the uniform bounds just displayed, not all possible
 methods of studying the limiting constants.  Computability of each positive
 $c(T)$ does not imply this unboundedness.
-Writing $b(T)=-\log c(T)$ and $\Delta(T)=e^{-T}f(T)$, the half-bound test is
+Writing $b(T)=-\log c(T)$ and $\Delta(T)=\euler^{-T}f(T)$, the half-bound test is
 \[
  T-b(T)-\log f(T)\geq(3+\varepsilon)\log H+\log2.
 \]
 For example, a bound $b(T)\leq aT+C\log(T+2)+C$, with known
 $0\leq a<1$ and $C$, is sufficient for the error bounds above, while a
-supplied bound $c(T)=e^{-T^2}$ does not pass this test for arbitrarily
+supplied bound $c(T)=\euler^{-T^2}$ does not pass this test for arbitrarily
 large heights.  If all sufficiently large integers are admissible, the
 former rate yields a normalized power-measure exponent arbitrarily larger
 than $(2+\varepsilon+a)/(1-a)$, by taking $T$ proportional to $\log H$.

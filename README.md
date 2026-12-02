@@ -20,6 +20,7 @@ The general algorithm is proved to terminate but is not implemented here.
 | [Algorithm audit](notes/algorithm-audit.md) | Bounded charts, exact rank strata, and termination |
 | [Effectivity audit](notes/effectivity-audit.md) | Arithmetic input, analytic constants, and all-height estimates |
 | [Parameter and transfer audit](notes/parameter-transfer-audit.md) | Rescaling, a uniform auxiliary-degree bound, and the exact gamma–zeta comparison |
+| [Review resolution](notes/review-resolution-2026-12-02.md) | Source-checked responses to the supplied Claude and Gemini reports |
 | [Examples guide](examples/README.md) | Executable certificates, commands, and their precise scope |
 
 ## The theorem
@@ -89,6 +90,14 @@ The proof has four linked parts:
 The audit notes record the hypotheses and interfaces for each step. In
 particular, optimization is over algebraic-coefficient modules; substituting
 arbitrary complex-coefficient modules would give a different problem.
+
+The follow-up review adds an explicit pairing–fiber lemma, the rational
+cyclic-closure description of `N_P`, a numbered interface for the cited
+effective multiplicity routine, and a notation guide. Direct source checks
+confirm that the Bostan–Rivoal–Salvy degree bound already uses a simultaneous
+common denominator, so the chart bound requires no additional factor of
+the rank. The review record distinguishes these clarifications from alleged
+typos that were already correct in the committed source.
 
 ## Parameter dependence and gamma–zeta tests
 

@@ -167,20 +167,57 @@ system.
 
 \subsection{Effective constants for a computed module}
 
+\begin{lemma}[Effective multiplicity input]
+\label{lem:effective-multiplicity-input}
+Given an exact matrix $A\in\operatorname{Mat}_q(\Q(z))$, $q\geq1$, one can compute
+an integer $c_{\mathrm{mult}}(A)\geq2$ with the following property.
+Let $m\in\Z_{\geq0}$ and let $p_1,\ldots,p_q\in\C[z]$ have degree at most $m$.
+Let $\rho$
+be the dimension of the solution space on which
+$R(Y)=\sum_i p_i y_i$ vanishes identically for $Y'=AY$.
+For any family of $\C$-linearly independent nonzero remainders $R(Y_j)$ in the
+Nilsson class at zero, the inequality
+\[
+ \sum_j\operatorname{ord}_0 R(Y_j)
+       \geq(m+1)(q-\rho)-\tau,
+ \qquad\tau\in\Z,
+\]
+implies $\tau\geq-c_{\mathrm{mult}}(A)$.
+If $0\leq\tau\leq m-c_{\mathrm{mult}}(A)$, the derivative coefficient
+matrix with indices $1\leq k<\tau+c_{\mathrm{mult}}(A)$ has rank at
+least $q-\rho$ at every ordinary nonzero evaluation point.
+Its $k$th column is
+$(\partial_z+A^{\mathsf t})^{k-1}(p_1,\ldots,p_q)^{\mathsf t}$.
+The returned integer is uniform over $m,p$, the solution families, and
+the zero-remainder spaces in this statement.
+\end{lemma}
+
+\begin{proof}
+This is \cite[Theorem~A and Remark~1, \S3.1]{FRapprox}, restricted to
+the exactly represented rational matrices used here.  The remark
+asserts effective computability from $A$, using the multiplicity proof
+and the effective local estimates cited there.  A permissible upper
+bound can be increased to an integer at least two: this weakens the
+first conclusion, narrows the allowed range of $\tau$, and allows more
+derivative columns.  We use this cited effective result as an external
+terminating subroutine; no implementation or separately extracted closed
+formula for its output is claimed in this note.
+\end{proof}
+
 Fix a degree $D$ and a computed rational maximal-slope module $N$ in the
 CFR construction.  Write
 \[
  r=\operatorname{rank}_{\Q[z]}(N/\T),\qquad e=e(N),
  \qquad s=\operatorname{rank}_{\Q[z]}(\W/\T).
 \]
-Choose polynomial representatives $C_1,\ldots,C_r$ of a free quotient
+Choose polynomial representatives $\mathcal C_1,\ldots,\mathcal C_r$ of a free quotient
 basis.  Let $B\in\operatorname{Mat}_r(\Q[z])$ be the matrix giving the
 associated system $y'=z^{-i_0}By$.  Saturation and polynomial module
 linear algebra compute these data.  We use the notation $\beta_\kappa$
 and $Y_c=\sum_{\kappa=0}^n\theta_\kappa\beta_\kappa$ of the
 construction.  The numbers
 \[
- m_{\kappa i}=\beta_\kappa(C_i)(1)
+ m_{\kappa i}=\beta_\kappa(\mathcal C_i)(1)
 \]
 are rational and explicitly known.
 
@@ -193,31 +230,31 @@ For the computed module $N$, one can compute integers
 \]
 and a rational number $0<r_0\leq 1/2$ with the properties required in
 Proposition~\ref{prop:effective-forms-interface}.  Their computation uses
-the specified $E$-function arithmetic bounds and exact finite algebraic
-operations, together with terminating certified approximations of known
-nonzero $E$-values.
+the effective multiplicity input of
+Lemma~\ref{lem:effective-multiplicity-input}, the specified $E$-function
+arithmetic bounds, exact finite algebraic operations, and terminating
+certified approximations of known nonzero $E$-values.
 \end{proposition}
 
 \begin{proof}
 We detail each possible source of ineffectivity.
 
 \paragraph{The multiplicity constant.}
-For the computed rational system $y'=z^{-i_0}By$, use
-\cite[Theorem~A and Remark~1, \S3.1]{FRapprox}.  The remark states that
-its constant is effectively computable from the differential matrix, by
-the effective multiplicity estimates cited there.  This is the theorem
-used for (A2) in \cite{CFR}.  It includes nonzero spaces of identically
-vanishing remainders: its rank conclusion is $r-\rho$, not an assumption
-that $\rho=0$.  Increase its constant to an integer $c_1\geq2$ if
-necessary.  Increasing the constant weakens its lower-order assertion,
-narrows the allowed range of $\tau$, and permits more derivative rows,
-so preserves both assertions.  No differential system depending on the eventual auxiliary
-polynomial is used to define $c_1$.
+Set $c_1=c_{\mathrm{mult}}(z^{-i_0}B)$ using
+Lemma~\ref{lem:effective-multiplicity-input}.  This is computed once from
+the fixed ambient module, before choosing $M$ or the auxiliary vector.
+Taking $m=M-1$ in that lemma and converting its derivative index $k$ to
+the zero-based index $k-1$ gives precisely the consequences
+\eqref{eq:structural-A2-first}--\eqref{eq:structural-A2-second}.
+The rank conclusion allows $\rho>0$ and is $r-\rho$.  No system depending
+on the generated submodule $N_P$ enters this computation.  In particular,
+computability is supplied by the cited effective result, not inferred
+from the assertion that the constant merely depends on the system.
 
 \paragraph{The reduction matrix and its minor.}
 Use the quotient coordinates of \cite[Lemma~5.1]{CFR} to form
 \[
- \Psi_{i b}(z)=\chi_b(C_i)(z),\qquad
+ \Psi_{i b}(z)=\chi_b(\mathcal C_i)(z),\qquad
  \chi_b(P)=x_b(P_0)+
  \sum_{i=1}^n\sum_{\ell=0}^m
  f_\ell(z)x_b(t^{(i)}_\ell P_i).
@@ -237,11 +274,11 @@ rational $E$-functions with computable arithmetic bounds.  The identity
 \label{eq:effective-reduction}
  \delta_0(z)Y(P)(z)=
  \sum_{j=1}^e\psi_j(z)
- \sum_{s'=1}^e\alpha_{js'}(z)Y(C_{I(s')})(z),
+ \sum_{s'=1}^e\alpha_{js'}(z)Y(\mathcal C_{I(s')})(z),
  \qquad
  \psi_j=\sum_{i=1}^r p_i E_{ij},
 \end{equation}
-holds for every $Y\in\mathcal F$ and $P=\sum_i p_iC_i$.  This is the
+holds for every $Y\in\mathcal F$ and $P=\sum_i p_i\mathcal C_i$.  This is the
 rank reduction of \cite[Proposition~5.4]{CFR}.  Its effective ingredients
 are $\Psi$, the nonzero minor, and its adjugate; a transcendental basis
 of $\mathcal F$ is not an input to their computation.
@@ -266,8 +303,8 @@ bound, including logarithmic terms.
 
 Compute $a=\operatorname{ord}_0\delta_0$ by expanding its rational Taylor
 series until a nonzero coefficient appears.  This process terminates
-because $\delta_0(1)\ne 0$.  Every $C_i$ is polynomial in $z$ and has
-degree at most $D$ in the adjoint variables.  Thus every $Y(C_i)$,
+because $\delta_0(1)\ne 0$.  Every $\mathcal C_i$ is polynomial in $z$ and has
+degree at most $D$ in the adjoint variables.  Thus every $Y(\mathcal C_i)$,
 $Y\in\mathcal F$, has generalized order at least $D\mu$.  Since the
 $\alpha_{js'}$ are entire, \eqref{eq:effective-reduction} proves
 \[
@@ -284,8 +321,8 @@ at most
  2\frac{C_\delta^{N+2}}{(N+1)!}
  \quad\hbox{if }N+2\geq 2C_\delta.
 \]
-Increasing $N$ eventually gives a positive rational number $\ell$ with
-$|\delta_0(1)|\geq\ell$.  Indeed, $\delta_0(1)$ is known to be nonzero.
+Increasing $N$ eventually gives a positive rational number $\ell_0$ with
+$|\delta_0(1)|\geq\ell_0$.  Indeed, $\delta_0(1)$ is known to be nonzero.
 On $|z-1|\leq 1/2$ one has
 \[
  |\delta_0'(z)|\leq
@@ -297,10 +334,10 @@ On $|z-1|\leq 1/2$ one has
 Take
 \begin{equation}
 \label{eq:effective-radius}
- r_0=\min\left(\frac12,\frac{\ell}{2B_\delta}\right).
+ r_0=\min\left(\frac12,\frac{\ell_0}{2B_\delta}\right).
 \end{equation}
 Integration along straight segments gives
-$|\delta_0(z)|\geq\ell/2$ on this closed disk.
+$|\delta_0(z)|\geq\ell_0/2$ on this closed disk.
 
 \paragraph{Analytic norms at one.}
 An explicit rational upper bound for
@@ -311,13 +348,13 @@ its norm by the exponential of this upper bound.  Replacing each
 exponential by an appropriate integer power of $3$ gives rational upper
 bounds.  Polynomial evaluation now gives an integer $B_C\geq 1$ with
 \[
- |\beta_\kappa(C_i)(z)|\leq B_C
+ |\beta_\kappa(\mathcal C_i)(z)|\leq B_C
  \quad(0\leq\kappa\leq n,\ 1\leq i\leq r,
              \ |z-1|\leq r_0).
 \]
 The arithmetic bounds on $f_\ell$ give rational upper bounds for the
 $|\theta_\kappa|$, so we likewise obtain $B_Y\geq 1$ with
-$|Y_c(C_i)(z)|\leq B_Y$.  From the effective $E$-bounds for the
+$|Y_c(\mathcal C_i)(z)|\leq B_Y$.  From the effective $E$-bounds for the
 adjugate entries obtain $B_\alpha\geq 1$ with
 $|\alpha_{js'}(z)|\leq B_\alpha$ on the same disk.
 
@@ -331,7 +368,7 @@ and take integer upper bounds
 \label{eq:explicit-A-constants}
  A_1\geq 9rB_C,
  \qquad
- A_2\geq \frac{2e^2}{\ell}B_\alpha B_Y rC\,3^{4C}.
+ A_2\geq \frac{2e^2}{\ell_0}B_\alpha B_Y rC\,3^{4C}.
 \end{equation}
 To verify these choices, put
 $p_i=\sum_{\nu<M}\pi_{i,\nu}z^\nu/\nu!$ with

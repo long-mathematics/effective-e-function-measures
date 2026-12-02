@@ -30,7 +30,8 @@
 \newcommand{\F}{\mathcal F}
 \newcommand{\T}{\mathcal T}
 \newcommand{\W}{\mathcal W}
-\newcommand{\deltaop}{\delta}
+\newcommand{\deltaop}{\mathscr D}
+\newcommand{\euler}{\mathrm e}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\Span}{\operatorname{Span}}
 \newcommand{\ord}{\operatorname{ord}}
@@ -132,6 +133,24 @@ and its height estimates are the ones in \cite[Sections 3--7]{CFR}.
 We prove the new selection and rank arguments rather than assuming
 that the old minimal-rank argument applies to a maximal-rank choice.
 
+\paragraph{Notation.}
+The following symbols distinguish the main roles throughout the proof.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Symbols & Roles\\
+\midrule
+$\deltaop$, $\delta$ & Module derivation; positive exponent tolerance\\
+$\mathsf h(j)$, $H$ & Hilbert function; coefficient height\\
+$\mathcal C_i$, $C_0,C_1$ & Polynomial basis elements; numerical constants\\
+$B$, $B_{\mathrm{fac}}$, $B_*$ & Connection matrix; factor and chart degree bounds\\
+$N_{\min}$ & Qualitative minimal-rank slope maximizer\\
+$\mathscr L_i$, $\ell$, $\ell_0$ & Linear forms; target dimension; nonzero-minor bound\\
+$e=e(N)$, $\euler=\exp(1)$ & Remainder rank; base of natural logarithms\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \section{The finite graded datum}
 \label{sec:datum}
 
@@ -155,19 +174,19 @@ Let $t$ comprise $n$ rows of $m+1$ indeterminates and let
 $\mathcal P_j=\Q[z][t]_j$ denote the homogeneous degree-$j$ part.
 The derivation along the adjoint flow, multiplied by $z^{i_0}$, is
 \[
- \delta=z^{i_0}\partial_z-
+ \deltaop=z^{i_0}\partial_z-
  \sum_{i=1}^{n}\sum_{\ell,j=0}^{m}(S_0)_{\ell j}
  t^{(i)}_\ell\partial_{t^{(i)}_j}.
 \]
 Define the saturated invariant modules
 \[
  \mathcal O_j=\{G\in\mathcal P_j:G(z;c\phi(z))=0\},\qquad
- H(j)=\rank_{\Q[z]}(\mathcal P_j/\mathcal O_j).
+ \mathsf h(j)=\rank_{\Q[z]}(\mathcal P_j/\mathcal O_j).
 \]
 Their direct sum is a homogeneous ideal, so its generic graded quotient
-has a Hilbert function. Since $c\ne0$, every $H(j)$ is positive and
+has a Hilbert function. Since $c\ne0$, every $\mathsf h(j)$ is positive and
 \begin{equation}\label{eq:hilbert-ratio}
- \frac{H(D-1)}{H(D)}\longrightarrow1.
+ \frac{\mathsf h(D-1)}{\mathsf h(D)}\longrightarrow1.
 \end{equation}
 This follows from the eventual Hilbert polynomial, including the
 constant-polynomial case. Only individual graded pieces will be computed.
@@ -219,7 +238,7 @@ on $M_{D,1}$ because of the first component. These facts are proved
 algorithmically below. Thus
 \begin{equation}\label{eq:ambient-slope}
  \frac{r(\W)}{e(\W)}
- =1+n\frac{H(D-1)}{H(D)}.
+ =1+n\frac{\mathsf h(D-1)}{\mathsf h(D)}.
 \end{equation}
 
 \input{sections/structural}
@@ -241,7 +260,7 @@ left side tends to $n$ as $\delta\to0$.
 Construct the desingularized system and its certified arithmetic bounds.
 For $D=2,3,\ldots$, compute the two orbit modules and their ranks by the
 bounded-chart annihilator algorithm. Stop when
-$H(D-1)/H(D)\ge1-\delta/n$. This decidable search terminates by
+$\mathsf h(D-1)/\mathsf h(D)\ge1-\delta/n$. This decidable search terminates by
 \eqref{eq:hilbert-ratio}. The ambient slope in
 \eqref{eq:ambient-slope} is at least $n+1-\delta>n$.
 

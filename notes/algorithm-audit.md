@@ -41,7 +41,7 @@ rational calculation. The cyclic gauge G satisfies G(1)=I.
 Let L be the resulting monic scalar operator, and clear its denominators.
 Bostan–Rivoal–Salvy, *Explicit degree bounds for right factors of linear
 differential operators*, Theorem 1 and equation (3), give a computable
-bound B for the common numerator/denominator degree of every monic right
+bound B_fac for the common numerator/denominator degree of every monic right
 factor over C(z), hence over Qbar(z). The bound depends only on the input
 operator; it does not require a height or a field-degree bound for the
 factor.
@@ -49,9 +49,15 @@ factor.
 A rank r submodule corresponds to a monic right factor M of order d-r.
 Its operator basis M, partial M, ..., partial^(r-1) M has order less than d,
 so no reduction modulo L is needed. The k-th column has common degree at
-most (k+1)B in cyclic coordinates. If a common numerator/denominator degree
+most (k+1)B_fac in cyclic coordinates. If a common numerator/denominator degree
 of G is g, its polynomial Plücker coordinates have degree at most
-r*g + B*r*(r+1)/2. The uniform bound B* = d*g + d^2*B is safe.
+r*g + B_fac*r*(r+1)/2. The uniform bound B* = d*g + d^2*B_fac is safe.
+
+The common-denominator convention is explicit in BRS v4, Section 2,
+immediately after equation (5), printed page 5. The follow-up source check
+confirms that no extra factor of d is required. The manuscript spells out
+the derivative denominator calculation and the transpose convention
+`A=z^(-i0)B^t` connecting this section to the module-basis convention.
 
 Divide the Plücker coordinates by their polynomial gcd. Some primitive
 coordinate is nonzero at 1. On that chart take C_I=I and C_nonpivot=P/D,

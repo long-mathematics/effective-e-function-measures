@@ -16,6 +16,17 @@ We use the convention that a connection on column vectors is
  \nabla v=v'+A(z)v,
  \qquad A(z)\in\operatorname{Mat}_{d}(\Q(z)).
 \]
+To relate this to the CFR basis convention, if
+$\deltaop(\mathcal C_i)=\sum_j B_{ij}\mathcal C_j$, then a column $v$ of coefficients represents
+$\sum_i v_i\mathcal C_i$ and has
+\[
+ \deltaop v=z^{i_0}v'+B^{\mathsf t}v,
+ \qquad \nabla=z^{-i_0}\deltaop,
+ \qquad A=z^{-i_0}B^{\mathsf t}.
+\]
+A solution pairing is represented by a row $b(z)$ satisfying $b'=bA$;
+therefore $(bv)'=b\nabla v$, consistently with
+Lemma~\ref{lem:fibre-pairings}.
 The point $z=1$ is assumed ordinary.  A submodule below means a
 $\Qbar(z)$-linear subspace invariant under $\nabla$.  Its fibre at $1$ is the
 fibre of its intersection with the regular local lattice.  The exactness
@@ -63,16 +74,25 @@ $\partial a=a\partial+a'$.
 
 Clear denominators in $L$, obtaining a polynomial-coefficient operator
 $\widetilde L$ of order $d$.  Theorem~1 of Bostan--Rivoal--Salvy
-\cite{BRS} gives an explicit common numerator-and-denominator degree bound
-for every monic right factor of $\widetilde L$ over $\C(z)$, hence also over
-$\Qbar(z)$.  Importantly, this bound depends on $\widetilde L$, not on the
-degree or the height of the constant field of the factor.  Their equation
-(3) makes the bound effective from rational input coefficients.  For
-example, let $q=\deg_z\widetilde L$, and let $\mathcal E$ be the explicit
+\cite{BRS} gives an explicit degree bound for every monic right factor of
+$\widetilde L$ over $\C(z)$, hence also over $\Qbar(z)$.  Here their degree
+uses one simultaneous denominator: for a monic operator of order $m$,
+\[
+ M=\sum_{j=0}^{m}\frac{U_j(z)}{D_0(z)}\partial^j,
+ \qquad U_m=D_0,\qquad
+ \deg_z M=\max\bigl(\deg D_0,\deg U_0,\ldots,\deg U_{m-1}\bigr),
+\]
+where $D_0$ has the least possible degree.  This is the definition in
+\cite[\S1, p.~1; \S2, equation~(5), p.~5]{BRS}; in particular the bound
+already controls all numerators after taking a common denominator.
+It depends on $\widetilde L$, not on the degree or the height of the
+constant field of the factor.  Their equation~(3) makes it effective from
+rational input coefficients.  For example, let $q=\deg_z\widetilde L$,
+and let $\mathcal E$ be the explicit
 upper bound from that equation for the moduli of its generalized local
 exponents.  A safe common bound is
 \[
- B=1+\left\lceil
+ B_{\mathrm{fac}}=1+\left\lceil
  d^2(q+1)\mathcal E+d(d+q+1)q+d(d+q)
        +d^3(q+1)(d+q+1)
  \right\rceil.
@@ -89,24 +109,33 @@ principal left ideal.  Therefore
 \]
 where $M$ is monic of order $d-r$.  It is also a right factor of
 $\widetilde L$, so its coefficients have a common denominator $D_0$ and
-numerators of degree at most $B$.  A basis of $U$ in the cyclic model is
+numerators of degree at most $B_{\mathrm{fac}}$.  A basis of $U$ in the cyclic model is
 \[
  M,\partial M,\ldots,\partial^{r-1}M.
 \]
 All these operators have order less than $d$; thus no reduction modulo $L$
 is needed.  The coefficients of $\partial^kM$ have common denominator
-$D_0^{k+1}$ and numerators of degree at most $(k+1)B$.  This follows directly
-by differentiating a rational function with numerator and denominator of
-degree at most $B$ and using the Leibniz rule.
+$D_0^{k+1}$ and numerators of degree at most $(k+1)B_{\mathrm{fac}}$.  Indeed,
+$(U_j/D_0)^{(\ell)}$ has denominator $D_0^{\ell+1}$ and a numerator of
+degree at most $(\ell+1)B_{\mathrm{fac}}-\ell$.  The operator Leibniz rule gives
+\[
+ \partial^k\left(\frac{U_j}{D_0}\partial^j\right)
+  =\sum_{\ell=0}^k\binom{k}{\ell}
+       \left(\frac{U_j}{D_0}\right)^{(\ell)}
+       \partial^{j+k-\ell}.
+\]
+Multiplying each numerator by $D_0^{k-\ell}$ supplies the asserted common
+denominator and degree bound, including the leading coefficient $1$.
 
 Choose a common denominator for the entries of $G$, and let $g$ bound the
 degrees of that denominator and of all resulting numerators.  After applying
 $G$, the $k$th basis column of $U$ can therefore be written with polynomial
 numerators and a common denominator, each of degree at most
-$g+(k+1)B$.  Clearing denominators separately in the $r$ columns gives
+$g+(k+1)B_{\mathrm{fac}}$.  Clearing denominators separately in the $r$ columns gives
 polynomial Pl\"ucker coordinates of degrees at most
 \[
- rg+\frac{r(r+1)}2 B\le dg+d^2B=:B_*.
+ rg+\frac{r(r+1)}2 B_{\mathrm{fac}}
+       \le dg+d^2B_{\mathrm{fac}}=:B_*.
 \]
 Divide these coordinates by their common polynomial factor.  The resulting
 primitive coordinates still satisfy the same degree bound and do not all
@@ -161,8 +190,9 @@ In each chart of Lemma~\ref{lem:alg-bounded-charts}, impose
 \]
 These are polynomial equations over $\Q$, since $D(1)=1$.  For an invariant
 submodule, vanishing of a solution pairing on its fibre at an ordinary point
-is equivalent to vanishing on the submodule: restrict the pairing to the
-induced connection and use uniqueness for the initial-value problem.
+is equivalent to vanishing on the submodule by
+Lemma~\ref{lem:fibre-pairings}: restrict the pairing to the induced
+connection and use uniqueness for the initial-value problem.
 
 By Lemma~\ref{lem:ordinary-fibre}, the sum of two invariant annihilators is
 again an invariant annihilator, with the expected fibre.  Hence a
@@ -215,12 +245,12 @@ $\mathcal O_{j,1}\subseteq\mathcal P_{j,1}$ for the fibre computed above.  Put
 $\xi_\ell=f_\ell(1)$, where the $f_\ell$ are the rational-coefficient
 $E$-functions in the CFR system, and set
 \[
- \ell_i(t)=\sum_\ell \xi_\ell t^{(i)}_\ell.
+ \mathscr L_i(t)=\sum_\ell \xi_\ell t^{(i)}_\ell.
 \]
 On the finite-dimensional fibres, consider the map
 \[
  \Phi_\xi(P_0;P_1,\ldots,P_n)
-       =P_0+\sum_{i=1}^nP_i\ell_i.
+       =P_0+\sum_{i=1}^nP_i\mathscr L_i.
 \]
 
 \begin{lemma}[Matrix description of $\F$]
@@ -242,7 +272,7 @@ $U$ with a graph basis regular at $1$,
 
 \begin{proof}
 The orbit relations form a homogeneous ideal.  Consequently multiplication
-by any $\ell_i$ sends $\mathcal O_{D-1,1}$ into
+by any $\mathscr L_i$ sends $\mathcal O_{D-1,1}$ into
 $\mathcal O_{D,1}\otimes_\Q\C$.  Moreover,
 the $P_0$ component already maps $\mathcal O_{D,1}$ onto itself.  Hence
 \[
@@ -250,14 +280,16 @@ the $P_0$ component already maps $\mathcal O_{D,1}$ onto itself.  Hence
 \]
 The induced map exists and is surjective, again because of its $P_0$
 component.  Its matrix is obtained by ordinary rational quotient linear
-algebra followed by multiplication by the displayed linear forms $\ell_i$.
+algebra followed by multiplication by the displayed linear forms $\mathscr L_i$.
 
 Evaluation at arbitrary points spans the dual of the space of homogeneous
 polynomials.  The initial rows of the pairings $Y_\rho$ in CFR are precisely
 these evaluations composed with $\Phi_\xi$.  Intersecting their span with
 the annihilator of $\T_1$ therefore gives the image of the dual of
-$\Psi_\xi$.  This is exactly the definition of $\F$.  Restriction to the
-fibre of $U$ yields \eqref{eq:alg-e-rank}.
+$\Psi_\xi$.  Lemma~\ref{lem:fibre-pairings} identifies annihilation of
+$\T_1$ with identical annihilation of $\T$, so this is exactly the
+definition of $\F$.  Restriction to the fibre of $U$ yields
+\eqref{eq:alg-e-rank}.
 \end{proof}
 
 \subsection{Rank strata over the algebraic numbers}
@@ -328,8 +360,8 @@ constructible rank stratum.
 \label{rem:alg-algebraic-parameters}
 The restriction to algebraic parameters in
 \eqref{eq:alg-minor-zero} is indispensable.  For example, for the trivial
-rank-two connection and $\Psi=(1,e)$, the complex invariant line generated
-by $(-e,1)$ is in the kernel of $\Psi$, whereas no nonzero invariant line
+rank-two connection and $\Psi=(1,\euler)$, the complex invariant line generated
+by $(-\euler,1)$ is in the kernel of $\Psi$, whereas no nonzero invariant line
 with algebraic constant coordinates is in that kernel.  Our construction
 does not optimize over such complex submodules.  It optimizes over
 $\Qbar(z)$ and then descends its canonical output to $\Q(z)$.
@@ -347,15 +379,17 @@ The values $1,\theta_1,\ldots,\theta_n$ belong to $E_\Q$, so they are
 linearly independent over $\Qbar$ by \cite[Theorem~2]{FRvalues}.  Suppose
 $e(U)=0$, and let $N$ be its saturated inverse image in $\W$ after
 extending the constants.  Because $Y_c\in\F$, the restriction of $Y_c$ to
-$N$ has zero initial value at $1$, and hence is identically zero by the
-fibre lemma.  For a polynomial vector $P\in N$, evaluation at $1$ gives
+$N$ has zero initial value at $1$, and hence is identically zero by
+Lemma~\ref{lem:fibre-pairings}.  For a polynomial vector
+$P\in N$, evaluation at $1$ gives
 \[
  0=Y_c(P)(1)=\sum_{\kappa=0}^n\theta_\kappa\beta_\kappa(P)(1),
  \qquad \beta_\kappa(P)(1)\in\Qbar.
 \]
 Each $\beta_\kappa$ therefore vanishes on the fibre of $N$.  Restricting
 these solution pairings to the invariant module $N$ and applying uniqueness
-again shows that they annihilate $N$ identically.  By the definition and
+again, as in Lemma~\ref{lem:fibre-pairings}, shows that they annihilate $N$
+identically.  By the definition and
 constant-field compatibility of the orbit annihilator, $N\subseteq\T$.
 Thus $U=0$, a contradiction.
 \end{proof}
@@ -408,7 +442,7 @@ lattice, computing a saturated polynomial basis, and lifting to $\W$ are
 effective polynomial-matrix operations over $\Q[z]$.  In that basis the
 induced connection matrix is obtained by exact rational linear algebra.
 Since the module is stable under the original polynomial operator
-$\delta$, its matrix for that operator is polynomial.  These are the
+$\deltaop$, its matrix for that operator is polynomial.  These are the
 module and basis data required in the subsequent Pad\'e construction.
 
 Finally, every rational submodule was included in the algebraic search,

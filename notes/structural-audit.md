@@ -8,6 +8,7 @@ The structural claims are proved. They are distinct from the algorithmic claim t
 
 ## Lemmas and dependencies
 
+- `lem:fibre-pairings`: the full pairing space is identified with the ordinary fibre dual. The differential compatibility `Y(D a) = z^i0 (Y(a))'` is stated and proved, where `D` denotes the manuscript's script derivation. On any stable polynomial submodule, zero initial values imply zero remainders by uniqueness for an ordinary linear system. This also proves the annihilator-fibre identity used throughout the argument.
 - `lem:ordinary-fibre`: saturated differential submodules have exact sums and intersections in the fibre at the ordinary point 1. A polynomial sum must be saturated globally; it need not be globally saturated as written. Locally at 1, its torsion defect has a connection, and its annihilator would be a nonzero proper differentiation-stable ideal of a characteristic-zero DVR. Such an ideal does not exist.
 - `lem:admissible-stable`: in the concrete CFR datum, optimizing over all saturated differential submodules is equivalent to optimizing over CFR's admissible annihilator class. The proof uses the complete fibre dual supplied by monomial evaluation pairings, the fibre lemma, and saturation. This identification must not be presumed for an arbitrary abstract frame without the complete-pairing hypothesis.
 - `prop:canonical-maximal-slope`: rank is modular and remainder rank is submodular. Therefore sums of maximal-slope modules have maximal slope. A maximal-rank such module contains every other one and is unique.
@@ -29,14 +30,14 @@ The structural claims are proved. They are distinct from the algorithmic claim t
 
 ## Quantitative check in the slope-fibre proof
 
-For a fixed local maximal-slope/minimal-rank module B, write `lambda = r/e`, `ell = dim V(B)`, and take `K = floor((lambda - 1/Q) M)` with Q fixed before M tends to infinity. Then the derivative budget is `L = e M/Q + O(1)`, and the CFR bounds give
+For a fixed local maximal-slope/minimal-rank module N_min, write `lambda = r/e`, `ell = dim V(N_min)`, and take `K = floor((lambda - 1/Q) M)` with Q fixed before M tends to infinity. Then the derivative budget is `L = e M/Q + O(1)`, and the CFR bounds give
 
 ```
 log H <= (1 + e/Q + o(1)) M log M,
 log E <= (1 - lambda + (e+1)/Q + o(1)) M log M.
 ```
 
-Coordinate projection identifies the fixed rational space V(B) with Q^ell, preserving integrality and height. The restricted target functional is nonzero by Q-linear independence. The integer determinant estimate therefore gives a fixed positive lower bound for `E H^(ell-1)`. Its logarithmic leading coefficient is
+Coordinate projection identifies the fixed rational space V(N_min) with Q^ell, preserving integrality and height. The restricted target functional is nonzero by Q-linear independence. The integer determinant estimate therefore gives a fixed positive lower bound for `E H^(ell-1)`. Its logarithmic leading coefficient is
 
 ```
 ell - lambda + (e ell + 1)/Q.
@@ -55,6 +56,16 @@ If `lambda > ell`, a sufficiently large fixed Q makes this negative, a contradic
 - Do not silently infer certified E2/E3 majorants from finite numerical coefficient checks. The input model and their effective propagation must be specified in the effectivity section.
 
 ## Source checks
+
+The follow-up revision makes `N_P` explicitly equal to the rational
+saturated cyclic closure of `T` and all derivation iterates of `P`.
+The input vector is expressly in `Q[z]^r`. The zero-remainder dimension
+is obtained from quotient pairing spaces, and the derivative recursion
+is connected explicitly to the projected derivative rows at one.
+The canonical largest-rank choice is needed for uniqueness, descent,
+and computation. The rank propositions use only maximal slope among
+the selected module's own nonzero submodules. The Harder–Narasimhan
+comparison is an analogy, not a claimed filtration theorem.
 
 The arguments were rechecked directly against CFR Sections 3--7, in particular Proposition 3.8, Lemmas 4.2--4.3, Lemma 5.1, Proposition 5.4, Lemmas 5.5--5.6, Proposition 6.4, and Lemma 7.1. The use of local instead of global maximality is valid because the only slope comparison in Proposition 3.8 is with `N_P`, which is contained in the chosen module. The subsequent coordinate reduction and bounds do not use maximality.
 

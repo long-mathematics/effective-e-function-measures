@@ -55,6 +55,7 @@ A. Bostan, T. Rivoal and B. Salvy, *Explicit degree bounds for right factors of 
 - PDF: <https://arxiv.org/pdf/1906.05529v4>
 - Publication DOI: <https://doi.org/10.1112/blms.12396>
 - Theorem 1, printed p. 2: an explicit degree bound for every monic right factor over C(z), including factors not defined over the original coefficient field. The degree is the maximum numerator/common-denominator degree when the common denominator has minimal degree.
+- The definition appears on printed p. 1 and is repeated immediately after equation (5), Section 2, printed p. 5: write every coefficient as `U_j/V` with one denominator `V` of minimal degree, and take the maximum of the degrees of `V` and the `U_j`. The bound therefore controls simultaneous cleared numerators, including their contribution from infinity. It is not a bound only on individually reduced coefficient fractions.
 - Equation (3), printed p. 3, bounds the required generalized exponents from the original operator's order, degree, height and coefficient-field degree. Together with Theorem 1 and the displayed bounds on slopes and singularities, it supplies a computable bound from rational input alone.
 
 Combined with a computed cyclic vector, the bound gives a finite degree bound for the rational-function coordinates of every differential submodule of the fixed connection. This is a degree bound, not a bound on coefficient heights or number-field degrees; those extra bounds are unnecessary for algebraic constructible-set algorithms. The passage from factor degree bounds to finite graph charts, including regular fibers at one, is proved in the present manuscript and is not a quoted BRS theorem.
@@ -89,6 +90,14 @@ The present manuscript strengthens the input specification for the quantitative 
 D. Bertrand, V. Chirskii and J. Yebbou, *Effective estimates for global relations on Euler-type series*, Annales de la Faculté des sciences de Toulouse, série 6, 13(2) (2004), 241–260.
 
 This is reference [8] of FRapprox and reference [7] of FRalg. The exact external statement used in this repository is FRapprox, Theorem A plus Remark 1; the present manuscript does not claim a new proof of the underlying multiplicity theorem.
+
+The source chain was examined further in response to the supplied review reports:
+
+- S. Fischler, [*Shidlovsky's multiplicity estimate and irrationality of zeta values*](https://www.imo.universite-paris-saclay.fr/~stephane.fischler/caract.pdf), J. Aust. Math. Soc. 105 (2018), 145–172: Section 3.1, Theorem 3.1, expresses the functional estimate through finitely many local rank and generalized-order bounds.
+- S. Fischler and T. Rivoal, [*Linear independence of values of G-functions, II: outside the disk of convergence*](https://www.imo.universite-paris-saclay.fr/~stephane.fischler/pade_fns.pdf), DOI [10.1007/s40316-020-00135-5](https://doi.org/10.1007/s40316-020-00135-5): Section 5.3 propagates those estimates to derivative-matrix ranks while retaining zero remainders. The ordinary evaluation point used here avoids its additional singular-point restrictions.
+- [Bertrand–Chirskii–Yebbou](https://www.numdam.org/item/AFST_2004_6_13_2_241_0.pdf), Theorem 1.2 and Section 3, gives effective local bounds for number-field differential systems; Section 3.2 includes a cyclic-vector reduction.
+
+The manuscript now states a numbered effective-multiplicity interface. Its input is the computed rational matrix and its output is a permissible integer `c_mult(A) >= 2`, uniform over later auxiliary polynomials. The general algorithm invokes this cited terminating subroutine. This repository has neither implemented it nor extracted a complete closed formula for its output. The source-chain check does not constitute a new proof of every local formal-classification estimate in BCY. In particular, BCY's classical constant must not be substituted numerically for the generalized constant without the intermediate propagation.
 
 ## Standard effective algebra
 
