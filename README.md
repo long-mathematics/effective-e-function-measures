@@ -1,0 +1,153 @@
+# Effective E-function measures
+
+A research manuscript on making the sharp selected-value linear independence
+measure of Chudnovsky–Fischler–Rivoal effective, with a dependency audit and
+exact exponential examples.
+
+**Status:** complete proof draft, internally audited with AI assistance. The
+new arguments have not received external peer review or formal verification.
+The general algorithm is proved to terminate but is not implemented here.
+
+## Start here
+
+| File | Purpose |
+| --- | --- |
+| [Manuscript (PDF)](output/pdf/effective-measures.pdf) | Full statement, proof, effective thresholds, and examples |
+| [Manuscript source](paper/effective-measures.tex) | LaTeX entry point; sections are in `paper/sections/` |
+| [Audit record](notes/audit-2026-12-02.md) | Review scope, verification performed, and remaining limitations |
+| [Dependency ledger](notes/dependencies.md) | Primary sources and the exact results used |
+| [Structural audit](notes/structural-audit.md) | Canonical module, descent, and the modified rank argument |
+| [Algorithm audit](notes/algorithm-audit.md) | Bounded charts, exact rank strata, and termination |
+| [Effectivity audit](notes/effectivity-audit.md) | Arithmetic input, analytic constants, and all-height estimates |
+| [Examples guide](examples/README.md) | Executable certificates, commands, and their precise scope |
+
+## The theorem
+
+Let
+
+$$
+\theta=(1,g_1(1),\ldots,g_n(1))
+$$
+
+be linearly independent over the rationals, where the `g_i` are strict
+E-functions with rational Taylor coefficients. Given certified input data
+and a positive rational `epsilon`, the manuscript gives a terminating
+algorithm returning a positive rational `c` such that
+
+$$
+\left|h_0+\sum_{i=1}^n h_i g_i(1)\right|
+\ge c H^{-n-\varepsilon},
+\qquad
+H=\max_i|h_i|,
+\quad h\in\mathbb Z^{n+1}\setminus\{0\}.
+$$
+
+The selected functions need not form a differential system. A corollary gives
+an effective polynomial measure with exponent `t - 1 + epsilon`, where `t`
+is the rational dimension of the chosen monomial values.
+
+### Certified input matters
+
+For each function, the input consists of its rational differential equation,
+enough rational initial Taylor coefficients, and proved constants `C,D` for
+
+$$
+g(z)=\sum_{m\ge0}a_m\frac{z^m}{m!},\qquad
+|a_m|\le C^{m+1},\qquad
+\operatorname{den}(a_0,\ldots,a_m)\le D^{m+1}.
+$$
+
+The algorithm operates on valid inputs. It does not decide the arithmetic
+E-function conditions or extract these bounds from a bare E-function
+membership promise. The manuscript proves that supplied bounds can be
+propagated through the necessary operations and desingularization.
+
+## What changes in the proof
+
+The starting paper is [CFR, version 1](https://hexagonmath.org/2612.00136v1).
+It identifies a non-explicit differential submodule as the source of
+ineffectiveness. This manuscript replaces the minimal-rank slope maximizer
+with the **unique largest maximal-slope module**.
+
+The proof has four linked parts:
+
+1. Ordinary-point fiber exactness makes rank modular and remainder rank
+   submodular. This proves the canonical module's uniqueness.
+2. A right-factor degree bound gives finitely many bounded algebraic charts.
+   E-value relation algorithms make the remainder-rank strata decidable.
+   Selection over the algebraic numbers, followed by Galois descent, computes
+   the rational canonical module.
+3. A slope–fiber inequality and a multiplicity argument retaining nonzero
+   obstruction rank prove full target rank for this new choice. The old
+   inference that the obstruction rank is zero is not reused.
+4. Certified analytic and arithmetic estimates give an explicit parameter
+   threshold and a positive rational constant at every height. The least
+   parameter case is handled directly, with no unidentified exceptional
+   finite range.
+
+The audit notes record the hypotheses and interfaces for each step. In
+particular, optimization is over algebraic-coefficient modules; substituting
+arbitrary complex-coefficient modules would give a different problem.
+
+## Examples
+
+The manuscript includes all-height proofs of
+
+$$
+|h_0+h_1e+h_2e^2|
+\ge\frac{1}{16019107872768}H^{-3}
+$$
+
+and
+
+$$
+|h_0+h_1(e+e^2)+h_2e^3|
+\ge 2^{-2^{10000025}}H^{-5/2}.
+$$
+
+The second tuple has three selected coordinates inside a differential
+closure of rank four. The very small displayed constant is an effectivity
+certificate; optimizing it is deferred.
+
+An exact finite scan separately proves
+
+$$
+|h_0+h_1(e+e^2)+h_2e^3|H^{5/2}>73/100
+\quad (1\le H\le1000).
+$$
+
+That finite-range constant is not asserted beyond height 1000. The programs
+use exact integer and rational arithmetic and do not implement or formally
+verify the general theorem.
+
+## Reproduce
+
+The example programs require Python 3.11 or later and only the standard
+library:
+
+```sh
+make examples
+```
+
+Fresh outputs are written to the ignored `tmp/checks/` directory. The
+examples guide includes a comparison that ignores only the runtime field.
+
+To rebuild the PDF, use a working TeX Live or MiKTeX installation with
+`pdflatex`, Latin Modern, and the packages listed in the manuscript preamble:
+
+```sh
+make pdf
+```
+
+The Makefile runs LaTeX three times to resolve the table of contents and
+cross-references. The committed PDF is included for convenient review.
+Environment-specific TeX format/font-cache repairs used during preparation
+are not part of the mathematical source or required on a normal installation.
+
+## Review priorities
+
+The next mathematical review should concentrate on the slope–fiber argument,
+the use of a fixed ambient multiplicity constant when obstruction rank is
+nonzero, and the exact algebraic rank-stratum computation and descent.
+External review and an implementation of the general algorithm are separate
+future tasks. Improving numerical constants comes after those proof checks.
