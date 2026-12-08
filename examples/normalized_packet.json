@@ -1,0 +1,219 @@
+{
+  "system": "z dY/dz = (N - T z D) Y for the packet at -Tz",
+  "labels": [
+    "1",
+    "Z3",
+    "Z5",
+    "P1_0",
+    "P1_1",
+    "P1_2",
+    "P1_3",
+    "P1_4",
+    "P2_0",
+    "P2_1",
+    "P2_2",
+    "P2_3",
+    "P3_0",
+    "P3_1",
+    "P3_2",
+    "P4_0",
+    "P4_1",
+    "P5_0"
+  ],
+  "initial": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1
+  ],
+  "D_diagonal": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    5
+  ],
+  "N_zero_based_row_column_value": [
+    [
+      1,
+      5,
+      -3
+    ],
+    [
+      2,
+      7,
+      -5
+    ],
+    [
+      4,
+      3,
+      -1
+    ],
+    [
+      4,
+      8,
+      1
+    ],
+    [
+      5,
+      4,
+      -1
+    ],
+    [
+      5,
+      9,
+      1
+    ],
+    [
+      6,
+      5,
+      -1
+    ],
+    [
+      6,
+      10,
+      1
+    ],
+    [
+      7,
+      6,
+      -1
+    ],
+    [
+      7,
+      11,
+      1
+    ],
+    [
+      9,
+      8,
+      -2
+    ],
+    [
+      9,
+      12,
+      2
+    ],
+    [
+      10,
+      9,
+      -2
+    ],
+    [
+      10,
+      13,
+      2
+    ],
+    [
+      11,
+      10,
+      -2
+    ],
+    [
+      11,
+      14,
+      2
+    ],
+    [
+      13,
+      12,
+      -3
+    ],
+    [
+      13,
+      15,
+      3
+    ],
+    [
+      14,
+      13,
+      -3
+    ],
+    [
+      14,
+      16,
+      3
+    ],
+    [
+      16,
+      15,
+      -4
+    ],
+    [
+      16,
+      17,
+      4
+    ]
+  ],
+  "nilpotence_index": 6,
+  "polynomial_coefficient_sums": [
+    1,
+    7,
+    31,
+    1,
+    1,
+    2,
+    4,
+    8,
+    1,
+    2,
+    5,
+    12,
+    1,
+    3,
+    9,
+    1,
+    4,
+    1
+  ],
+  "multiplicity_checks": {
+    "1": {
+      "verified": true,
+      "dimension": 18,
+      "branch": "simple_pole_optimized",
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "constant_integer": "154",
+      "baseline_constant_integer": "451",
+      "constant_is_exact_compressed_expression": false,
+      "not_larger_than_baseline": true
+    },
+    "64": {
+      "verified": true,
+      "dimension": 18,
+      "branch": "simple_pole_optimized",
+      "selected_candidate": "simple_pole_exterior_spectrum",
+      "constant_integer": "154",
+      "baseline_constant_integer": "451",
+      "constant_is_exact_compressed_expression": false,
+      "not_larger_than_baseline": true
+    }
+  },
+  "scope": "Containing systems only. These are not Diophantine lower bounds."
+}

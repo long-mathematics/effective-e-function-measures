@@ -18,6 +18,30 @@ The v2 deposit includes a termination proof, a rational-matrix multiplicity
 routine, numerical thresholds from certified fixed-module bounds, and worked
 examples. The working tree adds a general implementation and an Apéry example.
 
+## Normalized polyexponentials · December 7, 2026
+
+The [new proof and calculations](notes/normalized-polyexponentials.md)
+show that $e^\alpha,Z_1(\alpha),\ldots,Z_M(\alpha)$ are algebraically
+independent for every nonzero algebraic $\alpha$ and every $M\ge1$.
+In particular $1,Z_3(-T),Z_5(-T)$ are linearly independent for **every
+positive integer** $T$. The proof uses the full polyexponential system
+before specialization. A separate [18-function system](examples/normalized_packet.json)
+suffices for the selected pair.
+
+An [independent exact check](examples/check_zeta_transfer.py) identifies
+$(5,-24,23)$ up to sign as the unique minimizer of
+$|h_0+h_1\zeta(3)+h_2\zeta(5)|$ through height 100.
+Transferring the E-value measure to zeta values at arbitrary heights
+still requires a uniform lower bound as $T$ grows.
+This research addendum awaits independent review and leaves
+the v2 submission unchanged.
+
+The [gamma and ratio applications](notes/gamma-and-ratio-applications.md)
+cover selected derivatives of the lower incomplete gamma function,
+polynomial approximation of two Euler–Gompertz combinations, and an
+irrationality exponent at most 3 for each of the raw and normalized
+ratios at fixed nonzero rational arguments.
+
 ## General implementation and cubic Apéry example
 
 The [general command](general/README.md) accepts certified scalar equations
@@ -267,9 +291,11 @@ uniform computability statement; no asymptotic rate for the output constant
 has been proved or computed.
 
 Rational polynomial cumulants also give E-functions `Z_3,Z_5` converging to
-`zeta(3),zeta(5)` with explicit exponential tails. These new functions require
-their own independence and all-height constant analysis. The exact example
-program tests both families at `T=1,2,4,8,16,32,64`, through height 100. At
+`zeta(3),zeta(5)` with explicit exponential tails. The
+[addendum](notes/normalized-polyexponentials.md) proves their independence
+at each fixed nonzero algebraic argument and gives simultaneous input
+bounds `C=max(31,5T)` and `D=1024` for the 18 functions at positive integer
+`T`. The exact example program tests both families at `T=1,2,4,8,16,32,64`, through height 100. At
 `T=32,64`, its normalized tail comparison certifies the finite statement
 
 $$
@@ -355,8 +381,29 @@ particular Bessel values, so this is a classical benchmark for the framework.
 
 ## Reproduce
 
-Use Python 3.11 or later. In a fresh clone, check out the v2 snapshot,
-install the pinned SymPy dependency, and run the verification targets.
+Use Python 3.11 or later with assertions enabled. From the repository
+root, run the current checks and then replay both historical archives.
+
+```sh
+python -m pip install -r requirements-reproducibility.txt
+make PYTHON=python check
+make PYTHON=python archive-check
+```
+
+`make check` runs 57 regression tests, verifies 38 stored certificate
+pairs, and compares 84 regenerated JSON records, ignoring only example
+timings. It also checks both cubic Apéry records and runs
+`make normalized-check` for the symbolic system and independent finite
+scans. Four threshold certificates assume their numerical inputs.
+These checks do not formally verify the mathematical proofs.
+
+`make archive-check` verifies the pinned release-candidate and v2 archives,
+matches each TeX tree and manifest, then runs the original 39 tests and
+84 record comparisons in each isolated snapshot. The release-candidate
+PDF is checked inside its historical bundle. The loose PDF in `output/pdf`
+now corresponds to v2. See the [verification script](scripts/verify_records.py).
+
+For the original v2 commands alone, use a separate fresh clone.
 
 ```sh
 git switch --detach d40ec9305185a9af2a1bc2557f9922c4f42b91d0

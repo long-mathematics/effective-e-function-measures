@@ -12,9 +12,21 @@ These programs reproduce exact arithmetic certificates for the following tuples 
 
 The mathematical proofs are in the manuscript, including its [exponential examples](../paper/sections/examples.tex) and [Bessel example](../paper/sections/bessel-example.tex). The general effectivity theorem also uses the structural, algebraic, and quantitative arguments in the other manuscript sections. These programs do not implement the general submodule-selection algorithm or provide a formal verification of that theorem.
 
+## Normalized polyexponential checks
+
+Run `make normalized-check` from the repository root with the pinned
+SymPy dependency installed. [The symbolic program](normalized_packet.py)
+checks the [rank-18 system](normalized_packet.json) against polynomial
+expansions. [A separate standard-library program](check_zeta_transfer.py)
+checks all 14 raw and normalized scans and the limiting height-100 box
+using rational intervals. The [research addendum](../notes/normalized-polyexponentials.md)
+gives the proofs and distinguishes multiplicity from an all-height bound.
+The current family record updates only the ambient independence and rank
+metadata from v2. Its finite calculations use neither fact.
+
 ## Requirements and commands
 
-Use Python 3.11 or later. All programs use only the Python standard library; no third-party package, SymPy, numerical mathematics library, or network connection is required. The verification recorded below used Python 3.12.16.
+Use Python 3.11 or later. The five programs in the table use only the Python standard library. The verification recorded below used Python 3.12.16.
 
 Run these commands from this `examples` directory to regenerate the recorded JSON files:
 

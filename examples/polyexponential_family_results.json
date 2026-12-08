@@ -21,7 +21,8 @@
         "normalized_growth_C": 31,
         "normalized_common_denominator_D": 1024,
         "normalized_ambient_dimension_upper_bound": 462,
-        "normalized_ambient_basis_may_have_relations": true
+        "normalized_ambient_basis_may_have_relations": false,
+        "normalized_explicit_packet_rank": 18
       },
       "taylor_certificates": [
         {
@@ -287,7 +288,8 @@
         "normalized_growth_C": 31,
         "normalized_common_denominator_D": 1024,
         "normalized_ambient_dimension_upper_bound": 462,
-        "normalized_ambient_basis_may_have_relations": true
+        "normalized_ambient_basis_may_have_relations": false,
+        "normalized_explicit_packet_rank": 18
       },
       "taylor_certificates": [
         {
@@ -553,7 +555,8 @@
         "normalized_growth_C": 31,
         "normalized_common_denominator_D": 1024,
         "normalized_ambient_dimension_upper_bound": 462,
-        "normalized_ambient_basis_may_have_relations": true
+        "normalized_ambient_basis_may_have_relations": false,
+        "normalized_explicit_packet_rank": 18
       },
       "taylor_certificates": [
         {
@@ -819,7 +822,8 @@
         "normalized_growth_C": 40,
         "normalized_common_denominator_D": 1024,
         "normalized_ambient_dimension_upper_bound": 462,
-        "normalized_ambient_basis_may_have_relations": true
+        "normalized_ambient_basis_may_have_relations": false,
+        "normalized_explicit_packet_rank": 18
       },
       "taylor_certificates": [
         {
@@ -1088,7 +1092,8 @@
         "normalized_growth_C": 80,
         "normalized_common_denominator_D": 1024,
         "normalized_ambient_dimension_upper_bound": 462,
-        "normalized_ambient_basis_may_have_relations": true
+        "normalized_ambient_basis_may_have_relations": false,
+        "normalized_explicit_packet_rank": 18
       },
       "taylor_certificates": [
         {
@@ -1357,7 +1362,8 @@
         "normalized_growth_C": 160,
         "normalized_common_denominator_D": 1024,
         "normalized_ambient_dimension_upper_bound": 462,
-        "normalized_ambient_basis_may_have_relations": true
+        "normalized_ambient_basis_may_have_relations": false,
+        "normalized_explicit_packet_rank": 18
       },
       "taylor_certificates": [
         {
@@ -1629,7 +1635,8 @@
         "normalized_growth_C": 320,
         "normalized_common_denominator_D": 1024,
         "normalized_ambient_dimension_upper_bound": 462,
-        "normalized_ambient_basis_may_have_relations": true
+        "normalized_ambient_basis_may_have_relations": false,
+        "normalized_explicit_packet_rank": 18
       },
       "taylor_certificates": [
         {
