@@ -1,5 +1,9 @@
 # Parameter dependence and gamma–zeta transfer audit
 
+> **Update of December 7.** The [new proof](normalized-polyexponentials.md)
+> settles the fixed-argument independence question and gives a smaller
+> system. The reproduction notes below describe the December 2 snapshot.
+
 December 2, 2026. This addendum responds to the request to retain dependence
 on rational rescaling, arithmetic certificates, selected versus ambient
 dimension, derivative order, polynomial degree, and the exponent margin.
@@ -159,14 +163,13 @@ $$
 For integer `T`, the normalized pair has certificates
 `C=max(31,5T)`, `D=1024`. The latter follows from weighted degree, not
 from treating every product as five factors with denominator bound 1024.
-A containing symmetric-power system has dimension at most 462 before
-removing functional relations.
-
-**No all-height independence claim for this normalized tuple is made.**
-Its independence test and effective constant are separate from those for
-the raw triple. Functional independence of selected expressions alone
-would not justify ignoring relations in a larger ambient packet at a
-specialization point.
+The original containing symmetric power has 462 coordinates.
+The [December 7 argument](normalized-polyexponentials.md) proves
+independence before specialization, applies Siegel–Shidlovskii to the
+full system with no finite pole outside zero, and constructs an explicit
+18-function system for the normalized pair. Thus independence holds at
+every nonzero algebraic argument. The fixed-argument measure still
+requires its own constant, distinct from the raw triple's.
 
 If a normalized constant `c_norm(T)` is available, a sufficient half-bound
 condition is `2 H^(3+epsilon) Delta(T) <= c_norm(T)`. For this comparison

@@ -2,9 +2,19 @@ PYTHON ?= python3
 PDFLATEX ?= pdflatex
 PDFLATEX_FLAGS ?= -interaction=nonstopmode -halt-on-error -file-line-error
 
-.PHONY: all pdf examples multiplicity-check optimization-check general-check clean
+.PHONY: all pdf examples multiplicity-check optimization-check general-check check normalized-check archive-check clean
 
-all: pdf examples multiplicity-check optimization-check general-check
+all: pdf check
+
+check: examples multiplicity-check optimization-check general-check normalized-check
+	$(PYTHON) scripts/verify_records.py
+
+normalized-check:
+	$(PYTHON) -m examples.normalized_packet
+	$(PYTHON) examples/check_zeta_transfer.py
+
+archive-check:
+	$(PYTHON) scripts/verify_records.py --archives
 
 pdf:
 	mkdir -p output/pdf
