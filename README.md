@@ -36,6 +36,12 @@ still requires a uniform lower bound as $T$ grows.
 This research addendum awaits independent review and leaves
 the v2 submission unchanged.
 
+The [gamma and ratio applications](notes/gamma-and-ratio-applications.md)
+cover selected derivatives of the lower incomplete gamma function,
+polynomial approximation of two Euler–Gompertz combinations, and an
+irrationality exponent at most 3 for each of the raw and normalized
+ratios at fixed nonzero rational arguments.
+
 ## General implementation and cubic Apéry example
 
 The [general command](general/README.md) accepts certified scalar equations
